@@ -50,13 +50,16 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
+      # -u: Python sin búfer. Sin él, los prints del scrape se quedan en
+      # el búfer (Actions captura la salida por tubería) y el log no
+      # muestra nada hasta que termina el paso (~1 h en el completo).
       - name: Scrapear YetiPelis (incremental, 5 páginas por listado)
         if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
-        run: python3 scripts/scrape_yetipelis.py 5
+        run: python3 -u scripts/scrape_yetipelis.py 5
 
       - name: Scrapear YetiPelis (completo)
         if: ${{ inputs.full_run == true }}
-        run: python3 scripts/scrape_yetipelis.py
+        run: python3 -u scripts/scrape_yetipelis.py
 
       - name: Validar el scrape
         id: check
@@ -74,6 +77,75 @@ jobs:
           python3 scripts/merge_catalogs.py
           cp catalogo-merged.json catalogo.json
           python3 -c "import json; d = json.load(open('catalogo.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0; print(f'catalogo.json: {len(d)} títulos')"
+
+      # TMDB (v1.6.3): enriquece el catálogo fusionado con los votos
+      # de TMDB (votos_tmdb) + géneros/póster/sinopsis/rating si
+      # faltan. TMDB es solo metadatos (el video sigue por YetiPelis).
+      # La clave es gratis (themoviedb.org) y vive como secreto del
+      # repo (TMDB_API_KEY); si aún no está, el paso se salta sin
+      # fallar y el catálogo sale igual (el job no depende de TMDB).
+      # El catálogo enriquecido es lo que se publica; el progreso
+      # (enriched_tmdb) queda en _scrape_state.json, que ya se
+      # commitea abajo.
+      - name: Enriquecer con TMDB (votos_tmdb)
+        if: steps.check.outputs.valid == 'true'
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -z "$TMDB_API_KEY" ]; then
+            echo "::notice::TMDB_API_KEY no configurada: se omite el enriquecimiento TMDB"
+          else
+            python3 -u scripts/enrich_tmdb.py
+          fi
+
+      # OMDb (v1.7.3): enriquece el catálogo fusionado con los votos
+      # de IMDb (votos_imdb) + calificación IMDb (rating_imdb). OMDb
+      # es la vía pública a los datos de IMDb (IMDb no tiene API
+      # propia): una llamada devuelve imdbVotes, imdbRating, Rotten
+      # Tomatoes y Metacritic. La clave es gratis (omdbapi.com,
+      # 1.000/día) y vive como secreto del repo (OMDB_API_KEY); si
+      # aún no está, el paso se salta sin fallar. El ID de IMDb se
+      # resuelve por TMDB external_ids (usa TMDB_API_KEY si está) o
+      # por título+año. El catálogo enriquecido es lo que se publica;
+      # el progreso (enriched_omdb) queda en _scrape_state.json, que
+      # ya se commitea abajo.
+      - name: Enriquecer con OMDb (votos_imdb)
+        if: steps.check.outputs.valid == 'true'
+        env:
+          OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -z "$OMDB_API_KEY" ]; then
+            echo "::notice::OMDB_API_KEY no configurada: se omite el enriquecimiento OMDb"
+          else
+            python3 -u scripts/enrich_omdb.py
+          fi
+
+      # Trakt (v1.7.3): enriquece el catálogo fusionado con los votos
+      # de Trakt (votos_trakt) + calificación Trakt (rating_trakt).
+      # Trakt es una comunidad de cinéfilos/seriéfilos con API
+      # pública y gratis: GET /movies/{imdb}/ratings o
+      # /shows/{imdb}/ratings devuelve rating y votes propios. El
+      # Client ID vive como secreto del repo (TRAKT_CLIENT_ID); si
+      # aún no está, el paso se salta sin fallar. El id de IMDb se
+      # resuelve por el campo `imdb` guardado o por TMDB
+      # external_ids (usa TMDB_API_KEY si está); sin id de IMDb el
+      # título se salta (no se llama con el id numérico de TMDB:
+      # un número sin prefijo colisiona con los ids propios de
+      # Trakt). El catálogo enriquecido es lo que se publica; el
+      # progreso (enriched_trakt) queda en _scrape_state.json, que
+      # ya se commitea abajo.
+      - name: Enriquecer con Trakt (votos_trakt)
+        if: steps.check.outputs.valid == 'true'
+        env:
+          TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -z "$TRAKT_CLIENT_ID" ]; then
+            echo "::notice::TRAKT_CLIENT_ID no configurada: se omite el enriquecimiento Trakt"
+          else
+            python3 -u scripts/enrich_trakt.py
+          fi
 
       - name: Publicar cambios (solo si hay)
         if: steps.check.outputs.valid == 'true'
