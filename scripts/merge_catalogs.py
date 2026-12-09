@@ -106,6 +106,40 @@ for e in new:
                     base["votos_tmdb_updated"] = e["votos_tmdb_updated"]
             else:
                 base["votos_tmdb"] = ot
+        # v1.7.3 (OMDb): votos_imdb — el conteo de IMDb vía OMDb
+        # (fuente distinta a `votos` y `votos_tmdb`: se conserva el
+        # mayor de cada uno por separado); la fecha acompaña al valor
+        # que gana; rating_imdb acompaña al votos_imdb ganador. Las
+        # entradas viejas sin enriquecer OMDb se quedan sin el campo.
+        ni = e.get("votos_imdb") or 0
+        oi = base.get("votos_imdb") or 0
+        if ni or oi:
+            if ni >= oi:
+                base["votos_imdb"] = ni
+                if e.get("votos_imdb_updated"):
+                    base["votos_imdb_updated"] = e["votos_imdb_updated"]
+                if e.get("rating_imdb"):
+                    base["rating_imdb"] = e["rating_imdb"]
+            else:
+                base["votos_imdb"] = oi
+        # v1.7.3 (Trakt): votos_trakt — el conteo de Trakt (fuente
+        # distinta a `votos`, `votos_tmdb` y `votos_imdb`: se
+        # conserva el mayor de cada uno por separado); la fecha
+        # acompaña al valor que gana; rating_trakt acompaña al
+        # votos_trakt ganador. Las entradas viejas sin enriquecer
+        # Trakt se quedan sin el campo. (Un votos_trakt de 0 se
+        # trata como ausente: para el max() de la app es lo mismo.)
+        ntr = e.get("votos_trakt") or 0
+        otr = base.get("votos_trakt") or 0
+        if ntr or otr:
+            if ntr >= otr:
+                base["votos_trakt"] = ntr
+                if e.get("votos_trakt_updated"):
+                    base["votos_trakt_updated"] = e["votos_trakt_updated"]
+                if e.get("rating_trakt"):
+                    base["rating_trakt"] = e["rating_trakt"]
+            else:
+                base["votos_trakt"] = otr
         stats["in_both"] += 1
         stats["old_only"] -= 1
     else:
@@ -131,6 +165,8 @@ print(f"merged total: {len(out)}  by type: {dict(by_type)}")
 print(f"stats: {dict(stats)}")
 with_votes = sum(1 for e in out if e.get("votos"))  # v1.6
 with_votes_tmdb = sum(1 for e in out if e.get("votos_tmdb"))  # v1.6.3
-print(f"no id: {no_id}  no genres: {no_genre}  non-latin titles: {non_latin}  with votos: {with_votes}  with votos_tmdb: {with_votes_tmdb}")
-print("sample new-only:", next((e for e in out if e.get("id", "").startswith("yp-")), None))
+with_votes_imdb = sum(1 for e in out if e.get("votos_imdb"))  # v1.7.3
+with_votes_trakt = sum(1 for e in out if e.get("votos_trakt"))  # v1.7.3
+print(f"no id: {no_id}  no genres: {no_genre}  non-latin titles: {non_latin}  with votos: {with_votes}  with votos_tmdb: {with_votes_tmdb}  with votos_imdb: {with_votes_imdb}  with votos_trakt: {with_votes_trakt}")
+print("sample new-only:", next((e for e in out if str(e.get("id") or "").startswith("yp-")), None))
 print("wrote", OUT)
