@@ -81,6 +81,31 @@ for e in new:
                 base[f] = e[f]
         if not base.get("poster") and e.get("poster"):
             base["poster"] = e["poster"]
+        # v1.6: votos — se conserva el mayor (los votos solo crecen
+        # con el tiempo); la fecha acompaña al valor que gana. Las
+        # entradas viejas (v2) no traen votos: se quedan sin el campo.
+        nv = e.get("votos") or 0
+        ov = base.get("votos") or 0
+        if nv or ov:
+            if nv >= ov:
+                base["votos"] = nv
+                if e.get("votos_updated"):
+                    base["votos_updated"] = e["votos_updated"]
+            else:
+                base["votos"] = ov
+        # v1.6.3: votos_tmdb — el conteo de TMDB (fuente distinta a
+        # `votos`, no comparable: se conserva el mayor de cada uno
+        # por separado); la fecha acompaña al valor que gana. Las
+        # entradas viejas sin enriquecer TMDB se quedan sin el campo.
+        nt = e.get("votos_tmdb") or 0
+        ot = base.get("votos_tmdb") or 0
+        if nt or ot:
+            if nt >= ot:
+                base["votos_tmdb"] = nt
+                if e.get("votos_tmdb_updated"):
+                    base["votos_tmdb_updated"] = e["votos_tmdb_updated"]
+            else:
+                base["votos_tmdb"] = ot
         stats["in_both"] += 1
         stats["old_only"] -= 1
     else:
@@ -104,6 +129,8 @@ no_genre = sum(1 for e in out if not e.get("generos"))
 non_latin = sum(1 for e in out if any(ord(c) > 0x24F and not c.isdigit() and c not in " -'’.,:!?" for c in (e.get("titulo") or "")) and not all(ord(c) < 128 for c in (e.get("titulo") or "")))
 print(f"merged total: {len(out)}  by type: {dict(by_type)}")
 print(f"stats: {dict(stats)}")
-print(f"no id: {no_id}  no genres: {no_genre}  non-latin titles: {non_latin}")
+with_votes = sum(1 for e in out if e.get("votos"))  # v1.6
+with_votes_tmdb = sum(1 for e in out if e.get("votos_tmdb"))  # v1.6.3
+print(f"no id: {no_id}  no genres: {no_genre}  non-latin titles: {non_latin}  with votos: {with_votes}  with votos_tmdb: {with_votes_tmdb}")
 print("sample new-only:", next((e for e in out if e.get("id", "").startswith("yp-")), None))
 print("wrote", OUT)
