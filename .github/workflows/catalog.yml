@@ -1,7 +1,8 @@
 # BenitoTv — Actualizar catálogo (diario)
 #
-# Scrapea los listados de YetiPelis, fusiona con el catálogo publicado y
-# publica el resultado en catalogo.json (lo que descarga la app).
+# Scrapea los listados de YetiPelis y de CineFlix, fusiona con el
+# catálogo publicado y publica el resultado en catalogo.json (lo que
+# descarga la app).
 #
 # - Diario: 06:00 UTC, scrape INCREMENTAL (5 páginas por listado; los
 #   listados van de newest-first, así la página 1 —que se re-descarga
@@ -11,9 +12,12 @@
 #   "Scrape completo" se recorren TODAS las páginas (también rellena los
 #   géneros de los títulos nuevos, que el incremental no alcanza).
 #
-# Si el scrape falla (p. ej. YetiPelis caído o reto de Cloudflare), el job
+# Si un scrape falla (p. ej. YetiPelis caído o reto de Cloudflare), el job
 # NO falla: se conserva el catálogo publicado y simplemente no hay commit.
-# Solo se hace commit+push cuando algo cambió de verdad.
+# Solo se hace commit+push cuando algo cambió de verdad. CineFlix es
+# opcional: si su scrape falla o su JSON sale inválido/vacío, el
+# catálogo se publica igual solo con YetiPelis (y se reutiliza el
+# catalogo-cineflix.json anterior si lo hay).
 
 name: Actualizar catálogo
 
@@ -61,6 +65,21 @@ jobs:
         if: ${{ inputs.full_run == true }}
         run: python3 -u scripts/scrape_yetipelis.py
 
+      # CineFlix (v1.7.6, multi-fuente): segundo origen del catálogo.
+      # Sus listados (/peliculas, /series) a veces devuelven un reto
+      # de Cloudflare o respuestas truncadas; el script reintenta con
+      # backoff y, si el listado falla, NO borra el
+      # catalogo-cineflix.json anterior. El scrape nunca hace fallar
+      # el job: si no hay JSON válido, el paso de validación de abajo
+      # lo aparta y el merge sigue solo con YetiPelis.
+      - name: Scrapear CineFlix (incremental, 5 páginas por listado)
+        if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
+        run: python3 -u scripts/scrape_cineflix.py 5
+
+      - name: Scrapear CineFlix (completo)
+        if: ${{ inputs.full_run == true }}
+        run: python3 -u scripts/scrape_cineflix.py
+
       - name: Validar el scrape
         id: check
         run: |
@@ -69,6 +88,22 @@ jobs:
           else
             echo "::warning::catalogo-yetipelis.json inválido o vacío; se conserva el catálogo publicado"
             echo "valid=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # CineFlix (v1.7.6): el JSON es opcional. Si es válido y no
+      # vacío, el merge lo cruza por TMDB id y añade `url_cineflix`.
+      # Si es inválido o vacío (o el scrape falló y no hay archivo),
+      # se aparta para que el merge lo trate como "sin CineFlix" y
+      # el catálogo se publique igual solo con YetiPelis.
+      - name: Validar el scrape de CineFlix
+        id: check_cineflix
+        run: |
+          if [ -f catalogo-cineflix.json ] && python3 -c "import json; d = json.load(open('catalogo-cineflix.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0; print(f'scrape CineFlix OK: {len(d)} títulos')"; then
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::catalogo-cineflix.json inválido, vacío o ausente; el catálogo se publica solo con YetiPelis"
+            echo "valid=false" >> "$GITHUB_OUTPUT"
+            [ -f catalogo-cineflix.json ] && mv catalogo-cineflix.json catalogo-cineflix.json.bad || true
           fi
 
       - name: Fusionar catálogos
@@ -153,6 +188,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add catalogo.json catalogo-yetipelis.json _scrape_state.json
+          # CineFlix es opcional: solo se añade si el archivo existe
+          # (si el scrape falló, no hay nada que añadir y el catálogo
+          # sale igual solo con YetiPelis).
+          [ -f catalogo-cineflix.json ] && git add catalogo-cineflix.json || true
           if git diff --cached --quiet; then
             echo "Sin cambios: nada que publicar."
           else
