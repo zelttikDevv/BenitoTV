@@ -11,6 +11,13 @@ Qué hace:
   - Cruza con el catalogo.json actual (CineFlix, 8.398 títulos, con IDs
     de TMDB) para pegar el TMDB id a cada título que coincida por
     título+año+tipo, y para completar el backdrop (TMDB w780).
+  - Enriquece votos (v1.6): descarga la ficha de cada título y guarda
+    `votos` (JSON-LD aggregateRating.ratingCount — el mismo parse que
+    la ficha de la app). Las tarjetas del listado NO traen votos, solo
+    la calificación. Prioridad: títulos nuevos de la ejecución
+    primero, luego los mejor valorados. Unas 300 fichas por ejecución
+    (reanudable: el progreso persiste en _scrape_state.json y
+    converge en días).
   - Guarda todo en catalogo-yetipelis.json (se actualiza página a página
     y se puede reanudar: las páginas ya descargadas se saltan).
 
@@ -34,8 +41,11 @@ al original: mismos parsers, mismo dedup, mismo estado de reanudación.
                   ejecución en CI ya ES el catálogo fusionado)
 
 Uso:
-  python3 scripts/scrape_yetipelis.py [LIMITE]
+  python3 scripts/scrape_yetipelis.py [LIMITE] [ENRICH]
   LIMITE = nº de páginas por listado (0 o ausente = completo).
+  ENRICH = fichas a enriquecer con votos por ejecución (por defecto
+  300; 0 = saltar el enriquecimiento). También se puede fijar con
+  BENITOTV_ENRICH_LIMIT.
   El job diario pasa 5 (los listados van de newest-first, así la
   página 1 —que se re-descarga siempre— trae los títulos nuevos).
 """
@@ -111,6 +121,156 @@ SYN_RE = re.compile(r'<span class="yc-o">([^<]*)</span>')
 PAGER_RE = re.compile(r'<nav class="pager".*?</nav>', re.S)
 PAGE_NUM_RE = re.compile(r'/page/(\d+)')
 GENRE_LINK_RE = re.compile(r'href="/genre/([a-z0-9-]+)"[^>]*>([^<]{1,40})<')
+LD_JSON_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>',
+                        re.S)
+
+# v1.6: fichas a enriquecer con votos por ejecución (unas 3 min con
+# DELAY 0.6). Se puede fijar con BENITOTV_ENRICH_LIMIT o con el 2º
+# argumento (0 = saltar el enriquecimiento).
+ENRICH_LIMIT = int(os.environ.get("BENITOTV_ENRICH_LIMIT", "300"))
+
+# v1.6.2: ventana de Populares en la app (YetiApi.POPULAR_MIN_YEAR /
+# POPULAR_MAX_YEAR): solo los títulos de 2020–2026 pueden entrar en
+# la fila, así que el enriquecimiento los atiende primero. Subir el
+# máximo cada enero, igual que CURRENT_YEAR en la app.
+POPULAR_MIN_YEAR = 2020
+POPULAR_MAX_YEAR = 2026
+
+
+def entry_year(e):
+    """Año de la entrada como entero (0 = desconocido)."""
+    try:
+        return int(e.get("anio") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def fetch_page(session, url):
+    """GET con reintento (la misma lógica que usaba el fetch de main)."""
+    for intento in range(1, MAX_RETRIES + 1):
+        try:
+            resp = session.get(url, timeout=TIMEOUT)
+            if resp.status_code == 200:
+                return resp.text
+            print("  [HTTP %s] %s intento %d/%d"
+                  % (resp.status_code, url, intento, MAX_RETRIES))
+        except Exception as e:
+            print("  [error: %s] %s intento %d/%d"
+                  % (e, url, intento, MAX_RETRIES))
+        time.sleep(DELAY * intento)
+    return None
+
+
+def parse_votes(html):
+    """Votos de la ficha del título: JSON-LD aggregateRating.ratingCount.
+
+    Es el MISMO parse que la ficha de la app (YetiApi.parseDetail):
+    la tarjeta del listado solo trae la calificación
+    (<b class="yc-r">), sin votos. Devuelve (rating, votos) o
+    (None, None) si no hay nodo Movie/TVSeries con aggregateRating.
+    Verificado en vivo: Clayface 7.4/43 votos, Matrix 8.3/28839,
+    Dexter: Resurrección 8.5/667.
+    """
+    if not html:
+        return None, None
+    for block in LD_JSON_RE.findall(html):
+        try:
+            node = json.loads(block)
+        except Exception:
+            continue
+        if not isinstance(node, dict):
+            continue
+        nodes = node.get("@graph", [node])
+        for n in nodes:
+            if not isinstance(n, dict):
+                continue
+            if n.get("@type") not in ("Movie", "TVSeries"):
+                continue
+            ar = n.get("aggregateRating") or {}
+            try:
+                rating = float(ar.get("ratingValue"))
+            except (TypeError, ValueError):
+                rating = None
+            try:
+                votes = int(ar.get("ratingCount"))
+            except (TypeError, ValueError):
+                votes = None
+            return rating, votes
+    return None, None
+
+
+def votes_sort_key(e):
+    """Prioridad de enriquecimiento: mejor valorados primero. Los 10.0
+    van al final (artefacto del scrape; en la app ratingNum los trata
+    como sin calificar) y los sin rating justo antes que ellos."""
+    try:
+        r = float(e.get("rating") or "")
+    except (TypeError, ValueError):
+        return -1.0
+    if r >= 10.0:
+        return -2.0
+    return r
+
+
+def enrich_votes(session, catalogo, enriched, limit, new_urls=None,
+                 save=None):
+    """Enriquece votos: descarga la ficha de cada título y guarda
+    `votos` (y `votos_updated`) en su entrada. Prioridad v1.6.2:
+    títulos de 2020–2026 primero (son los únicos que pueden entrar
+    en Populares; los estrenos de esta ejecución, antes que el resto
+    de la ventana), luego los títulos con TMDB (catálogo establecido:
+    son los que de verdad tienen cientos o miles de votos), luego el
+    resto; dentro de cada grupo, mejor valorados primero. `enriched` es
+    el conjunto de URLs ya procesadas (persiste en el estado): cada
+    ejecución avanza unas `limit` fichas y converge en días. Si la
+    ficha no carga, NO se marca (se reintenta en la siguiente
+    ejecución); si carga sin aggregateRating, sí se marca (no hay
+    votos que sacar). Devuelve (procesados, con_votos).
+    """
+    if limit <= 0:
+        return 0, 0
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    new_urls = new_urls or set()
+    # Los títulos en escritura no latina los descarta el merge (la
+    # normalización los colapsa a clave vacía): enriquecerlos es
+    # gastar peticiones en votos que nunca llegan a la app. Se marcan
+    # como procesados sin descargarlos.
+    for e in list(catalogo.values()):
+        if e.get("url") not in enriched and not norm(e.get("titulo")):
+            enriched.add(e["url"])
+    cands = [e for e in catalogo.values()
+             if e.get("url") not in enriched]
+    # Prioridad v1.6.2: dentro de la ventana 2020–2026 primero
+    # (estrenos de esta ejecución antes que el resto de la ventana),
+    # luego los títulos con TMDB, luego el resto; dentro de cada
+    # grupo, mejor valorados primero.
+    def prio(e):
+        if POPULAR_MIN_YEAR <= entry_year(e) <= POPULAR_MAX_YEAR:
+            group = 0
+        elif e.get("tmdb"):
+            group = 1
+        else:
+            group = 2
+        return (group, 0 if e.get("url") in new_urls else 1,
+                -votes_sort_key(e))
+    cands.sort(key=prio)
+    done = with_votes = 0
+    for e in cands[:limit]:
+        url = e.get("url")
+        html = fetch_page(session, url)
+        if html is None:
+            continue  # no se marca: se reintenta mañana
+        enriched.add(url)
+        _rating, votes = parse_votes(html)
+        if votes is not None and votes > 0:
+            e["votos"] = votes
+            e["votos_updated"] = today
+            with_votes += 1
+        done += 1
+        if save is not None and done % 25 == 0:
+            save()
+        time.sleep(DELAY)
+    return done, with_votes
 
 
 def parse_cards(html):
@@ -182,7 +342,7 @@ def main():
     session.headers.update(HEADERS)
 
     # --- estado para reanudar ---
-    state = {"fetched": [], "failed": []}
+    state = {"fetched": [], "failed": [], "enriched": []}
     if os.path.exists(STATE):
         try:
             state = json.load(open(STATE, encoding="utf-8"))
@@ -190,8 +350,10 @@ def main():
             pass
     fetched = set(state.get("fetched", []))
     failed = list(state.get("failed", []))
+    enriched = set(state.get("enriched", []))  # v1.6: fichas con votos ya sacados
 
     catalogo = {}  # url -> entrada
+    new_urls = set()  # v1.6: títulos nuevos de esta ejecución (estrenos)
     if os.path.exists(OUT):
         try:
             for c in json.load(open(OUT, encoding="utf-8")):
@@ -202,7 +364,8 @@ def main():
 
     def save_state():
         with open(STATE, "w", encoding="utf-8") as f:
-            json.dump({"fetched": sorted(fetched), "failed": failed},
+            json.dump({"fetched": sorted(fetched), "failed": failed,
+                       "enriched": sorted(enriched)},
                       f, ensure_ascii=False, indent=1)
 
     def save_catalog():
@@ -213,18 +376,7 @@ def main():
                 f, ensure_ascii=False, indent=1)
 
     def fetch(url):
-        for intento in range(1, MAX_RETRIES + 1):
-            try:
-                resp = session.get(url, timeout=TIMEOUT)
-                if resp.status_code == 200:
-                    return resp.text
-                print("  [HTTP %s] %s intento %d/%d"
-                      % (resp.status_code, url, intento, MAX_RETRIES))
-            except Exception as e:
-                print("  [error: %s] %s intento %d/%d"
-                      % (e, url, intento, MAX_RETRIES))
-            time.sleep(DELAY * intento)
-        return None
+        return fetch_page(session, url)
 
     def walk_listing(base_url, label, genre_name=None):
         """Recorre un listado paginado. Si genre_name, solo asigna género."""
@@ -280,6 +432,7 @@ def main():
                             "sinopsis": c["sinopsis"],
                             "tmdb": "",
                         }
+                        new_urls.add(c["url"])  # v1.6: estreno de esta ejecución
                         total_new += 1
                     else:
                         e = catalogo[c["url"]]
@@ -342,6 +495,7 @@ def main():
                         "duracion": c["duracion"], "sinopsis": c["sinopsis"],
                         "tmdb": "",
                     }
+                    new_urls.add(c["url"])  # v1.6: estreno de esta ejecución
             save_catalog()
             save_state()
             time.sleep(DELAY)
@@ -376,6 +530,18 @@ def main():
     print("  Coincidencias TMDB: %d de %d (%.1f%%)"
           % (matched, len(catalogo),
              100.0 * matched / max(1, len(catalogo))))
+
+    # --- 6. enriquecer votos (v1.6): fichas de los títulos ---
+    enrich_limit = int(sys.argv[2]) if len(sys.argv) > 2 else ENRICH_LIMIT
+    print("[6] Enriqueciendo votos (límite %d fichas por ejecución)..."
+          % enrich_limit)
+    done, with_votes = enrich_votes(
+        session, catalogo, enriched, enrich_limit, new_urls=new_urls,
+        save=lambda: (save_catalog(), save_state()))
+    save_catalog()
+    save_state()
+    print("  Votos: %d fichas procesadas, %d con votos; "
+          "total enriquecido: %d" % (done, with_votes, len(enriched)))
 
     print()
     print("Listo. Total: %d títulos en catalogo-yetipelis.json" % len(catalogo))
