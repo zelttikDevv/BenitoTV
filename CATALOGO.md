@@ -78,6 +78,40 @@ ejecución y lo copia a `catalogo.json`.
   recomienda hacerlo de vez en cuando (p. ej. una vez al mes, o cuando se
   note que faltan géneros).
 
+## 5b. Votos (v1.6): la fila Populares
+
+Las tarjetas del listado solo traen la calificación, no los votos — por
+eso un 9.2 con 3 votos podía encabezar Populares. Desde la v1.6, cada
+ejecución del workflow **enriquece votos**: descarga la ficha de unos
+300 títulos y guarda `votos` (JSON-LD `aggregateRating.ratingCount`,
+el mismo dato que muestra la ficha en la app). Prioridad: estrenos de
+la ejecución primero, luego los títulos con TMDB (catálogo
+establecido), luego el resto por valoración. El progreso persiste en
+`_scrape_state.json` (`enriched`): cada día avanzan ~300 fichas y el
+catálogo converge en días. La app (v1.6+) solo pone en Populares los
+títulos con **500+ votos** (o **100+** si son del año en curso, 2026);
+los títulos sin votos siguen navegables en el resto de filas, pestañas
+y búsqueda. Los títulos en escritura no latina no se enriquecen (el
+merge los descarta igualmente).
+
+## 5c. Votos de TMDB (v1.6.3): Populares con el conteo global
+
+TMDB (themoviedb.org) tiene una API pública y gratis que devuelve el
+número de votos de cada título (`vote_count`). Desde la v1.6.3, cada
+ejecución del workflow **enriquece con TMDB**: por cada título con
+TMDB id (8.295 en el catálogo) consulta `GET /3/movie/{id}` o
+`GET /3/tv/{id}` con `language=es-MX` y guarda el conteo en el campo
+nuevo `votos_tmdb` (NO pisa `votos`: son conteos de fuentes distintas;
+la app usa el mayor de los dos). Además rellena `generos`, `poster`,
+`sinopsis` y `rating` solo si faltan. Ritmo: 500 títulos por ejecución
+(~3 peticiones/s, muy por debajo del límite de TMDB), reanudable vía
+`_scrape_state.json` (`enriched_tmdb`); las fichas que no cargan no se
+marcan y se reintentan al día siguiente. La clave vive como secreto
+del repo (`TMDB_API_KEY`); si no está, el paso se salta sin fallar y
+el catálogo sale igual. TMDB es solo metadatos: el video sigue siendo
+por YetiPelis. Prioridad: títulos de 2020–2026 primero (los únicos
+que pueden entrar en Populares), luego el resto por valoración.
+
 ## 6. Si algo falla
 
 - Si YetiPelis está caído o pone un reto de Cloudflare, el job **no falla**:
@@ -92,5 +126,9 @@ ejecución y lo copia a `catalogo.json`.
 
 Cada entrada de `catalogo.json` tiene: `id`, `tipo` (`pelicula`/`serie`),
 `titulo`, `anio`, `rating`, `generos`, `poster`, `backdrop`, `url`, `watch`,
-`duracion`, `sinopsis`. Los títulos nuevos de YetiPelis llevan id
-`yp-<slug>`; los que coinciden con el catálogo viejo conservan su id TMDB.
+`duracion`, `sinopsis` y, desde la v1.6, `votos` (nº de votos del sitio)
+y `votos_updated` (fecha del enriquecimiento) cuando el título ya fue
+enriquecido; desde la v1.6.3, `votos_tmdb` (nº de votos de TMDB) y
+`votos_tmdb_updated` cuando el título ya fue enriquecido con TMDB. Los
+títulos nuevos de YetiPelis llevan id `yp-<slug>`; los
+que coinciden con el catálogo viejo conservan su id TMDB.
