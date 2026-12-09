@@ -1,0 +1,89 @@
+# BenitoTv — Actualizar catálogo (diario)
+#
+# Scrapea los listados de YetiPelis, fusiona con el catálogo publicado y
+# publica el resultado en catalogo.json (lo que descarga la app).
+#
+# - Diario: 06:00 UTC, scrape INCREMENTAL (5 páginas por listado; los
+#   listados van de newest-first, así la página 1 —que se re-descarga
+#   siempre— trae los títulos nuevos). Rápido y dentro de la cuota
+#   gratuita de Actions. El scrape completo (~1 hora) NO corre a diario.
+# - Manual: Actions → "Actualizar catálogo" → Run workflow. Con la opción
+#   "Scrape completo" se recorren TODAS las páginas (también rellena los
+#   géneros de los títulos nuevos, que el incremental no alcanza).
+#
+# Si el scrape falla (p. ej. YetiPelis caído o reto de Cloudflare), el job
+# NO falla: se conserva el catálogo publicado y simplemente no hay commit.
+# Solo se hace commit+push cuando algo cambió de verdad.
+
+name: Actualizar catálogo
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # diario, 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      full_run:
+        description: "Scrape completo (todas las páginas, ~1 hora; rellena géneros)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # necesario para hacer commit+push con GITHUB_TOKEN
+
+# Evita dos ejecuciones pisándose (el completo tarda ~1 h).
+concurrency:
+  group: catalogo
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Scrapear YetiPelis (incremental, 5 páginas por listado)
+        if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
+        run: python3 scripts/scrape_yetipelis.py 5
+
+      - name: Scrapear YetiPelis (completo)
+        if: ${{ inputs.full_run == true }}
+        run: python3 scripts/scrape_yetipelis.py
+
+      - name: Validar el scrape
+        id: check
+        run: |
+          if python3 -c "import json; d = json.load(open('catalogo-yetipelis.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0; print(f'scrape OK: {len(d)} títulos')"; then
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::catalogo-yetipelis.json inválido o vacío; se conserva el catálogo publicado"
+            echo "valid=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fusionar catálogos
+        if: steps.check.outputs.valid == 'true'
+        run: |
+          python3 scripts/merge_catalogs.py
+          cp catalogo-merged.json catalogo.json
+          python3 -c "import json; d = json.load(open('catalogo.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0; print(f'catalogo.json: {len(d)} títulos')"
+
+      - name: Publicar cambios (solo si hay)
+        if: steps.check.outputs.valid == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add catalogo.json catalogo-yetipelis.json _scrape_state.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios: nada que publicar."
+          else
+            git commit -m "Actualizar catálogo $(date -u +%Y-%m-%d)"
+            git push
+          fi
