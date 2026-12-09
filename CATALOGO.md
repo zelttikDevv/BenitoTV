@@ -25,9 +25,14 @@ las rutas:
 |---|---|
 | `catalogo.json` | `catalogo.json` |
 | `catalogo-yetipelis.json` | `catalogo-yetipelis.json` |
+| `catalogo-cineflix.json` | `catalogo-cineflix.json` |
 | `_scrape_state.json` | `_scrape_state.json` |
 | `scripts/scrape_yetipelis.py` | `scripts/scrape_yetipelis.py` |
+| `scripts/scrape_cineflix.py` | `scripts/scrape_cineflix.py` |
 | `scripts/merge_catalogs.py` | `scripts/merge_catalogs.py` |
+| `scripts/enrich_tmdb.py` | `scripts/enrich_tmdb.py` |
+| `scripts/enrich_omdb.py` | `scripts/enrich_omdb.py` |
+| `scripts/enrich_trakt.py` | `scripts/enrich_trakt.py` |
 | `requirements.txt` | `requirements.txt` |
 | `.github/workflows/catalog.yml` | `.github/workflows/catalog.yml` |
 | `README.md` (este archivo) | `README.md` |
@@ -45,11 +50,18 @@ ejecución y lo copia a `catalogo.json`.
 - **Manual:** pestaña **Actions** → workflow **"Actualizar catálogo"** →
   **Run workflow**. Ahí se puede activar la opción **"Scrape completo"**
   (ver §5).
-- Usa solo `GITHUB_TOKEN` (el token automático del workflow). **No hacen
-  falta secretos.**
-- Pasos: scrape incremental → validar → fusionar → copiar a
-  `catalogo.json` → commit + push **solo si algo cambió** (si no hay
-  cambios, no hay commit y el job termina en verde).
+- Usa `GITHUB_TOKEN` (el token automático del workflow) para el
+  commit+push. Los enriquecimientos usan secretos opcionales del repo:
+  `TMDB_API_KEY` (§5c), `OMDB_API_KEY` (§5d) y `TRAKT_CLIENT_ID`
+  (§5e). Si un secreto no está, su paso se salta sin fallar y el
+  catálogo sale igual.
+- Pasos: scrape incremental → validar → fusionar → enriquecer TMDB →
+  enriquecer OMDb → enriquecer Trakt → copiar a `catalogo.json` →
+  commit + push **solo si algo cambió** (si no hay cambios, no hay
+  commit y el job termina en verde). Desde la v1.7.6 el scrape
+  incluye CineFlix como segundo origen (ver §5f): su paso de
+  validación aparta el JSON si es inválido o vacío y el merge sigue
+  solo con YetiPelis.
 
 ## 4. Cómo comprobar que una ejecución funcionó
 
@@ -112,12 +124,119 @@ el catálogo sale igual. TMDB es solo metadatos: el video sigue siendo
 por YetiPelis. Prioridad: títulos de 2020–2026 primero (los únicos
 que pueden entrar en Populares), luego el resto por valoración.
 
+## 5d. Votos de IMDb vía OMDb (v1.7.3): Populares con el conteo mayor
+
+IMDb no tiene API pública; OMDb (omdbapi.com) es la vía pública a sus
+datos: una llamada devuelve `imdbVotes` (el número de votos de IMDb),
+`imdbRating`, Rotten Tomatoes y Metacritic. Desde la v1.7.3, cada
+ejecución del workflow **enriquece con OMDb**: por cada título
+resuelve su id de IMDb (campo `imdb` guardado, TMDB `external_ids`, o
+búsqueda por título+año+tipo) y guarda el conteo en el campo nuevo
+`votos_imdb` (NO pisa `votos` ni `votos_tmdb`: son conteos de fuentes
+distintas; la app usa el mayor de los tres) y la calificación en
+`rating_imdb`. Los votos de IMDb son los más grandes de las tres
+fuentes (una película popular tiene 100.000–1.000.000+ votos en IMDb,
+frente a 10.000–30.000 en TMDB y 2–100 en el sitio), así que son los
+que más pesan al ordenar. Ritmo: 1.000 títulos por ejecución (el
+límite diario de la clave gratis), reanudable vía
+`_scrape_state.json` (`enriched_omdb`); las fichas que no cargan, no
+se encuentran o traen votos "N/A" no se marcan y se reintentan al día
+siguiente. La clave vive como secreto del repo (`OMDB_API_KEY`); si
+no está, el paso se salta sin fallar y el catálogo sale igual. OMDb
+es solo metadatos: el video sigue siendo por YetiPelis. Prioridad:
+títulos de 2020–2026 primero, luego el resto por valoración. OJO:
+OMDb devuelve HTTP 200 incluso en fallo — un título no encontrado
+viene como `{"Response":"False",...}` y hay que comprobar `Response`
+antes de tocar el resto; una clave inválida es 401 y detiene el paso
+sin fallar el job.
+
+## 5e. Votos de Trakt (v1.7.3): cuarta fuente, cubre huecos de IMDb
+
+Trakt (trakt.tv) es una comunidad de cinéfilos/seriéfilos con API
+pública y gratis: `GET /movies/{imdb}/ratings` (o
+`/shows/{imdb}/ratings`) devuelve la calificación de Trakt y el
+número de usuarios que han puntuado el título (`votes`). Desde la
+v1.7.3, cada ejecución del workflow **enriquece con Trakt** y guarda
+el conteo en el campo nuevo `votos_trakt` (NO pisa `votos`,
+`votos_tmdb` ni `votos_imdb`: son conteos de fuentes distintas; la
+app usa el mayor de los cuatro) y la calificación en `rating_trakt`.
+Los votos de Trakt son menores que los de IMDb pero mayores que los
+del sitio (una película popular tiene ~50.000 votos en Trakt —
+Shawshank 50.352 — frente a 3.200.000 en IMDb y 2–100 en el sitio),
+así que Trakt rara vez gana el `max()`, pero cubre los títulos
+donde IMDb no tiene dato (series, estrenos, cine no anglosajón).
+Ritmo: 2.000 títulos por ejecución (el límite de Trakt es generoso:
+1.000 llamadas cada 5 minutos), reanudable vía
+`_scrape_state.json` (`enriched_trakt`); las fichas que no cargan
+(404, red, JSON sin `votes`) no se marcan y se reintentan al día
+siguiente. El Client ID vive como secreto del repo
+(`TRAKT_CLIENT_ID`); si no está, el paso se salta sin fallar y el
+catálogo sale igual. Trakt es solo metadatos: el video sigue siendo
+por YetiPelis. Prioridad: títulos de 2020–2026 primero, luego el
+resto por valoración. OJO: la llamada usa el id de IMDb (`tt...`),
+nunca el id numérico de TMDB — un número sin prefijo colisiona con
+los ids propios de Trakt y podría devolver los votos de OTRA
+película; el id de IMDb se toma del campo `imdb` guardado o se
+resuelve por TMDB `external_ids`, y sin él el título se salta.
+Tampoco se usa `?extended=all`: esa variante devuelve las
+calificaciones externas (TMDB, IMDb, RT…) en vez de los votos de
+Trakt, y OMDb ya cubre IMDb/RT/Metacritic.
+
+## 5f. CineFlix, segundo origen (v1.7.6): multi-fuente
+
+Desde la v1.7.6 el catálogo es multi-fuente: YetiPelis + CineFlix
+(cineflix.click). CineFlix complementa a YetiPelis — hay títulos
+donde YetiPelis no tiene servidores directos y CineFlix sí (p. ej.
+Grey's Anatomy T1:E1 y T1:E2) — y la app resuelve el video por
+cualquiera de las dos fuentes.
+
+**Qué añade:** `scripts/scrape_cineflix.py` recorre los listados
+`/peliculas` y `/series` (mismo CLI que el scraper de YetiPelis:
+`python3 scripts/scrape_cineflix.py [N]`, N páginas por listado,
+sin argumento = completo; el diario pasa 5) y guarda
+`catalogo-cineflix.json`. Cada tarjeta del listado trae el TMDB id
+en `data-id` (`movie:<tmdb>` / `tv:<tmdb>`) y la página de ver en
+`data-watch`, así que cada entrada lleva `id` = TMDB numérico y
+`url_cineflix` = la URL de ver (`https://cineflix.click/ver/pelicula/<tmdb>`
+o `https://cineflix.click/ver/serie/<tmdb>/1/1`), más título, año,
+rating, géneros (los de series en inglés se normalizan a español:
+"Sci-Fi & Fantasy" → "Ciencia ficción y fantasía"), póster y
+backdrop de TMDB. Las tarjetas no traen votos: los votos siguen
+llegando por TMDB/OMDb/Trakt (§5c–§5e).
+
+**Cruce (TMDB primero):** `merge_catalogs.py` cruza cada entrada
+de CineFlix con el catálogo fusionado por TMDB id numérico cuando
+ambos lados lo tienen, y por (título normalizado, año, tipo) cuando
+a un lado le falta. En un cruce, la entrada existente conserva su
+`url`/`watch` de YetiPelis y SOLO se le añade `url_cineflix`;
+las entradas solo de CineFlix entran con id = TMDB numérico,
+`url_cineflix` y SIN campo `url` (la app tolera que falte).
+Si la entrada de CineFlix trae `votos`, se aplica el mismo max-wins
+que en el cruce YetiPelis. Re-correr el merge sobre un catálogo ya
+fusionado es estable (idempotente).
+
+**Si CineFlix falla:** sus listados a veces devuelven un reto de
+Cloudflare (403 "Just a moment...") o respuestas chunked truncadas;
+el scraper reintenta cada página con backoff (5 intentos) y registra
+las fallidas en `_scrape_state.json` (`fetched_cineflix` /
+`failed_cineflix`) para reintentarlas al día siguiente. Si un
+listado falla por completo, el script NO borra el
+`catalogo-cineflix.json` anterior y el workflow valida el JSON: si
+es inválido o vacío, lo aparta (`catalogo-cineflix.json.bad`) y el
+merge sigue solo con YetiPelis — el catálogo se publica igual y el
+job termina en verde. CineFlix nunca bloquea la publicación.
+
 ## 6. Si algo falla
 
 - Si YetiPelis está caído o pone un reto de Cloudflare, el job **no falla**:
   se conserva el catálogo publicado y simplemente no hay commit ese día.
   Al día siguiente se reintenta solo (las páginas fallidas quedan en
   `_scrape_state.json` y se reintentan).
+- Si CineFlix está caído o pone un reto de Cloudflare, el catálogo se
+  publica igual solo con YetiPelis (ver §5f): se reutiliza el
+  `catalogo-cineflix.json` anterior si lo hay, y si el JSON sale
+  inválido o vacío se aparta y el merge lo ignora. El job no falla
+  por CineFlix.
 - Si un job sale en rojo, revisar el log del paso que falló en la pestaña
   Actions. El catálogo publicado nunca se rompe por un fallo: solo se
   publica lo que el paso de validación comprueba como JSON válido y no vacío.
@@ -129,6 +248,70 @@ Cada entrada de `catalogo.json` tiene: `id`, `tipo` (`pelicula`/`serie`),
 `duracion`, `sinopsis` y, desde la v1.6, `votos` (nº de votos del sitio)
 y `votos_updated` (fecha del enriquecimiento) cuando el título ya fue
 enriquecido; desde la v1.6.3, `votos_tmdb` (nº de votos de TMDB) y
-`votos_tmdb_updated` cuando el título ya fue enriquecido con TMDB. Los
-títulos nuevos de YetiPelis llevan id `yp-<slug>`; los
-que coinciden con el catálogo viejo conservan su id TMDB.
+`votos_tmdb_updated` cuando el título ya fue enriquecido con TMDB;
+desde la v1.7.3, `votos_imdb` (nº de votos de IMDb vía OMDb),
+`rating_imdb` (calificación de IMDb, 1 decimal),
+`votos_imdb_updated` y `imdb` (id de IMDb, `tt...`) cuando el título
+ya fue enriquecido con OMDb; desde la v1.7.3, `votos_trakt` (nº de
+votos de Trakt), `rating_trakt` (calificación de Trakt, 1 decimal)
+y `votos_trakt_updated` cuando el título ya fue enriquecido con
+Trakt. El progreso de cada enriquecimiento vive
+en `_scrape_state.json`: `enriched` (votos del sitio), `enriched_tmdb`,
+`enriched_omdb` y `enriched_trakt`. Los títulos nuevos de YetiPelis llevan id
+`yp-<slug>`; los que coinciden con el catálogo viejo conservan su id
+TMDB. Desde la v1.7.6, las entradas con fuente CineFlix llevan además
+`url_cineflix` (la URL de ver en cineflix.click); las entradas solo de
+CineFlix llevan id = TMDB numérico y NO llevan campo `url`. El progreso
+del scrape de CineFlix vive también en `_scrape_state.json`:
+`fetched_cineflix` (páginas de listado ya descargadas) y
+`failed_cineflix` (páginas fallidas, a reintentar).
+
+## 8. Nota para la app (v1.7.3) — ESPECIFICACIÓN, no implementada aquí
+
+La app debe leer los campos nuevos de OMDb (`votos_imdb`,
+`rating_imdb`, `imdb`) y de Trakt (`votos_trakt`, `rating_trakt`)
+en `YetiApi.parseCatalog`, igual que ya lee `votos_tmdb`:
+
+1. **`effectiveVotes` pasa a ser el mayor de CUATRO fuentes:**
+   `max(votos, votos_tmdb, votos_imdb, votos_trakt)`. Los votos de
+   IMDb son los más grandes (una popular tiene 100.000–1.000.000+),
+   así que en la práctica `effectiveVotes` será casi siempre el
+   conteo de IMDb cuando exista. Los votos de Trakt son menores
+   (una popular tiene ~50.000 — Shawshank 50.352 — frente a
+   3.235.958 en IMDb), así que Trakt rara vez gana el `max()`,
+   pero cubre los títulos donde IMDb no tiene dato (series,
+   estrenos, cine no anglosajón): ahí `votos_trakt` es el que
+   evita que el título caiga al nivel E. `rating` (la calificación
+   que se muestra) NO cambia: sigue siendo la del sitio/TMDB;
+   `rating_imdb` y `rating_trakt` son solo datos extra (no se
+   muestran por ahora).
+2. **Recalibrar los niveles de votos (v1.7.2) para la escala IMDb.**
+   Los niveles actuales (A ≥500, B ≥100, C ≥10, D 1–9, E 0) se
+   saturarían: con datos IMDb, casi cualquier película conocida tiene
+   más de 500 votos y caería en A, con lo que el nivel dejaría de
+   distinguir nada. Propuesta (escala logarítmica, un orden de
+   magnitud por nivel, igual que ahora):
+   - **A ≥100.000** — superpopulares (blockbusters; p. ej. Shawshank
+     tiene 3.235.958 votos IMDb).
+   - **B ≥10.000** — populares (una película conocida típica).
+   - **C ≥1.000** — conocidas (tienen tracción real).
+   - **D ≥100** — algo de tracción.
+   - **E <100** — pocos votos: la calificación no es de fiar (un 9.5
+     con 2 votos sigue sin valer; esto es lo que pedía Bryan).
+   Razonamiento: IMDb es ~100× TMDB en votos (popular TMDB 10.000–
+   30.000 ≈ IMDb 100.000–1.000.000), así que los umbrales se mueven
+   ~100× respecto a los actuales y la escalera 10× entre niveles se
+   mantiene. Un título que solo tenga votos del sitio o de TMDB (sin
+   IMDb aún) se clasifica con los mismos umbrales: p. ej. Wildwood
+   (109 votos del sitio, 0 TMDB, 0 IMDb) caería en D hasta que llegue
+   su dato IMDb — correcto, porque 109 votos no son "muchos" en
+   escala IMDb. El orden dentro de cada nivel sigue siendo año DESC,
+   luego puntuación, como en v1.7.1/v1.7.2.
+3. **Populares:** las barras de elegibilidad (2026 ≥100, resto ≥500)
+   también deben recalibrarse en la misma proporción, o mejor:
+   usar los niveles — elegible = nivel A o B (≥10.000 votos
+   efectivos). Lo decide el build de la app (v1.7.3), no la nube.
+4. **No romper nada:** `votos_imdb` / `votos_trakt` ausentes = 0
+   (títulos sin enriquecer OMDb/Trakt se comportan como hoy); el
+   parseo debe tolerar que los campos no existan, como ya hace
+   con `votos_tmdb`.

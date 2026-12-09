@@ -17,8 +17,23 @@ resultado si se vuelve a correr con las mismas entradas).
   BENITOTV_ROOT  raíz del repo (por defecto: padre de scripts/)
   CATALOGO_OLD   catálogo base (por defecto: <root>/catalogo.json)
   CATALOGO_NEW   scrape de YetiPelis (por defecto: <root>/catalogo-yetipelis.json)
+  CATALOGO_CINEFLIX scrape de CineFlix
+                 (por defecto: <root>/catalogo-cineflix.json; si el
+                 archivo NO existe o es inválido, el merge se
+                 comporta EXACTAMENTE como antes: solo YetiPelis)
   CATALOGO_OUT   salida (por defecto: <root>/catalogo-merged.json;
                  el workflow la copia a catalogo.json)
+
+Dedup CineFlix (v1.7.6, multi-fuente): el cruce con CineFlix es por
+TMDB id primero (las entradas de CineFlix SIEMPRE traen el id
+numérico de TMDB; las del catálogo lo traen en `id` o en `tmdb`) y
+por (título normalizado, año, tipo) cuando un lado no tiene TMDB id.
+En un cruce, la entrada existente conserva su `url`/`watch` de
+YetiPelis y SOLO se le añade `url_cineflix`; las entradas solo de
+CineFlix entran con id = TMDB numérico, `url_cineflix` y SIN campo
+`url`. Re-correr el merge sobre un catálogo ya fusionado es estable
+(idempotente): el cruce vuelve a encontrar las mismas entradas y
+repone el mismo `url_cineflix`.
 
 Output: catalogo-merged.json (sources untouched).
 """
@@ -28,6 +43,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.environ.get("BENITOTV_ROOT") or os.path.dirname(SCRIPT_DIR)
 OLD = os.environ.get("CATALOGO_OLD") or os.path.join(ROOT, "catalogo.json")
 NEW = os.environ.get("CATALOGO_NEW") or os.path.join(ROOT, "catalogo-yetipelis.json")
+CINEFLIX = os.environ.get("CATALOGO_CINEFLIX") or os.path.join(ROOT, "catalogo-cineflix.json")
 OUT = os.environ.get("CATALOGO_OUT") or os.path.join(ROOT, "catalogo-merged.json")
 
 def norm_title(t):
@@ -42,6 +58,14 @@ def slug_from_url(url):
     m = re.search(r"/series/([a-z0-9\-]+)", url or "")
     if m:
         return "yp-" + m.group(1)
+    return ""
+
+def tmdb_num(e):
+    """TMDB id numérico de una entrada (de `tmdb` o de `id`), o ""."""
+    for f in ("tmdb", "id"):
+        v = str(e.get(f) or "").strip()
+        if v.isdigit():
+            return v
     return ""
 
 def load(path):
@@ -150,6 +174,82 @@ for e in new:
         merged[k] = ne
         stats["new_only"] += 1
 
+# --- v1.7.6: cruce con CineFlix (multi-fuente) ---
+# Si no hay catalogo-cineflix.json (o es inválido), este bloque no
+# hace nada: el merge es EXACTAMENTE el de antes.
+cf = None
+if os.path.exists(CINEFLIX):
+    try:
+        cf = load(CINEFLIX)
+        if not isinstance(cf, list):
+            raise ValueError("no es una lista JSON")
+    except Exception as e:
+        print(f"cineflix: {CINEFLIX} inválido ({e}); se ignora")
+        cf = None
+if cf is None:
+    print("cineflix: sin catalogo-cineflix.json; merge solo YetiPelis")
+else:
+    print(f"cineflix: {len(cf)} entradas")
+    # Índice por TMDB id numérico (de `tmdb` o de `id`) sobre lo ya
+    # fusionado; el primero gana si dos entradas compartieran id.
+    by_tmdb = {}
+    for e in merged.values():
+        t = tmdb_num(e)
+        if t and t not in by_tmdb:
+            by_tmdb[t] = e
+    for e in cf:
+        if not norm_title(e.get("titulo")):
+            continue
+        t = tmdb_num(e)
+        base = by_tmdb.get(t) if t else None
+        how = "tmdb" if base is not None else None
+        if base is None:
+            k = key_of(e)
+            base = merged.get(k)
+            how = "key" if base is not None else None
+        if base is not None:
+            # Cruce: la entrada existente conserva su url/watch de
+            # YetiPelis; SOLO se añade url_cineflix (y se rellenan
+            # los campos que falten, como hace el cruce YetiPelis).
+            if e.get("url_cineflix"):
+                base["url_cineflix"] = e["url_cineflix"]
+            for f in ("poster", "backdrop"):
+                if not base.get(f) and e.get(f):
+                    base[f] = e[f]
+            if not base.get("rating") and e.get("rating"):
+                base["rating"] = e["rating"]
+            for g in e.get("generos", []) or []:
+                if g not in base.setdefault("generos", []):
+                    base["generos"].append(g)
+            # votos del sitio: mismo max-wins que en el cruce
+            # YetiPelis (las tarjetas de CineFlix hoy no traen
+            # votos; si algún día los traen, esto ya los cubre).
+            nv = e.get("votos") or 0
+            ov = base.get("votos") or 0
+            if nv or ov:
+                if nv >= ov:
+                    base["votos"] = nv
+                    if e.get("votos_updated"):
+                        base["votos_updated"] = e["votos_updated"]
+                else:
+                    base["votos"] = ov
+            stats["cf_in_both_" + how] += 1
+        else:
+            # Solo CineFlix: id = TMDB numérico, url_cineflix, y
+            # SIN campo url/watch (la app tolera que falte url).
+            ne = dict(e)
+            ne.pop("url", None)
+            ne.pop("watch", None)
+            if t:
+                ne["id"] = t
+            elif not ne.get("id"):
+                ne["id"] = ("cf-" + norm_title(ne.get("titulo"))
+                            + "-" + str(ne.get("anio") or ""))
+            merged[key_of(ne)] = ne
+            if t and t not in by_tmdb:
+                by_tmdb[t] = ne
+            stats["cf_only"] += 1
+
 out = list(merged.values())
 # stable order: movies then series, by title
 out.sort(key=lambda e: (e.get("tipo") != "pelicula", (e.get("titulo") or "").lower()))
@@ -163,6 +263,8 @@ no_genre = sum(1 for e in out if not e.get("generos"))
 non_latin = sum(1 for e in out if any(ord(c) > 0x24F and not c.isdigit() and c not in " -'’.,:!?" for c in (e.get("titulo") or "")) and not all(ord(c) < 128 for c in (e.get("titulo") or "")))
 print(f"merged total: {len(out)}  by type: {dict(by_type)}")
 print(f"stats: {dict(stats)}")
+with_cineflix = sum(1 for e in out if e.get("url_cineflix"))  # v1.7.6
+print(f"with url_cineflix: {with_cineflix}")
 with_votes = sum(1 for e in out if e.get("votos"))  # v1.6
 with_votes_tmdb = sum(1 for e in out if e.get("votos_tmdb"))  # v1.6.3
 with_votes_imdb = sum(1 for e in out if e.get("votos_imdb"))  # v1.7.3
