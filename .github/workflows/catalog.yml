@@ -65,13 +65,17 @@ jobs:
         if: ${{ inputs.full_run == true }}
         run: python3 -u scripts/scrape_yetipelis.py
 
-      # CineFlix (v1.7.6, multi-fuente): segundo origen del catálogo.
-      # Sus listados (/peliculas, /series) a veces devuelven un reto
-      # de Cloudflare o respuestas truncadas; el script reintenta con
-      # backoff y, si el listado falla, NO borra el
-      # catalogo-cineflix.json anterior. El scrape nunca hace fallar
-      # el job: si no hay JSON válido, el paso de validación de abajo
-      # lo aparta y el merge sigue solo con YetiPelis.
+      # CineFlix (v1.7.7, multi-fuente): segundo origen del catálogo.
+      # El dominio viejo (cineflix.click) dejó de responder a CI con
+      # 403 y el sitio se mudó a cineflix.app, cuya capa de datos es
+      # la API pública https://api.viewflix.app (sin auth, sin
+      # Cloudflare; verificado en vivo 2026-12-10). El script
+      # enumera /peliculas/, /series/ y /animes/ por skip/limit y
+      # descarga la ficha de cada título nuevo. Si un listado falla,
+      # NO borra el catalogo-cineflix.json anterior. El scrape nunca
+      # hace fallar el job: si no hay JSON válido, el paso de
+      # validación de abajo lo aparta y el merge sigue solo con
+      # YetiPelis.
       - name: Scrapear CineFlix (incremental, 5 páginas por listado)
         if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
         run: python3 -u scripts/scrape_cineflix.py 5
@@ -104,6 +108,27 @@ jobs:
             echo "::warning::catalogo-cineflix.json inválido, vacío o ausente; el catálogo se publica solo con YetiPelis"
             echo "valid=false" >> "$GITHUB_OUTPUT"
             [ -f catalogo-cineflix.json ] && mv catalogo-cineflix.json catalogo-cineflix.json.bad || true
+          fi
+
+      # Mapeo CineFlix→TMDB (v1.7.7): el dominio nuevo (cineflix.app)
+      # no expone TMDB id; este paso resuelve cada entrada CineFlix
+      # a su TMDB id por búsqueda estricta (título exacto + año
+      # exacto + tipo, con desempate por género/reparto) y lo guarda
+      # en el campo `tmdb` de catalogo-cineflix.json, para que el
+      # merge cruce por él. Los títulos sin mapeo seguro quedan sin
+      # `tmdb` y van a cineflix-tmdb-review.json (cola de revisión
+      # manual); nunca se fuerza un id dudoso. Sin TMDB_API_KEY el
+      # paso se salta sin fallar y el merge cruza por
+      # (título, año, tipo) como antes.
+      - name: Mapear CineFlix a TMDB
+        if: steps.check_cineflix.outputs.valid == 'true'
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -z "$TMDB_API_KEY" ]; then
+            echo "::notice::TMDB_API_KEY no configurada: se omite el mapeo CineFlix→TMDB (el merge cruza por título+año+tipo)"
+          else
+            python3 -u scripts/map_tmdb_cineflix.py
           fi
 
       - name: Fusionar catálogos
@@ -190,8 +215,10 @@ jobs:
           git add catalogo.json catalogo-yetipelis.json _scrape_state.json
           # CineFlix es opcional: solo se añade si el archivo existe
           # (si el scrape falló, no hay nada que añadir y el catálogo
-          # sale igual solo con YetiPelis).
+          # sale igual solo con YetiPelis). La cola de revisión del
+          # mapeo TMDB (v1.7.7) también se commitea si existe.
           [ -f catalogo-cineflix.json ] && git add catalogo-cineflix.json || true
+          [ -f cineflix-tmdb-review.json ] && git add cineflix-tmdb-review.json || true
           if git diff --cached --quiet; then
             echo "Sin cambios: nada que publicar."
           else
