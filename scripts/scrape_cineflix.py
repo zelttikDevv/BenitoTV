@@ -385,6 +385,25 @@ def main():
         except Exception:
             pass
 
+    # --- alcance de las fallidas (v1.7.8, workflow por partes) ---
+    # Cada ejecución solo recorre sus TYPES (CINEFLIX_TYPES): las
+    # fallidas de OTROS listados se apartan y NO se reintentan aquí
+    # (cada listado las reintenta en su propio job; antes, un job
+    # reintentaba fallidas ajenas y metía sus entradas en el archivo
+    # de sección equivocado). Al guardar, solo se escriben las
+    # propias: el job de publicación une las de cada sección por
+    # prefijo. Las claves "detail:cf-N" pertenecen al listado cuya
+    # ficha está en este catálogo.
+    def _own_failure(f):
+        for t in TYPES:
+            if f.startswith(t + ":") or f.startswith(t + "/"):
+                return True
+        if f.startswith("detail:"):
+            return f[len("detail:"):] in catalogo
+        return False
+
+    failed = [f for f in failed if _own_failure(f)]
+
     def save_state():
         state["fetched_cineflix"] = sorted(fetched)
         state["failed_cineflix"] = failed
@@ -411,7 +430,12 @@ def main():
                            % (API, tipo_api, PAGE_SIZE))
         if not isinstance(first, dict) or not isinstance(
                 first.get(cfg["list_key"]), list):
-            failed.append("%s/?skip=0&limit=%d" % (tipo_api, PAGE_SIZE))
+            # Formato "tipo:skip=0" (igual que el resto de páginas):
+            # así el reintento del final lo reconoce y, si la página
+            # ya se marcó fetched, la fallida se limpia (antes era
+            # "tipo/?skip=0&limit=100", que ningún reintento casaba
+            # y quedaba para siempre en failed_cineflix).
+            failed.append("%s:skip=0" % tipo_api)
             print("  X %s: no cargó la primera ventana" % label)
             return 0, False
         total = first.get(cfg["total_key"]) or 0

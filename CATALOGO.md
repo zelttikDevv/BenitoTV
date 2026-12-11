@@ -57,13 +57,18 @@ ejecución y lo copia a `catalogo.json`.
   `TMDB_API_KEY` (§5c), `OMDB_API_KEY` (§5d) y `TRAKT_CLIENT_ID`
   (§5e). Si un secreto no está, su paso se salta sin fallar y el
   catálogo sale igual.
-- Pasos: scrape incremental → validar → fusionar → enriquecer TMDB →
-  enriquecer OMDb → enriquecer Trakt → copiar a `catalogo.json` →
-  commit + push **solo si algo cambió** (si no hay cambios, no hay
-  commit y el job termina en verde). Desde la v1.7.6 el scrape
-  incluye CineFlix como segundo origen (ver §5f): su paso de
-  validación aparta el JSON si es inválido o vacío y el merge sigue
-  solo con YetiPelis.
+- Pasos (v1.7.8, workflow por partes): cada parte corre en SU propio
+  job en paralelo, con su propio límite de 6 h, y se pasa los archivos
+  por artefactos del run: `scrape-yetipelis` → `scrape-cineflix-*`
+  (películas, series y animes por separado) → `map-cineflix` (CineFlix
+  → TMDB id) → `merge` → `enrich-tmdb` / `enrich-omdb` / `enrich-trakt`
+  (en paralelo) → `publish` (une todo, valida y commitea solo si algo
+  cambió; si no hay cambios, no hay commit y el run termina en verde).
+  Cada job sube su avance parcial aunque se acabe el tiempo o falle,
+  así que la siguiente ejecución reanuda donde se quedó en vez de
+  empezar de cero (ver §5f). Desde la v1.7.6 el scrape incluye
+  CineFlix como segundo origen (ver §5f): su validación aparta el JSON
+  si es inválido o vacío y el merge sigue solo con YetiPelis.
 
 ## 4. Cómo comprobar que una ejecución funcionó
 
@@ -88,9 +93,11 @@ ejecución y lo copia a `catalogo.json`.
   nuevos que queden sin género se completan en un **scrape completo**.
 - **Scrape completo (manual):** Actions → "Actualizar catálogo" → Run
   workflow → marcar **"Scrape completo"**. Recorre TODAS las páginas
-  (~1 hora; retoma donde quedó gracias a `_scrape_state.json`). Se
-  recomienda hacerlo de vez en cuando (p. ej. una vez al mes, o cuando se
-  note que faltan géneros).
+  (tarda lo que tarde su parte más lenta — el scrape de películas de
+  CineFlix es el cuello de botella — y retoma donde quedó gracias a
+  `_scrape_state.json` y a los JSON de cada origen). Se recomienda
+  hacerlo de vez en cuando (p. ej. una vez al mes, o cuando se note
+  que faltan géneros).
 
 ## 5b. Votos (v1.6): la fila Populares
 

@@ -363,10 +363,17 @@ def main():
             pass
 
     def save_state():
+        # v1.7.8: se conservan TODAS las claves del estado (antes
+        # solo se guardaban fetched/failed/enriched y se BORRABAN
+        # las de los enriquecimientos y de CineFlix: cada ejecución
+        # volvía a enriquecer el mismo primer lote y la cobertura
+        # nunca crecía. Aquí solo se actualizan las 3 claves
+        # propias del scraper; el resto queda intacto).
+        state["fetched"] = sorted(fetched)
+        state["failed"] = failed
+        state["enriched"] = sorted(enriched)
         with open(STATE, "w", encoding="utf-8") as f:
-            json.dump({"fetched": sorted(fetched), "failed": failed,
-                       "enriched": sorted(enriched)},
-                      f, ensure_ascii=False, indent=1)
+            json.dump(state, f, ensure_ascii=False, indent=1)
 
     def save_catalog():
         with open(OUT, "w", encoding="utf-8") as f:
