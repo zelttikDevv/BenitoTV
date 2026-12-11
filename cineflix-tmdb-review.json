@@ -1,5 +1,32 @@
 [
  {
+  "id": "cf-1",
+  "titulo": "Desaparecido",
+  "anio": "2016",
+  "tipo": "anime",
+  "motivo": "sin_coincidencia",
+  "url_cineflix": "https://cineflix.app/info/anime/1/desaparecido-2016",
+  "candidatos": []
+ },
+ {
+  "id": "cf-849",
+  "titulo": "En Prepa a los 25",
+  "anio": "2018",
+  "tipo": "anime",
+  "motivo": "sin_coincidencia",
+  "url_cineflix": "https://cineflix.app/info/anime/849/en-prepa-a-los-25-2018",
+  "candidatos": []
+ },
+ {
+  "id": "cf-722",
+  "titulo": "Sin titulo",
+  "anio": "",
+  "tipo": "anime",
+  "motivo": "sin_titulo_o_anio",
+  "url_cineflix": "https://cineflix.app/info/anime/722/sin-titulo",
+  "candidatos": []
+ },
+ {
   "id": "cf-8350",
   "titulo": "007: Al servicio secreto de Su Majestad",
   "anio": "",
@@ -132,6 +159,87 @@
   "tipo": "pelicula",
   "motivo": "sin_titulo_o_anio",
   "url_cineflix": "https://cineflix.app/info/8732/anatomia-de-un-asesinato",
+  "candidatos": []
+ },
+ {
+  "id": "cf-54",
+  "titulo": "El Padrino",
+  "anio": "",
+  "tipo": "pelicula",
+  "motivo": "sin_titulo_o_anio",
+  "url_cineflix": "https://cineflix.app/info/54/el-padrino",
+  "candidatos": []
+ },
+ {
+  "id": "cf-7506",
+  "titulo": "La comezón del séptimo año",
+  "anio": "",
+  "tipo": "pelicula",
+  "motivo": "sin_titulo_o_anio",
+  "url_cineflix": "https://cineflix.app/info/7506/la-comezon-del-septimo-ano",
+  "candidatos": []
+ },
+ {
+  "id": "cf-5419",
+  "titulo": "La dama y el vagabundo",
+  "anio": "",
+  "tipo": "pelicula",
+  "motivo": "sin_titulo_o_anio",
+  "url_cineflix": "https://cineflix.app/info/5419/la-dama-y-el-vagabundo",
+  "candidatos": []
+ },
+ {
+  "id": "cf-4943",
+  "titulo": "Los Aristogatos",
+  "anio": "",
+  "tipo": "pelicula",
+  "motivo": "sin_titulo_o_anio",
+  "url_cineflix": "https://cineflix.app/info/4943/los-aristogatos",
+  "candidatos": []
+ },
+ {
+  "id": "cf-6009",
+  "titulo": "Milagro en la calle 34",
+  "anio": "",
+  "tipo": "pelicula",
+  "motivo": "sin_titulo_o_anio",
+  "url_cineflix": "https://cineflix.app/info/6009/milagro-en-la-calle-34",
+  "candidatos": []
+ },
+ {
+  "id": "cf-6075",
+  "titulo": "Querida, Agrandé al Bebé",
+  "anio": "1992",
+  "tipo": "pelicula",
+  "motivo": "sin_coincidencia",
+  "url_cineflix": "https://cineflix.app/info/6075/querida-agrande-al-bebe-1992",
+  "candidatos": []
+ },
+ {
+  "id": "cf-5025",
+  "titulo": "Shrek 4: Para Siempre",
+  "anio": "2010",
+  "tipo": "pelicula",
+  "motivo": "sin_coincidencia",
+  "url_cineflix": "https://cineflix.app/info/5025/shrek-4-para-siempre-2010",
+  "candidatos": []
+ },
+ {
+  "id": "cf-5372",
+  "titulo": "Sin Escape",
+  "anio": "1993",
+  "tipo": "pelicula",
+  "motivo": "sin_coincidencia",
+  "url_cineflix": "https://cineflix.app/info/5372/sin-escape-1993",
+  "candidatos": []
+ },
+ {
+  "id": "cf-1572",
+  "titulo": "Malcolm el de en Medio: La vida sigue siendo injusta",
+  "anio": "2026",
+  "tipo": "serie",
+  "motivo": "sin_coincidencia",
+  "url_cineflix": "https://cineflix.app/info/serie/1572/malcolm-el-de-en-medio-la-vida-sigue-siendo-injusta-2026",
   "candidatos": []
  }
 ]
