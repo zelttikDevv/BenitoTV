@@ -1755,6 +1755,43 @@
   "episodios": 12
  },
  {
+  "id": "cf-anime-792",
+  "tmdb": "91768",
+  "tipo": "anime",
+  "titulo": "Ascendance of a Bookworm",
+  "anio": "2019",
+  "rating": "",
+  "generos": [
+   "Animación",
+   "Drama",
+   "Ciencia ficción y fantasía"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/4cba584b27cdd317c5ff1e15aaa9722e_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/anime/792/ascendance-of-a-bookworm-2019",
+  "sinopsis": "Motosu Urano era una estudiante universitaria y ávida lectora que murió en un desafortunado e inoportuno accidente. Por fin había recibido la noticia de que trabajaría entre libros como siempre soñó. Cuando recuperó el sentido ya no era ella misma, había renacido como Myne, la hija de un soldado de bajo nivel adquisitivo. Su nuevo […]",
+  "actores": [
+   "森川智之",
+   "Takehito Koyasu",
+   "梅原裕一郎",
+   "内田彩",
+   "日野聡",
+   "井上和彦",
+   "三瓶由布子",
+   "前野智昭",
+   "Fumiko Orikasa",
+   "井口裕香",
+   "中島愛",
+   "小山剛志",
+   "中博史",
+   "速水奨",
+   "田村睦心",
+   "狩野翔"
+  ],
+  "temporadas": 1,
+  "episodios": 26
+ },
+ {
   "id": "cf-anime-651",
   "tmdb": "",
   "tipo": "anime",
@@ -9160,6 +9197,32 @@
   "episodios": 22
  },
  {
+  "id": "cf-anime-815",
+  "tmdb": "76821",
+  "tipo": "anime",
+  "titulo": "Gundam Build Divers",
+  "anio": "2018",
+  "rating": "",
+  "generos": [
+   "Animación",
+   "Acción y aventura",
+   "Ciencia ficción y fantasía",
+   "Infantil"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/8a2a20908c809715df0b87b2b5b7cc6a_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/anime/815/gundam-build-divers-2018",
+  "sinopsis": "",
+  "actores": [
+   "南真由",
+   "渕上舞",
+   "小林千晃",
+   "水中雅章"
+  ],
+  "temporadas": 1,
+  "episodios": 26
+ },
+ {
   "id": "cf-anime-92",
   "tmdb": "61414",
   "tipo": "anime",
@@ -16321,6 +16384,33 @@
   "episodios": 50
  },
  {
+  "id": "cf-anime-623",
+  "tmdb": "72677",
+  "tipo": "anime",
+  "titulo": "Mobile Suit Gundam 0083 Stardust Memory",
+  "anio": "1991",
+  "rating": "",
+  "generos": [
+   "Animación",
+   "Acción y aventura",
+   "Ciencia ficción y fantasía",
+   "Bélica y política"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/b7eefb043f4e16e81e4ba02d43576fac_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/anime/623/mobile-suit-gundam-0083-stardust-memory-1991",
+  "sinopsis": "",
+  "actores": [
+   "Ryō Horikawa",
+   "大塚明夫",
+   "佐久間レイ",
+   "小林清志",
+   "真柴摩利"
+  ],
+  "temporadas": 1,
+  "episodios": 13
+ },
+ {
   "id": "cf-anime-58",
   "tmdb": "45835",
   "tipo": "anime",
@@ -19193,6 +19283,35 @@
   ],
   "temporadas": 1,
   "episodios": 53
+ },
+ {
+  "id": "cf-anime-812",
+  "tmdb": "93593",
+  "tipo": "anime",
+  "titulo": "Pet",
+  "anio": "2020",
+  "rating": "",
+  "generos": [
+   "Animación",
+   "Drama",
+   "Misterio"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/0f4568cb610d47a2ad9e39cbfb814a98_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/anime/812/pet-2020",
+  "sinopsis": "La historia de suspenso gira en torno a unas personas que poseen la capacidad de infiltrarse en las mentes de las personas y manipular sus recuerdos. Sus poderes se han utilizado para encubrir incidentes, asesinatos y otras acciones. Estos poderes no solo pueden destruir los espíritus de otras personas, sino también corromper los corazones de […]",
+  "actores": [
+   "遊佐浩二",
+   "植田圭輔",
+   "谷山紀章",
+   "飛田展男",
+   "加瀬康之",
+   "咲野俊介",
+   "小野友樹",
+   "市道真央"
+  ],
+  "temporadas": 1,
+  "episodios": 13
  },
  {
   "id": "cf-anime-930",
@@ -22141,6 +22260,34 @@
    "Shizuka Itoh",
    "小倉唯",
    "喜多村英梨"
+  ],
+  "temporadas": 1,
+  "episodios": 12
+ },
+ {
+  "id": "cf-anime-910",
+  "tmdb": "98584",
+  "tipo": "anime",
+  "titulo": "Shachibato! President, It's Time for Battle!",
+  "anio": "2020",
+  "rating": "",
+  "generos": [
+   "Animación",
+   "Acción y aventura",
+   "Ciencia ficción y fantasía"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/172d4c04f49fd6523115d230770af329_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/anime/910/shachibato-president-its-time-for-battle-2020",
+  "sinopsis": "",
+  "actores": [
+   "市ノ瀬加那",
+   "八代拓",
+   "和氣あず未",
+   "上坂すみれ",
+   "Yui Horie",
+   "青山吉能",
+   "堀江瞬"
   ],
   "temporadas": 1,
   "episodios": 12
@@ -335905,6 +336052,27 @@
   "episodios": 8
  },
  {
+  "id": "cf-serie-650",
+  "tmdb": "243861",
+  "tipo": "serie",
+  "titulo": "El show de Vince Staples",
+  "anio": "2024",
+  "rating": "",
+  "generos": [
+   "Drama",
+   "Comedia"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/de5a40d6ec22030231d55277f7756b7a_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/serie/650/el-show-de-vince-staples-2024",
+  "sinopsis": "Con cierta fama y algo de fortuna, el rapero y actor Vince Staples experimenta los desafíos y las sorpresas de la vida cotidiana en su ciudad natal, The Beach.",
+  "actores": [
+   "Vince Staples"
+  ],
+  "temporadas": 2,
+  "episodios": 9
+ },
+ {
   "id": "cf-serie-329",
   "tmdb": "221291",
   "tipo": "serie",
@@ -336007,6 +336175,42 @@
   ],
   "temporadas": 1,
   "episodios": 12
+ },
+ {
+  "id": "cf-serie-1673",
+  "tmdb": "123349",
+  "tipo": "serie",
+  "titulo": "El sonido de la magia",
+  "anio": "2022",
+  "rating": "",
+  "generos": [
+   "Ciencia ficción y fantasía",
+   "Drama"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/22bbc8b390c5bafa33fb4d1dbf1b664a_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/serie/1673/el-sonido-de-la-magia-2022",
+  "sinopsis": "",
+  "actores": [
+   "Hwang Se-Hee",
+   "Kim Ba-da",
+   "Oh So-hyun",
+   "김규나",
+   "김혜은",
+   "김보윤",
+   "유재명",
+   "박하나",
+   "지창욱",
+   "조한철",
+   "임기홍",
+   "지혜원",
+   "최성은",
+   "최영준",
+   "홍정민",
+   "황인엽"
+  ],
+  "temporadas": 1,
+  "episodios": 6
  },
  {
   "id": "cf-serie-1618",
@@ -340580,6 +340784,33 @@
   ],
   "temporadas": 1,
   "episodios": 8
+ },
+ {
+  "id": "cf-serie-1725",
+  "tmdb": "106292",
+  "tipo": "serie",
+  "titulo": "Julie and the Phantoms",
+  "anio": "2020",
+  "rating": "",
+  "generos": [
+   "Ciencia ficción y fantasía",
+   "Comedia",
+   "Familia"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/af67ea69af9e845d7701186bb637c955_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/serie/1725/julie-and-the-phantoms-2020",
+  "sinopsis": "Julie es una adolescente que encuentra su pasión por la música y por la vida con la ayuda de una banda de chicos adolescentes, llamados The Phantoms, que han estado muertos durante 25 años. Para devolverles el favor, la muchacha decide ayudar al grupo a convertirse en aquello que siempre quisieron pero nunca pudieron ser.",
+  "actores": [
+   "Jadah Marie",
+   "Charlie Gillespie",
+   "Jeremy Shada",
+   "Madison Reyes",
+   "Owen Patrick Joyner",
+   "Sacha Carlson"
+  ],
+  "temporadas": 1,
+  "episodios": 9
  },
  {
   "id": "cf-serie-237",
@@ -358096,6 +358327,37 @@
   ],
   "temporadas": 1,
   "episodios": 6
+ },
+ {
+  "id": "cf-serie-1868",
+  "tmdb": "134029",
+  "tipo": "serie",
+  "titulo": "Una historia real",
+  "anio": "2021",
+  "rating": "",
+  "generos": [
+   "Drama",
+   "Crimen"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/d8ddbfd3ee387a69f2f5289d209c4b80_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/serie/1868/una-historia-real-2021",
+  "sinopsis": "La exitosa vida del actor y comediante, Kid, toma un giro repentino, cuando una parada en su ciudad natal, durante su gira mundial, desencadena una serie de eventos trágicos que amenazan con arruinar su carrera y lo involucran en una red de mentiras y mafia.",
+  "actores": [
+   "Chris Diamantopoulos",
+   "Tawny Newsome",
+   "Wesley Snipes",
+   "Ash Santos",
+   "John Ales",
+   "Theo Rossi",
+   "William Catlett",
+   "Billy Zane",
+   "Paul Adelstein",
+   "Kevin Hart",
+   "Lauren London"
+  ],
+  "temporadas": 1,
+  "episodios": 7
  },
  {
   "id": "cf-serie-380",
