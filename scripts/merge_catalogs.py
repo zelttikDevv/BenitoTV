@@ -24,10 +24,13 @@ resultado si se vuelve a correr con las mismas entradas).
   CATALOGO_OUT   salida (por defecto: <root>/catalogo-merged.json;
                  el workflow la copia a catalogo.json)
 
-Dedup CineFlix (v1.7.6, multi-fuente): el cruce con CineFlix es por
-TMDB id primero (las entradas de CineFlix SIEMPRE traen el id
-numérico de TMDB; las del catálogo lo traen en `id` o en `tmdb`) y
-por (título normalizado, año, tipo) cuando un lado no tiene TMDB id.
+Dedup CineFlix (v1.7.6, multi-fuente; v1.7.8: cruce por (TMDB id,
+namespace película/TV)): el cruce con CineFlix es por TMDB id
+primero — con el namespace: una película y una serie pueden
+compartir el mismo id numérico de TMDB (la película 1911 es "The
+13th Warrior" y la serie 1911 es "Bones"), así que el cruce usa
+(TMDB id, es-película) — y por (título normalizado, año, tipo)
+cuando un lado no tiene TMDB id.
 En un cruce, la entrada existente conserva su `url`/`watch` de
 YetiPelis y SOLO se le añade `url_cineflix`; las entradas solo de
 CineFlix entran con id = TMDB numérico, `url_cineflix` y SIN campo
@@ -67,6 +70,11 @@ def tmdb_num(e):
         if v.isdigit():
             return v
     return ""
+
+def is_movie(e):
+    """True si la entrada es película (namespace TMDB movie);
+    series y animes comparten el namespace TV."""
+    return (e.get("tipo") or "") == "pelicula"
 
 def load(path):
     with open(path, encoding="utf-8") as f:
@@ -190,18 +198,22 @@ if cf is None:
     print("cineflix: sin catalogo-cineflix.json; merge solo YetiPelis")
 else:
     print(f"cineflix: {len(cf)} entradas")
-    # Índice por TMDB id numérico (de `tmdb` o de `id`) sobre lo ya
-    # fusionado; el primero gana si dos entradas compartieran id.
+    # Índice por (TMDB id numérico, namespace película/TV) sobre lo
+    # ya fusionado; el primero gana si dos entradas compartieran
+    # (id, namespace). El namespace importa: TMDB numera películas
+    # y series por separado (1911 = "The 13th Warrior" como
+    # película y "Bones" como serie); cruzar solo por número pegaba
+    # la URL de "13 guerreros" en Bones (bug v1.7.8).
     by_tmdb = {}
     for e in merged.values():
         t = tmdb_num(e)
-        if t and t not in by_tmdb:
-            by_tmdb[t] = e
+        if t and (t, is_movie(e)) not in by_tmdb:
+            by_tmdb[(t, is_movie(e))] = e
     for e in cf:
         if not norm_title(e.get("titulo")):
             continue
         t = tmdb_num(e)
-        base = by_tmdb.get(t) if t else None
+        base = by_tmdb.get((t, is_movie(e))) if t else None
         how = "tmdb" if base is not None else None
         if base is None:
             k = key_of(e)
@@ -246,9 +258,38 @@ else:
                 ne["id"] = ("cf-" + norm_title(ne.get("titulo"))
                             + "-" + str(ne.get("anio") or ""))
             merged[key_of(ne)] = ne
-            if t and t not in by_tmdb:
-                by_tmdb[t] = ne
+            if t and (t, is_movie(ne)) not in by_tmdb:
+                by_tmdb[(t, is_movie(ne))] = ne
             stats["cf_only"] += 1
+
+    # Reparar URLs mal asignadas por cruces viejos (v1.7.8): si una
+    # entrada fusionada lleva un url_cineflix cuya URL pertenece hoy
+    # a una entrada CineFlix mapeada de otro (TMDB id, namespace),
+    # la URL se quita — el cruce de arriba ya la habrá puesto en la
+    # entrada correcta. Si la entrada dueña no está mapeada, o la
+    # entrada que lleva la URL tampoco, no se toca (el cruce por
+    # (título, año, tipo) puede ser legítimo y no hay con qué
+    # juzgarlo). Si la URL no está en los datos actuales de
+    # CineFlix, se conserva (los datos pueden estar incompletos en
+    # esta ejecución).
+    cf_by_url = {e.get("url_cineflix"): e for e in cf
+                 if e.get("url_cineflix")}
+    for e in merged.values():
+        u = e.get("url_cineflix")
+        if not u:
+            continue
+        owner = cf_by_url.get(u)
+        if owner is None:
+            continue
+        ot, et = tmdb_num(owner), tmdb_num(e)
+        if not ot or not et:
+            continue
+        if (ot, is_movie(owner)) != (et, is_movie(e)):
+            e.pop("url_cineflix", None)
+            stats["cf_repaired"] += 1
+    if stats.get("cf_repaired"):
+        print(f"cineflix: reparadas {stats['cf_repaired']} URLs mal "
+              f"asignadas")
 
 out = list(merged.values())
 # stable order: movies then series, by title

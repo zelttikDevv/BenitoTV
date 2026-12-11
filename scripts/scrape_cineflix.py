@@ -26,16 +26,21 @@ Qué hace:
     animes igual con /animes/{id} y /temporadas-anime/{id}/episodios
     (con respaldo a /temporadas/{id}/capitulos).
   - Guarda todo en catalogo-cineflix.json (se actualiza página a
-    página y se puede reanudar: las páginas ya descargadas se
-    saltan, salvo la primera, que se re-descarga siempre; las
-    fichas solo se descargan para títulos nuevos, salvo
-    CINEFLIX_REFRESH_DETAIL=1).
+    página y se puede reanudar: cada página se vuelve a pedir, pero
+    las fichas solo se descargan para títulos nuevos, salvo
+    CINEFLIX_REFRESH_DETAIL=1; el estado `fetched_cineflix` solo
+    marca qué páginas se completaron, no salta ninguna — antes
+    saltaba las páginas 1+ ya marcadas y, si el archivo de sección
+    empezaba vacío, sus títulos no llegaban nunca (bug v1.7.8)).
 
 El nuevo dominio NO expone TMDB id en ningún sitio: todo cuelga
 de ids internos secuenciales (p. ej. "Pecadores" es el id interno
 4875, TMDB 1233413; Grey's Anatomy es la serie interna 1986, TMDB
-1416). Por eso cada entrada lleva id = "cf-<interno>" y el TMDB id
-lo pega después scripts/map_tmdb_cineflix.py (búsqueda TMDB por
+1416). Los ids internos son POR TIPO (una película y una serie
+pueden compartir el mismo número: la serie 1986 es Grey's y la
+película 1986 es "Verano del 84"). Por eso cada entrada lleva id =
+"cf-<tipo>-<interno>" (p. ej. cf-serie-1986) y el TMDB id lo pega
+después scripts/map_tmdb_cineflix.py (búsqueda TMDB por
 título+año+tipo, estricta) en el campo `tmdb`; merge_catalogs.py
 cruza por ese campo. Las entradas sin mapear conservan su id cf-
 y entran al catálogo como solo-CineFlix.
@@ -309,8 +314,8 @@ def fetch_episode_count(session, tipo_api, temporada_id):
 
 def build_entry(tipo_api, item, detail):
     """Entrada del catálogo a partir del ítem del listado + su ficha.
-    `id` es el id interno con prefijo cf- (NUNCA un TMDB id: el
-    dominio nuevo no lo expone); `tmdb` lo rellena después
+    `id` es el id interno con tipo (cf-<tipo>-<interno>, NUNCA un
+    TMDB id: el dominio nuevo no lo expone); `tmdb` lo rellena después
     map_tmdb_cineflix.py. Sin ficha (detail None), la entrada sale
     con los datos del listado y se completa en la siguiente
     ejecución."""
@@ -340,7 +345,7 @@ def build_entry(tipo_api, item, detail):
                 backdrop = main["imagen_url"]
         temporadas = len(detail.get("temporadas") or [])
     return {
-        "id": "cf-%s" % internal_id,
+        "id": "cf-%s-%s" % (cfg["tipo"], internal_id),
         "tmdb": "",
         "tipo": cfg["tipo"],
         "titulo": titulo,
@@ -374,12 +379,21 @@ def main():
     fetched = set(state.get("fetched_cineflix", []))
     failed = list(state.get("failed_cineflix", []))
 
-    catalogo = {}  # "cf-<id>" -> entrada
+    catalogo = {}  # "cf-<tipo>-<id>" -> entrada
     if os.path.exists(OUT):
         try:
             for c in json.load(open(OUT, encoding="utf-8")):
                 k = str(c.get("id") or "")
                 if k.startswith("cf-"):
+                    # v1.7.8: normaliza ids viejos "cf-<n>" a
+                    # "cf-<tipo>-<n>" (evita duplicados si el
+                    # archivo trae el formato viejo).
+                    m_old = re.match(r"^cf-(\d+)$", k)
+                    if (m_old and c.get("tipo") in
+                            ("pelicula", "serie", "anime")):
+                        k = "cf-%s-%s" % (c["tipo"], m_old.group(1))
+                        c = dict(c)
+                        c["id"] = k
                     catalogo[k] = c
             print("Reanudando: %d títulos ya guardados" % len(catalogo))
         except Exception:
@@ -392,8 +406,8 @@ def main():
     # reintentaba fallidas ajenas y metía sus entradas en el archivo
     # de sección equivocado). Al guardar, solo se escriben las
     # propias: el job de publicación une las de cada sección por
-    # prefijo. Las claves "detail:cf-N" pertenecen al listado cuya
-    # ficha está en este catálogo.
+    # prefijo. Las claves "detail:cf-<tipo>-N" pertenecen al
+    # listado cuya ficha está en este catálogo.
     def _own_failure(f):
         for t in TYPES:
             if f.startswith(t + ":") or f.startswith(t + "/"):
@@ -450,8 +464,15 @@ def main():
         for page in range(pages):
             skip = page * PAGE_SIZE
             key = "%s:skip=%d" % (tipo_api, skip)
-            if key in fetched and page != 0:
-                continue
+            # v1.7.8: NO se salta ninguna página por estar en
+            # `fetched`. Antes se saltaban las páginas 1+ ya
+            # marcadas y, si el archivo de sección empezaba vacío
+            # (primera ejecución del workflow por partes), sus
+            # títulos no llegaban nunca: cada sección quedaba en
+            # 100 entradas (solo la página 0). Ahora cada página
+            # se vuelve a pedir y los títulos ya guardados se
+            # saltan por id (el `known` de abajo), que es barato:
+            # una página de títulos conocidos no descarga fichas.
             data = first if page == 0 else fetch_json(
                 session, "%s/%s/?skip=%d&limit=%d"
                 % (API, tipo_api, skip, PAGE_SIZE))
@@ -474,7 +495,7 @@ def main():
                     internal_id = int(item.get("id"))
                 except (TypeError, ValueError):
                     continue
-                cf_id = "cf-%d" % internal_id
+                cf_id = "cf-%s-%d" % (cfg["tipo"], internal_id)
                 known = catalogo.get(cf_id)
                 if known is not None and not REFRESH_DETAIL:
                     # Título ya guardado: se conserva tal cual (su
@@ -551,6 +572,14 @@ def main():
         for url in pendientes:
             if url.startswith("detail:"):
                 cf_id = url[len("detail:"):]
+                # v1.7.8: las claves viejas "detail:cf-<n>" (sin
+                # tipo) ya no resuelven — el título se vuelve a
+                # descargar por el listado normal — así que se
+                # descartan en vez de quedar para siempre.
+                m_id = re.match(r"^cf-(pelicula|serie|anime)-(\d+)$",
+                                cf_id)
+                if not m_id:
+                    continue
                 entry = catalogo.get(cf_id)
                 if entry is None:
                     failed.append(url)
@@ -561,11 +590,7 @@ def main():
                 if not tipo_api:
                     failed.append(url)
                     continue
-                try:
-                    internal_id = int(cf_id[3:])
-                except ValueError:
-                    failed.append(url)
-                    continue
+                internal_id = int(m_id.group(2))
                 detail = fetch_detail(session, tipo_api, internal_id)
                 if detail is None:
                     failed.append(url)
@@ -601,7 +626,7 @@ def main():
                     internal_id = int(item.get("id"))
                 except (TypeError, ValueError):
                     continue
-                cf_id = "cf-%d" % internal_id
+                cf_id = "cf-%s-%d" % (cfg["tipo"], internal_id)
                 if cf_id in catalogo and not REFRESH_DETAIL:
                     continue
                 detail = fetch_detail(session, tipo_api, internal_id)

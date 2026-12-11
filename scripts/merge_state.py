@@ -21,7 +21,7 @@ arregladas, cosa que una unión ingenua sí haría).
 Las claves de CineFlix (fetched_cineflix / failed_cineflix) se
 reparten POR SECCIÓN (prefijo peliculas:/series:/animes/): de cada
 sección manda su fragmento; sin fragmento de esa sección, manda el
-base. Las claves "detail:cf-N" se atribuyen por el catálogo
+base. Las claves "detail:cf-<tipo>-N" se atribuyen por el catálogo
 CineFlix (--cineflix, opcional) o, sin él, por el fragmento que
 las contenga; las del base sin dueño conocido se descartan con
 aviso (el título conserva sus datos de listado; su ficha se
@@ -130,7 +130,7 @@ def main():
         if path and os.path.exists(path):
             frags[name] = load_dict(path)
 
-    # Atribución detail:cf-N -> sección, vía el catálogo CineFlix.
+    # Atribución detail:cf-<tipo>-N -> sección, vía el catálogo CineFlix.
     cf_tipo = {}
     if args.cineflix:
         for e in load_list(args.cineflix):
@@ -198,7 +198,7 @@ def main():
                       if owner in frag_lists else base_list)
             if entry in source:
                 add(entry)
-        # Entradas "detail:cf-N": atribuir por catálogo; sin
+        # Entradas "detail:cf-<tipo>-N": atribuir por catálogo; sin
         # catálogo, por el fragmento que las contenga.
         for entry in base_list + [e for fl in frag_lists.values()
                                   for e in fl]:

@@ -64,6 +64,12 @@ ejecución y lo copia a `catalogo.json`.
   → TMDB id) → `merge` → `enrich-tmdb` / `enrich-omdb` / `enrich-trakt`
   (en paralelo) → `publish` (une todo, valida y commitea solo si algo
   cambió; si no hay cambios, no hay commit y el run termina en verde).
+  Antes de scrapear, cada job `scrape-cineflix-*` prepara su archivo
+  de sección con `scripts/seed_cineflix_section.py`: la unión (por
+  id) del `catalogo-cineflix.json` combinado del repo y la sección
+  existente, para que el resume parta del archivo completo (sin
+  este paso, una sección que empezara vacía quedaba en 100
+  entradas — bug v1.7.8, ver §5f).
   Cada job sube su avance parcial aunque se acabe el tiempo o falle,
   así que la siguiente ejecución reanuda donde se quedó en vez de
   empezar de cero (ver §5f). Desde la v1.7.6 el scrape incluye
@@ -217,9 +223,12 @@ cada título descarga su ficha (`/peliculas/{id}`,
 `catalogo-cineflix.json` (mismo CLI que el scraper de YetiPelis:
 `python3 scripts/scrape_cineflix.py [N]`, N páginas de 100 por
 listado, sin argumento = completo; el diario pasa 5). Cada entrada
-lleva `id` = `cf-<id interno>` (el dominio nuevo NO expone TMDB
-id: todo cuelga de ids internos secuenciales), `titulo` (en
-español, sin el año que la API pega al título), `anio`, `tipo`
+lleva `id` = `cf-<tipo>-<id interno>` (el dominio nuevo NO expone
+TMDB id: todo cuelga de ids internos secuenciales, y son POR TIPO:
+la serie 1986 es Grey's Anatomy y la película 1986 es "Verano del
+84"; sin el tipo en el id, una colisionaba con la otra y la serie
+no entraba nunca al catálogo — bug v1.7.8), `titulo` (en español,
+sin el año que la API pega al título), `anio`, `tipo`
 (`pelicula`/`serie`/`anime`), `generos` (en español), `poster`
 (`imagen_portada` / `imagen_url`), `backdrop` (`imagen_url` si
 difiere del póster), `sinopsis`, `actores` (para el desempate del
@@ -230,8 +239,12 @@ sitio (`https://cineflix.app/info/<id>/<slug>-<anio>` para
 películas, `https://cineflix.app/info/serie/<id>/...` para series,
 `https://cineflix.app/info/anime/<id>/...` para animes). Las
 fichas solo se descargan para títulos nuevos (salvo
-`CINEFLIX_REFRESH_DETAIL=1`); el progreso vive en
-`_scrape_state.json` (`fetched_cineflix` / `failed_cineflix`).
+`CINEFLIX_REFRESH_DETAIL=1`); cada página del listado se vuelve a
+pedir siempre y los títulos ya guardados se saltan por id (antes
+las páginas 1+ ya marcadas se saltaban y, si el archivo de sección
+empezaba vacío, sus títulos no llegaban nunca — bug v1.7.8). El
+progreso vive en `_scrape_state.json` (`fetched_cineflix` /
+`failed_cineflix`).
 Las tarjetas no traen votos: los votos siguen llegando por
 TMDB/OMDb/Trakt (§5c–§5e).
 
@@ -252,10 +265,19 @@ no se reintentan salvo `CINEFLIX_MAP_REMAP=1`), así cada ejecución
 solo mapea títulos nuevos (500 por ejecución por defecto). El
 workflow corre el mapeo entre el scrape de CineFlix y el merge.
 
-**Cruce (TMDB primero):** `merge_catalogs.py` cruza cada entrada
-de CineFlix con el catálogo fusionado por TMDB id numérico cuando
-ambos lados lo tienen (campo `tmdb` o `id`), y por (título
-normalizado, año, tipo) cuando a un lado le falta. En un cruce, la
+**Cruce (TMDB primero, con namespace película/TV):**
+`merge_catalogs.py` cruza cada entrada de CineFlix con el catálogo
+fusionado por (TMDB id numérico, es-película) cuando ambos lados
+lo tienen (campo `tmdb` o `id`), y por (título normalizado, año,
+tipo) cuando a un lado le falta. El namespace importa: TMDB numera
+películas y series por separado (la película 1911 es "The 13th
+Warrior" y la serie 1911 es "Bones"); cruzar solo por número pegaba
+la URL de "13 guerreros" en Bones (bug v1.7.8). Además el merge
+repara URLs mal asignadas por cruces viejos: si una entrada lleva
+un `url_cineflix` cuya URL pertenece hoy a una entrada CineFlix
+mapeada de otro (TMDB id, namespace), la URL se quita (el cruce ya
+la puso en la entrada correcta); si la dueña no está mapeada o la
+URL no está en los datos actuales, se conserva. En un cruce, la
 entrada existente conserva su `url`/`watch` de YetiPelis y SOLO se
 le añade `url_cineflix`; las entradas solo de CineFlix entran con
 id = TMDB numérico si están mapeadas (o con su id `cf-...` si no),
@@ -310,7 +332,7 @@ en `_scrape_state.json`: `enriched` (votos del sitio), `enriched_tmdb`,
 TMDB. Desde la v1.7.6, las entradas con fuente CineFlix llevan además
 `url_cineflix` (la URL de la ficha en cineflix.app); las entradas solo de
 CineFlix llevan id = TMDB numérico si están mapeadas (campo `tmdb`) o
-id `cf-<interno>` si no, y NO llevan campo `url`. El progreso
+id `cf-<tipo>-<interno>` si no, y NO llevan campo `url`. El progreso
 del scrape de CineFlix vive también en `_scrape_state.json`:
 `fetched_cineflix` (páginas de listado ya descargadas) y
 `failed_cineflix` (páginas fallidas, a reintentar); el del mapeo
