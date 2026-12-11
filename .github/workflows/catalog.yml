@@ -147,6 +147,9 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
+      - name: Preparar sección CineFlix (unión con el combinado)
+        run: python3 scripts/seed_cineflix_section.py catalogo-cineflix.json catalogo-cineflix-peliculas.json peliculas
+
       - name: Scrapear CineFlix películas (incremental, 5 páginas)
         if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
         env:
@@ -186,6 +189,9 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
+      - name: Preparar sección CineFlix (unión con el combinado)
+        run: python3 scripts/seed_cineflix_section.py catalogo-cineflix.json catalogo-cineflix-series.json series
+
       - name: Scrapear CineFlix series (incremental, 5 páginas)
         if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
         env:
@@ -224,6 +230,9 @@ jobs:
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt
+
+      - name: Preparar sección CineFlix (unión con el combinado)
+        run: python3 scripts/seed_cineflix_section.py catalogo-cineflix.json catalogo-cineflix-animes.json animes
 
       - name: Scrapear CineFlix animes (incremental, 5 páginas)
         if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
@@ -307,13 +316,26 @@ jobs:
           path: artifacts/cineflix-animes
 
       # Junta las 3 secciones en el catalogo-cineflix.json que el
-      # mapeo espera. Si una sección falta o sale inválida/vacía,
-      # se ignora (el merge la tratará como "sin esa sección").
+      # mapeo espera, sobre la base del combinado comprometido en
+      # el repo (red de seguridad: si una sección falta o sale
+      # incompleta, sus títulos siguen entrando al mapeo desde el
+      # combinado). Unión por id; en conflicto gana la entrada
+      # con `tmdb` relleno y, si empatan, la de la sección (más
+      # reciente). Si no hay nada válido, no se toca el combinado.
       - name: Concatenar secciones CineFlix
         run: |
           python3 - <<'EOF'
           import json
-          out = []
+          out = {}
+          try:
+              d = json.load(open("catalogo-cineflix.json", encoding="utf-8"))
+              if isinstance(d, list):
+                  for e in d:
+                      if str(e.get("id") or "").startswith("cf-"):
+                          out[e["id"]] = e
+                  print("combinado: %d títulos" % len(out))
+          except Exception as e:
+              print("sin combinado: %s" % e)
           for s in ("peliculas", "series", "animes"):
               p = "artifacts/cineflix-%s/catalogo-cineflix-%s.json" % (s, s)
               try:
@@ -324,12 +346,23 @@ jobs:
               if not isinstance(d, list) or not d:
                   print("sin %s: vacío o inválido" % s)
                   continue
-              print("%s: %d títulos" % (s, len(d)))
-              out.extend(d)
+              n = 0
+              for e in d:
+                  cid = str(e.get("id") or "")
+                  if not cid.startswith("cf-"):
+                      continue
+                  old = out.get(cid)
+                  if old is not None and old.get("tmdb") and not e.get("tmdb"):
+                      continue  # se conserva la del combinado (ya mapeada)
+                  out[cid] = e
+                  n += 1
+              print("%s: %d títulos" % (s, n))
           if out:
+              entries = sorted(out.values(),
+                               key=lambda c: (c.get("tipo", ""), c.get("titulo", "")))
               with open("catalogo-cineflix.json", "w", encoding="utf-8") as f:
-                  json.dump(out, f, ensure_ascii=False, indent=1)
-              print("catalogo-cineflix.json: %d títulos" % len(out))
+                  json.dump(entries, f, ensure_ascii=False, indent=1)
+              print("catalogo-cineflix.json: %d títulos" % len(entries))
           else:
               print("sin secciones válidas: no hay nada que mapear")
           EOF
