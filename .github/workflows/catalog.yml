@@ -1,23 +1,54 @@
 # BenitoTv — Actualizar catálogo (diario)
 #
-# Scrapea los listados de YetiPelis y de CineFlix, fusiona con el
-# catálogo publicado y publica el resultado en catalogo.json (lo que
-# descarga la app).
+# Trabajos separados (v1.7.8, workflow por partes): cada parte del
+# catálogo corre en SU propio job, en paralelo, con SU propio
+# límite de 6 h de GitHub. Antes todo era un solo job secuencial:
+# si el scrape de CineFlix se atoraba (run #6, 4h33m en un solo
+# paso), el job entero moría por el límite y el avance parcial se
+# perdía porque solo se commiteaba al final.
 #
-# - Diario: 06:00 UTC, scrape INCREMENTAL (5 páginas por listado; los
-#   listados van de newest-first, así la página 1 —que se re-descarga
-#   siempre— trae los títulos nuevos). Rápido y dentro de la cuota
-#   gratuita de Actions. El scrape completo (~1 hora) NO corre a diario.
-# - Manual: Actions → "Actualizar catálogo" → Run workflow. Con la opción
-#   "Scrape completo" se recorren TODAS las páginas (también rellena los
-#   géneros de los títulos nuevos, que el incremental no alcanza).
+#   scrape-yetipelis            YetiPelis (listados + votos sitio)
+#   scrape-cineflix-peliculas   CineFlix: solo películas (API)
+#   scrape-cineflix-series      CineFlix: solo series (API)
+#   scrape-cineflix-animes      CineFlix: solo animes (API)
+#   map-cineflix                CineFlix → TMDB id (búsqueda)
+#   merge                       fusiona YetiPelis + CineFlix
+#   enrich-tmdb / -omdb / -trakt  votos de cada API, en paralelo
+#   publish                     une todo, valida y commitea
 #
-# Si un scrape falla (p. ej. YetiPelis caído o reto de Cloudflare), el job
-# NO falla: se conserva el catálogo publicado y simplemente no hay commit.
-# Solo se hace commit+push cuando algo cambió de verdad. CineFlix es
-# opcional: si su scrape falla o su JSON sale inválido/vacío, el
-# catálogo se publica igual solo con YetiPelis (y se reutiliza el
-# catalogo-cineflix.json anterior si lo hay).
+# Cómo se unen: cada job sube sus archivos como artefacto del run
+# (actions/upload-artifact) y los jobs de después los descargan
+# (actions/download-artifact). El artefacto es solo el pegamento
+# DENTRO de una ejecución: lo que sobrevive entre ejecuciones es lo
+# commiteado (catalogo.json, los JSON de cada origen y
+# _scrape_state.json), de donde cada scraper/enriquecimiento
+# reanuda (solo procesan títulos nuevos o aún no enriquecidos).
+#
+# Avance parcial: CADA job que produce un archivo lo sube con
+# `if: always()`, así que un job que se acaba el tiempo o falla
+# igual guarda su JSON parcial + su estado. La publicación valida
+# cada archivo antes de commitearlo (JSON válido y no vacío) y une
+# los estados por dueño de clave (scripts/merge_state.py), así que
+# la siguiente ejecución retoma donde se quedó en vez de empezar
+# de cero. Si un job no deja artefacto, los de después siguen con
+# lo que haya (y si no hay nada que publicar, no hay commit).
+#
+# - Diario: 06:00 UTC, scrape INCREMENTAL (5 páginas por listado).
+#   Rápido y dentro de la cuota gratuita de Actions.
+# - Manual: Actions → "Actualizar catálogo" → Run workflow. Con la
+#   opción "Scrape completo" se recorren TODAS las páginas (también
+#   rellena los géneros de los títulos nuevos, que el incremental
+#   no alcanza). El completo tarda lo que tarde su parte más lenta
+#   (el scrape de películas de CineFlix es el cuello de botella);
+#   si una parte no cabe en 6 h, su avance parcial se guarda y la
+#   siguiente ejecución la continúa.
+#
+# Si un scrape falla (p. ej. YetiPelis caído o reto de Cloudflare),
+# no se publica nada nuevo: se conserva el catálogo publicado y
+# simplemente no hay commit. CineFlix es opcional: si su scrape
+# falla o su JSON sale inválido/vacío, el catálogo se publica igual
+# solo con YetiPelis (y se reutiliza el catalogo-cineflix.json
+# anterior si lo hay).
 
 name: Actualizar catálogo
 
@@ -27,21 +58,23 @@ on:
   workflow_dispatch:
     inputs:
       full_run:
-        description: "Scrape completo (todas las páginas, ~1 hora; rellena géneros)"
+        description: "Scrape completo (todas las páginas; rellena géneros). Cada parte corre en su propio job en paralelo."
         type: boolean
         default: false
 
 permissions:
   contents: write # necesario para hacer commit+push con GITHUB_TOKEN
 
-# Evita dos ejecuciones pisándose (el completo tarda ~1 h).
+# Evita dos ejecuciones pisándose (el completo tarda horas).
 concurrency:
   group: catalogo
   cancel-in-progress: false
 
 jobs:
-  scrape:
+  # ============ 1. YetiPelis (listados + votos del sitio) ============
+  scrape-yetipelis:
     runs-on: ubuntu-latest
+    timeout-minutes: 360 # 6 h propias (antes compartidas con todo)
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -65,25 +98,6 @@ jobs:
         if: ${{ inputs.full_run == true }}
         run: python3 -u scripts/scrape_yetipelis.py
 
-      # CineFlix (v1.7.7, multi-fuente): segundo origen del catálogo.
-      # El dominio viejo (cineflix.click) dejó de responder a CI con
-      # 403 y el sitio se mudó a cineflix.app, cuya capa de datos es
-      # la API pública https://api.viewflix.app (sin auth, sin
-      # Cloudflare; verificado en vivo 2026-12-10). El script
-      # enumera /peliculas/, /series/ y /animes/ por skip/limit y
-      # descarga la ficha de cada título nuevo. Si un listado falla,
-      # NO borra el catalogo-cineflix.json anterior. El scrape nunca
-      # hace fallar el job: si no hay JSON válido, el paso de
-      # validación de abajo lo aparta y el merge sigue solo con
-      # YetiPelis.
-      - name: Scrapear CineFlix (incremental, 5 páginas por listado)
-        if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
-        run: python3 -u scripts/scrape_cineflix.py 5
-
-      - name: Scrapear CineFlix (completo)
-        if: ${{ inputs.full_run == true }}
-        run: python3 -u scripts/scrape_cineflix.py
-
       - name: Validar el scrape
         id: check
         run: |
@@ -94,131 +108,675 @@ jobs:
             echo "valid=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # CineFlix (v1.7.6): el JSON es opcional. Si es válido y no
-      # vacío, el merge lo cruza por TMDB id y añade `url_cineflix`.
-      # Si es inválido o vacío (o el scrape falló y no hay archivo),
-      # se aparta para que el merge lo trate como "sin CineFlix" y
-      # el catálogo se publique igual solo con YetiPelis.
-      - name: Validar el scrape de CineFlix
-        id: check_cineflix
-        run: |
-          if [ -f catalogo-cineflix.json ] && python3 -c "import json; d = json.load(open('catalogo-cineflix.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0; print(f'scrape CineFlix OK: {len(d)} títulos')"; then
-            echo "valid=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::catalogo-cineflix.json inválido, vacío o ausente; el catálogo se publica solo con YetiPelis"
-            echo "valid=false" >> "$GITHUB_OUTPUT"
-            [ -f catalogo-cineflix.json ] && mv catalogo-cineflix.json catalogo-cineflix.json.bad || true
-          fi
+      # if: always() + continue-on-error: aunque el scrape se acabe
+      # el tiempo o falle, el JSON parcial y el estado se guardan
+      # como artefacto para que la publicación los aproveche y la
+      # siguiente ejecución reanude (el scraper solo descarga
+      # fichas de títulos nuevos).
+      - name: Subir artefacto YetiPelis
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: yetipelis
+          path: |
+            catalogo-yetipelis.json
+            _scrape_state.json
 
-      # Mapeo CineFlix→TMDB (v1.7.7): el dominio nuevo (cineflix.app)
-      # no expone TMDB id; este paso resuelve cada entrada CineFlix
-      # a su TMDB id por búsqueda estricta (título exacto + año
-      # exacto + tipo, con desempate por género/reparto) y lo guarda
-      # en el campo `tmdb` de catalogo-cineflix.json, para que el
-      # merge cruce por él. Los títulos sin mapeo seguro quedan sin
-      # `tmdb` y van a cineflix-tmdb-review.json (cola de revisión
-      # manual); nunca se fuerza un id dudoso. Sin TMDB_API_KEY el
-      # paso se salta sin fallar y el merge cruza por
-      # (título, año, tipo) como antes.
-      - name: Mapear CineFlix a TMDB
-        if: steps.check_cineflix.outputs.valid == 'true'
+  # ============ 2. CineFlix, un job por sección (API) ============
+  # El dominio nuevo (cineflix.app / api.viewflix.app) se enumera
+  # por /peliculas/, /series/ y /animes/ con skip/limit (ver
+  # scripts/scrape_cineflix.py). Cada sección es un job aparte con
+  # sus 6 h: el completo de películas (~8.500 títulos) es el paso
+  # más lento del workflow y ya no bloquea a series ni a animes.
+  # CINEFLIX_TYPES elige la sección; CINEFLIX_OUT, su archivo.
+  # El estado (_scrape_state.json) es el mismo para las tres: cada
+  # job solo toca sus claves fetched/failed_cineflix de su sección.
+  scrape-cineflix-peliculas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Scrapear CineFlix películas (incremental, 5 páginas)
+        if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
+        env:
+          CINEFLIX_TYPES: peliculas
+          CINEFLIX_OUT: catalogo-cineflix-peliculas.json
+        run: python3 -u scripts/scrape_cineflix.py 5
+
+      - name: Scrapear CineFlix películas (completo)
+        if: ${{ inputs.full_run == true }}
+        env:
+          CINEFLIX_TYPES: peliculas
+          CINEFLIX_OUT: catalogo-cineflix-peliculas.json
+        run: python3 -u scripts/scrape_cineflix.py
+
+      - name: Subir artefacto CineFlix películas
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineflix-peliculas
+          path: |
+            catalogo-cineflix-peliculas.json
+            _scrape_state.json
+
+  scrape-cineflix-series:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Scrapear CineFlix series (incremental, 5 páginas)
+        if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
+        env:
+          CINEFLIX_TYPES: series
+          CINEFLIX_OUT: catalogo-cineflix-series.json
+        run: python3 -u scripts/scrape_cineflix.py 5
+
+      - name: Scrapear CineFlix series (completo)
+        if: ${{ inputs.full_run == true }}
+        env:
+          CINEFLIX_TYPES: series
+          CINEFLIX_OUT: catalogo-cineflix-series.json
+        run: python3 -u scripts/scrape_cineflix.py
+
+      - name: Subir artefacto CineFlix series
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineflix-series
+          path: |
+            catalogo-cineflix-series.json
+            _scrape_state.json
+
+  scrape-cineflix-animes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Scrapear CineFlix animes (incremental, 5 páginas)
+        if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
+        env:
+          CINEFLIX_TYPES: animes
+          CINEFLIX_OUT: catalogo-cineflix-animes.json
+        run: python3 -u scripts/scrape_cineflix.py 5
+
+      - name: Scrapear CineFlix animes (completo)
+        if: ${{ inputs.full_run == true }}
+        env:
+          CINEFLIX_TYPES: animes
+          CINEFLIX_OUT: catalogo-cineflix-animes.json
+        run: python3 -u scripts/scrape_cineflix.py
+
+      - name: Subir artefacto CineFlix animes
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineflix-animes
+          path: |
+            catalogo-cineflix-animes.json
+            _scrape_state.json
+
+  # ============ 3. Mapeo CineFlix → TMDB id ============
+  # El dominio nuevo (cineflix.app) no expone TMDB id; este job
+  # resuelve cada entrada CineFlix a su TMDB id por búsqueda
+  # estricta (título exacto + año exacto + tipo, con desempate por
+  # género/reparto) y lo guarda en el campo `tmdb` de
+  # catalogo-cineflix.json, para que el merge cruce por él. Los
+  # títulos sin mapeo seguro quedan sin `tmdb` y van a
+  # cineflix-tmdb-review.json (cola de revisión manual); nunca se
+  # fuerza un id dudoso. Sin TMDB_API_KEY el paso se salta sin
+  # fallar y el merge cruza por (título, año, tipo) como antes.
+  # Es job propio (y no parte del merge) porque mapear el catálogo
+  # completo es el segundo paso más lento del workflow y merece su
+  # propio límite de 6 h y su propio artefacto reanudable: el
+  # mapeo guarda cada 25 títulos y las ejecuciones siguientes solo
+  # mapean títulos nuevos (caché en _scrape_state.json).
+  # Límite por ejecución: 500 en incremental (como antes); 0 (todos)
+  # en completo, para que la primera corrida cubra también las
+  # series (que van al final del orden del catálogo).
+  map-cineflix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    needs: [scrape-cineflix-peliculas, scrape-cineflix-series,
+            scrape-cineflix-animes]
+    if: always()
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Descargar sección CineFlix películas
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: cineflix-peliculas
+          path: artifacts/cineflix-peliculas
+
+      - name: Descargar sección CineFlix series
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: cineflix-series
+          path: artifacts/cineflix-series
+
+      - name: Descargar sección CineFlix animes
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: cineflix-animes
+          path: artifacts/cineflix-animes
+
+      # Junta las 3 secciones en el catalogo-cineflix.json que el
+      # mapeo espera. Si una sección falta o sale inválida/vacía,
+      # se ignora (el merge la tratará como "sin esa sección").
+      - name: Concatenar secciones CineFlix
+        run: |
+          python3 - <<'EOF'
+          import json
+          out = []
+          for s in ("peliculas", "series", "animes"):
+              p = "artifacts/cineflix-%s/catalogo-cineflix-%s.json" % (s, s)
+              try:
+                  d = json.load(open(p, encoding="utf-8"))
+              except Exception as e:
+                  print("sin %s: %s" % (s, e))
+                  continue
+              if not isinstance(d, list) or not d:
+                  print("sin %s: vacío o inválido" % s)
+                  continue
+              print("%s: %d títulos" % (s, len(d)))
+              out.extend(d)
+          if out:
+              with open("catalogo-cineflix.json", "w", encoding="utf-8") as f:
+                  json.dump(out, f, ensure_ascii=False, indent=1)
+              print("catalogo-cineflix.json: %d títulos" % len(out))
+          else:
+              print("sin secciones válidas: no hay nada que mapear")
+          EOF
+
+      - name: Mapear CineFlix a TMDB (incremental, 500)
+        if: ${{ github.event_name == 'schedule' || inputs.full_run != true }}
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
-          if [ -z "$TMDB_API_KEY" ]; then
+          if [ ! -f catalogo-cineflix.json ]; then
+            echo "::notice::sin catalogo-cineflix.json: no hay nada que mapear"
+          elif [ -z "$TMDB_API_KEY" ]; then
             echo "::notice::TMDB_API_KEY no configurada: se omite el mapeo CineFlix→TMDB (el merge cruza por título+año+tipo)"
           else
             python3 -u scripts/map_tmdb_cineflix.py
           fi
 
-      - name: Fusionar catálogos
-        if: steps.check.outputs.valid == 'true'
+      - name: Mapear CineFlix a TMDB (completo, todos)
+        if: ${{ inputs.full_run == true }}
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
-          python3 scripts/merge_catalogs.py
-          cp catalogo-merged.json catalogo.json
-          python3 -c "import json; d = json.load(open('catalogo.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0; print(f'catalogo.json: {len(d)} títulos')"
+          if [ ! -f catalogo-cineflix.json ]; then
+            echo "::notice::sin catalogo-cineflix.json: no hay nada que mapear"
+          elif [ -z "$TMDB_API_KEY" ]; then
+            echo "::notice::TMDB_API_KEY no configurada: se omite el mapeo CineFlix→TMDB (el merge cruza por título+año+tipo)"
+          else
+            python3 -u scripts/map_tmdb_cineflix.py 0
+          fi
 
-      # TMDB (v1.6.3): enriquece el catálogo fusionado con los votos
-      # de TMDB (votos_tmdb) + géneros/póster/sinopsis/rating si
-      # faltan. TMDB es solo metadatos (el video sigue por YetiPelis).
-      # La clave es gratis (themoviedb.org) y vive como secreto del
-      # repo (TMDB_API_KEY); si aún no está, el paso se salta sin
-      # fallar y el catálogo sale igual (el job no depende de TMDB).
-      # El catálogo enriquecido es lo que se publica; el progreso
-      # (enriched_tmdb) queda en _scrape_state.json, que ya se
-      # commitea abajo.
+      - name: Subir artefacto CineFlix mapeado
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: cineflix-mapped
+          path: |
+            catalogo-cineflix.json
+            cineflix-tmdb-review.json
+            _scrape_state.json
+
+  # ============ 4. Fusión YetiPelis + CineFlix ============
+  # Cruza por TMDB id primero (y por título+año+tipo cuando un lado
+  # no tiene TMDB id); las entradas de CineFlix solo añaden
+  # `url_cineflix` a lo ya fusionado, y las solo-CineFlix entran
+  # sin `url`. Si el scrape de YetiPelis salió inválido o no hay
+  # artefacto, NO se produce fusionado (los enriquecimientos se
+  # saltan y no hay commit: se conserva el catálogo publicado).
+  # Si falta CineFlix (mapeo o secciones), se fusiona solo con
+  # YetiPelis, como antes.
+  merge:
+    runs-on: ubuntu-latest
+    needs: [scrape-yetipelis, map-cineflix]
+    if: always()
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Descargar artefacto YetiPelis
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: yetipelis
+          path: artifacts/yetipelis
+
+      - name: Descargar artefacto CineFlix mapeado
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: cineflix-mapped
+          path: artifacts/cineflix-mapped
+
+      - name: Descargar sección CineFlix películas (respaldo)
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: cineflix-peliculas
+          path: artifacts/cineflix-peliculas
+
+      - name: Descargar sección CineFlix series (respaldo)
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: cineflix-series
+          path: artifacts/cineflix-series
+
+      - name: Descargar sección CineFlix animes (respaldo)
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: cineflix-animes
+          path: artifacts/cineflix-animes
+
+      # Resuelve las entradas: YetiPelis (obligatorio) y CineFlix
+      # (mapeado primero; si no, las secciones concatenadas; si no
+      # hay nada, el merge corre solo con YetiPelis).
+      - name: Resolver entradas para el merge
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          def valid_list(p):
+              try:
+                  d = json.load(open(p, encoding="utf-8"))
+                  return isinstance(d, list) and len(d) > 0
+              except Exception:
+                  return False
+          yp = "artifacts/yetipelis/catalogo-yetipelis.json"
+          if valid_list(yp):
+              import shutil
+              shutil.copy(yp, "catalogo-yetipelis.json")
+              print("YetiPelis OK")
+          else:
+              print("YetiPelis inválido o ausente: no habrá fusionado")
+          cf = "artifacts/cineflix-mapped/catalogo-cineflix.json"
+          if valid_list(cf):
+              import shutil
+              shutil.copy(cf, "catalogo-cineflix.json")
+              print("CineFlix mapeado OK")
+          else:
+              out = []
+              for s in ("peliculas", "series", "animes"):
+                  p = ("artifacts/cineflix-%s/catalogo-cineflix-%s.json"
+                       % (s, s))
+                  if valid_list(p):
+                      out.extend(json.load(open(p, encoding="utf-8")))
+              if out:
+                  with open("catalogo-cineflix.json", "w",
+                            encoding="utf-8") as f:
+                      json.dump(out, f, ensure_ascii=False, indent=1)
+                  print("CineFlix sin mapear OK: %d títulos" % len(out))
+              else:
+                  print("sin CineFlix: merge solo YetiPelis")
+          EOF
+
+      - name: Fusionar catálogos
+        run: |
+          if [ ! -f catalogo-yetipelis.json ]; then
+            echo "::notice::sin scrape válido de YetiPelis: no se fusiona ni se publica nada"
+            exit 0
+          fi
+          CATALOGO_OLD=catalogo.json CATALOGO_NEW=catalogo-yetipelis.json CATALOGO_CINEFLIX=catalogo-cineflix.json CATALOGO_OUT=catalogo-merged.json python3 scripts/merge_catalogs.py
+          python3 -c "import json; d = json.load(open('catalogo-merged.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0; print(f'catalogo-merged.json: {len(d)} títulos')" || { echo "::warning::fusionado inválido: no se publica nada"; rm -f catalogo-merged.json; }
+
+      - name: Subir artefacto fusionado
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: merged
+          path: catalogo-merged.json
+
+  # ============ 5. Enriquecimientos (votos), en paralelo ============
+  # Cada uno corre sobre SU copia del fusionado y solo toca SUS
+  # campos (TMDB: votos_tmdb + rellenos si faltan; OMDb: votos_imdb
+  # + rating_imdb + imdb; Trakt: votos_trakt + rating_trakt). La
+  # publicación une las 3 salidas por (título, año, tipo)
+  # (scripts/merge_enrichments.py). Antes corrían en serie en el
+  # mismo job; ahora corren a la vez y cada uno tiene sus 6 h.
+  # OJO: Trakt ya no ve el `imdb` que OMDb guardaba antes que él
+  # (corrían en serie): lo resuelve solo por TMDB external_ids,
+  # que es la vía 2 de siempre. Sin la clave de cada API, el job
+  # se salta sin fallar (y sin dejar artefacto).
+  enrich-tmdb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    needs: [merge]
+    if: always()
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Descargar artefacto fusionado
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: merged
+          path: artifacts/merged
+
       - name: Enriquecer con TMDB (votos_tmdb)
-        if: steps.check.outputs.valid == 'true'
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           if [ -z "$TMDB_API_KEY" ]; then
             echo "::notice::TMDB_API_KEY no configurada: se omite el enriquecimiento TMDB"
-          else
-            python3 -u scripts/enrich_tmdb.py
+            exit 0
           fi
+          if [ ! -f artifacts/merged/catalogo-merged.json ] || ! python3 -c "import json; d = json.load(open('artifacts/merged/catalogo-merged.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0" 2>/dev/null; then
+            echo "::notice::sin catálogo fusionado: se omite el enriquecimiento TMDB"
+            exit 0
+          fi
+          cp artifacts/merged/catalogo-merged.json catalogo-enriched-tmdb.json
+          cp _scrape_state.json state-tmdb.json
+          TMDB_CATALOGO="$PWD/catalogo-enriched-tmdb.json" TMDB_STATE="$PWD/state-tmdb.json" python3 -u scripts/enrich_tmdb.py
 
-      # OMDb (v1.7.3): enriquece el catálogo fusionado con los votos
-      # de IMDb (votos_imdb) + calificación IMDb (rating_imdb). OMDb
-      # es la vía pública a los datos de IMDb (IMDb no tiene API
-      # propia): una llamada devuelve imdbVotes, imdbRating, Rotten
-      # Tomatoes y Metacritic. La clave es gratis (omdbapi.com,
-      # 1.000/día) y vive como secreto del repo (OMDB_API_KEY); si
-      # aún no está, el paso se salta sin fallar. El ID de IMDb se
-      # resuelve por TMDB external_ids (usa TMDB_API_KEY si está) o
-      # por título+año. El catálogo enriquecido es lo que se publica;
-      # el progreso (enriched_omdb) queda en _scrape_state.json, que
-      # ya se commitea abajo.
+      - name: Subir artefacto enriquecido TMDB
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: enriched-tmdb
+          path: |
+            catalogo-enriched-tmdb.json
+            state-tmdb.json
+
+  enrich-omdb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    needs: [merge]
+    if: always()
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Descargar artefacto fusionado
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: merged
+          path: artifacts/merged
+
       - name: Enriquecer con OMDb (votos_imdb)
-        if: steps.check.outputs.valid == 'true'
         env:
           OMDB_API_KEY: ${{ secrets.OMDB_API_KEY }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           if [ -z "$OMDB_API_KEY" ]; then
             echo "::notice::OMDB_API_KEY no configurada: se omite el enriquecimiento OMDb"
-          else
-            python3 -u scripts/enrich_omdb.py
+            exit 0
           fi
+          if [ ! -f artifacts/merged/catalogo-merged.json ] || ! python3 -c "import json; d = json.load(open('artifacts/merged/catalogo-merged.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0" 2>/dev/null; then
+            echo "::notice::sin catálogo fusionado: se omite el enriquecimiento OMDb"
+            exit 0
+          fi
+          cp artifacts/merged/catalogo-merged.json catalogo-enriched-omdb.json
+          cp _scrape_state.json state-omdb.json
+          OMDB_CATALOGO="$PWD/catalogo-enriched-omdb.json" OMDB_STATE="$PWD/state-omdb.json" python3 -u scripts/enrich_omdb.py
 
-      # Trakt (v1.7.3): enriquece el catálogo fusionado con los votos
-      # de Trakt (votos_trakt) + calificación Trakt (rating_trakt).
-      # Trakt es una comunidad de cinéfilos/seriéfilos con API
-      # pública y gratis: GET /movies/{imdb}/ratings o
-      # /shows/{imdb}/ratings devuelve rating y votes propios. El
-      # Client ID vive como secreto del repo (TRAKT_CLIENT_ID); si
-      # aún no está, el paso se salta sin fallar. El id de IMDb se
-      # resuelve por el campo `imdb` guardado o por TMDB
-      # external_ids (usa TMDB_API_KEY si está); sin id de IMDb el
-      # título se salta (no se llama con el id numérico de TMDB:
-      # un número sin prefijo colisiona con los ids propios de
-      # Trakt). El catálogo enriquecido es lo que se publica; el
-      # progreso (enriched_trakt) queda en _scrape_state.json, que
-      # ya se commitea abajo.
+      - name: Subir artefacto enriquecido OMDb
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: enriched-omdb
+          path: |
+            catalogo-enriched-omdb.json
+            state-omdb.json
+
+  enrich-trakt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    needs: [merge]
+    if: always()
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Descargar artefacto fusionado
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: merged
+          path: artifacts/merged
+
       - name: Enriquecer con Trakt (votos_trakt)
-        if: steps.check.outputs.valid == 'true'
         env:
           TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           if [ -z "$TRAKT_CLIENT_ID" ]; then
             echo "::notice::TRAKT_CLIENT_ID no configurada: se omite el enriquecimiento Trakt"
-          else
-            python3 -u scripts/enrich_trakt.py
+            exit 0
           fi
+          if [ ! -f artifacts/merged/catalogo-merged.json ] || ! python3 -c "import json; d = json.load(open('artifacts/merged/catalogo-merged.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0" 2>/dev/null; then
+            echo "::notice::sin catálogo fusionado: se omite el enriquecimiento Trakt"
+            exit 0
+          fi
+          cp artifacts/merged/catalogo-merged.json catalogo-enriched-trakt.json
+          cp _scrape_state.json state-trakt.json
+          TRAKT_CATALOGO="$PWD/catalogo-enriched-trakt.json" TRAKT_STATE="$PWD/state-trakt.json" python3 -u scripts/enrich_trakt.py
+
+      - name: Subir artefacto enriquecido Trakt
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: enriched-trakt
+          path: |
+            catalogo-enriched-trakt.json
+            state-trakt.json
+
+  # ============ 6. Publicación ============
+  # Une todo lo que dejaron los jobs: el fusionado + los 3
+  # enriquecimientos (scripts/merge_enrichments.py), y los estados
+  # de cada job (scripts/merge_state.py, por dueño de clave). Solo
+  # commitea archivos válidos y no vacíos; si no hay nada nuevo
+  # que publicar, no hay commit (se conserva el catálogo publicado).
+  # La lista de archivos es la de antes, más los 3 JSON de sección
+  # de CineFlix (para que la siguiente ejecución reanude cada
+  # sección desde su propio archivo).
+  publish:
+    runs-on: ubuntu-latest
+    needs: [scrape-yetipelis, scrape-cineflix-peliculas,
+            scrape-cineflix-series, scrape-cineflix-animes,
+            map-cineflix, enrich-tmdb, enrich-omdb, enrich-trakt]
+    if: always()
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Descargar artefactos
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*"
+          path: artifacts
+          merge-multiple: false
+
+      # Resuelve los archivos de cada origen (solo los válidos y no
+      # vacíos se copian encima del checkout; lo demás se deja como
+      # estaba y no se commitea).
+      - name: Resolver archivos de origen
+        run: |
+          python3 - <<'EOF'
+          import json, os, shutil
+          def valid_list(p):
+              try:
+                  d = json.load(open(p, encoding="utf-8"))
+                  return isinstance(d, list) and len(d) > 0
+              except Exception:
+                  return False
+          yp = "artifacts/yetipelis/catalogo-yetipelis.json"
+          if valid_list(yp):
+              shutil.copy(yp, "catalogo-yetipelis.json")
+              print("YetiPelis OK")
+          else:
+              print("YetiPelis ausente o inválido: se conserva el anterior")
+          cf = "artifacts/cineflix-mapped/catalogo-cineflix.json"
+          if valid_list(cf):
+              shutil.copy(cf, "catalogo-cineflix.json")
+              print("CineFlix mapeado OK")
+          else:
+              out = []
+              for s in ("peliculas", "series", "animes"):
+                  p = ("artifacts/cineflix-%s/catalogo-cineflix-%s.json"
+                       % (s, s))
+                  if valid_list(p):
+                      out.extend(json.load(open(p, encoding="utf-8")))
+              if out:
+                  with open("catalogo-cineflix.json", "w",
+                            encoding="utf-8") as f:
+                      json.dump(out, f, ensure_ascii=False, indent=1)
+                  print("CineFlix sin mapear OK: %d títulos" % len(out))
+              else:
+                  print("sin CineFlix válido: se conserva el anterior")
+          for s in ("peliculas", "series", "animes"):
+              p = ("artifacts/cineflix-%s/catalogo-cineflix-%s.json"
+                   % (s, s))
+              if valid_list(p):
+                  shutil.copy(p, "catalogo-cineflix-%s.json" % s)
+                  print("sección %s OK" % s)
+          rev = "artifacts/cineflix-mapped/cineflix-tmdb-review.json"
+          try:
+              d = json.load(open(rev, encoding="utf-8"))
+              assert isinstance(d, list)
+              shutil.copy(rev, "cineflix-tmdb-review.json")
+              print("cola de revisión OK: %d títulos" % len(d))
+          except Exception:
+              print("sin cola de revisión válida")
+          EOF
+
+      - name: Armar catálogo final
+        run: |
+          if [ ! -f artifacts/merged/catalogo-merged.json ]; then
+            echo "::notice::sin catálogo fusionado: nada que publicar"
+            exit 0
+          fi
+          python3 scripts/merge_enrichments.py --base artifacts/merged/catalogo-merged.json --tmdb artifacts/enriched-tmdb/catalogo-enriched-tmdb.json --omdb artifacts/enriched-omdb/catalogo-enriched-omdb.json --trakt artifacts/enriched-trakt/catalogo-enriched-trakt.json --out catalogo.json || { echo "::warning::merge_enrichments falló; no se publica catálogo nuevo"; rm -f catalogo.json; exit 0; }
+          python3 -c "import json; d = json.load(open('catalogo.json', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0; print(f'catalogo.json final: {len(d)} títulos')" || { echo "::warning::catálogo final inválido; no se publica"; rm -f catalogo.json; exit 0; }
+
+      - name: Armar estado final
+        run: |
+          python3 scripts/merge_state.py --base _scrape_state.json \
+            --yp artifacts/yetipelis/_scrape_state.json \
+            --cf-peliculas artifacts/cineflix-peliculas/_scrape_state.json \
+            --cf-series artifacts/cineflix-series/_scrape_state.json \
+            --cf-animes artifacts/cineflix-animes/_scrape_state.json \
+            --map artifacts/cineflix-mapped/_scrape_state.json \
+            --enrich-tmdb artifacts/enriched-tmdb/state-tmdb.json \
+            --enrich-omdb artifacts/enriched-omdb/state-omdb.json \
+            --enrich-trakt artifacts/enriched-trakt/state-trakt.json \
+            --cineflix catalogo-cineflix.json --out _scrape_state.json \
+            || echo "::warning::merge_state falló; se conserva el estado anterior"
 
       - name: Publicar cambios (solo si hay)
-        if: steps.check.outputs.valid == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add catalogo.json catalogo-yetipelis.json _scrape_state.json
-          # CineFlix es opcional: solo se añade si el archivo existe
-          # (si el scrape falló, no hay nada que añadir y el catálogo
-          # sale igual solo con YetiPelis). La cola de revisión del
-          # mapeo TMDB (v1.7.7) también se commitea si existe.
-          [ -f catalogo-cineflix.json ] && git add catalogo-cineflix.json || true
-          [ -f cineflix-tmdb-review.json ] && git add cineflix-tmdb-review.json || true
+          valid_json() { python3 -c "import json; d = json.load(open('$1', encoding='utf-8')); assert isinstance(d, list) and len(d) > 0" 2>/dev/null; }
+          [ -f catalogo.json ] && valid_json catalogo.json && git add catalogo.json
+          [ -f catalogo-yetipelis.json ] && valid_json catalogo-yetipelis.json && git add catalogo-yetipelis.json
+          [ -f catalogo-cineflix.json ] && valid_json catalogo-cineflix.json && git add catalogo-cineflix.json
+          for s in peliculas series animes; do
+            f="catalogo-cineflix-$s.json"
+            [ -f "$f" ] && valid_json "$f" && git add "$f"
+          done
+          [ -f _scrape_state.json ] && python3 -c "import json; json.load(open('_scrape_state.json', encoding='utf-8'))" 2>/dev/null && git add _scrape_state.json
+          [ -f cineflix-tmdb-review.json ] && python3 -c "import json; d = json.load(open('cineflix-tmdb-review.json', encoding='utf-8')); assert isinstance(d, list)" 2>/dev/null && git add cineflix-tmdb-review.json
           if git diff --cached --quiet; then
             echo "Sin cambios: nada que publicar."
           else
