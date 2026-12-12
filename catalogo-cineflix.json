@@ -344568,6 +344568,32 @@
   "episodios": 6
  },
  {
+  "id": "cf-serie-1800",
+  "tmdb": "103783",
+  "tipo": "serie",
+  "titulo": "Little Voice",
+  "anio": "2020",
+  "rating": "",
+  "generos": [
+   "Comedia",
+   "Drama"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/cb038de6b15dfbc2a9e62e6f153766bc_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/serie/1800/little-voice-2020",
+  "sinopsis": "Bess King es una talentosa joven dispuesta a enfrentar obstáculos, problemas familiares y dificultades en el amor para cumplir sus sueños. Una historia sobre encontrar tu propia voz y tener el valor para usarla, con música original de Sara Bareilles.",
+  "actores": [
+   "Brittany O'Grady",
+   "Colton Ryan",
+   "Phillip Johnson Richardson",
+   "Sean Teale",
+   "Kevin Valdez",
+   "Shalini Bathina"
+  ],
+  "temporadas": 1,
+  "episodios": 9
+ },
+ {
   "id": "cf-serie-382",
   "tmdb": "231483",
   "tipo": "serie",
@@ -346037,6 +346063,44 @@
   ],
   "temporadas": 1,
   "episodios": 4
+ },
+ {
+  "id": "cf-serie-88",
+  "tmdb": "107013",
+  "tipo": "serie",
+  "titulo": "Manayek",
+  "anio": "2020",
+  "rating": "",
+  "generos": [
+   "Crimen",
+   "Drama"
+  ],
+  "poster": "https://lamovie.la/wp-content/uploads/thumbs/b162a3491dedcb1df0089d7bb02fd731_hd.webp",
+  "backdrop": "",
+  "url_cineflix": "https://cineflix.app/info/serie/88/manayek-2020",
+  "sinopsis": "El investigador Izzy Bachar se topa con un caso de corrupción policial en el que el principal sospechoso es su mejor amigo. Supuestamente, Barak Harel es un oficial condecorado de reputación intachable, pero a medida que Izzy se sumerge en el caso, los dos veteranos policías se encontrarán en lados opuestos de la ley, atrapados […]",
+  "actores": [
+   "עומר פרלמן",
+   "דורון בן דוד",
+   "Abdallah El Akal",
+   "Avi Salama",
+   "Diana Golbi",
+   "Doron Ben-David",
+   "Haim Zanati",
+   "Moti Ben Ishai",
+   "Mouna Hawa",
+   "Nevo Kimchi",
+   "Omer Perelman Striks",
+   "Rona Lipaz-Michael",
+   "Sasi Samucha",
+   "Shalom Assayag",
+   "Subliminal",
+   "Yair Raufman",
+   "לירז חממי",
+   "עמוס תמם"
+  ],
+  "temporadas": 1,
+  "episodios": 10
  },
  {
   "id": "cf-serie-327",
