@@ -180,7 +180,9 @@
   "watch": "https://yetipelis.com/movie/vivo-2020",
   "duracion": "1h 38m",
   "sinopsis": "La rápida propagación de una infección desconocida ha dejado a toda una ciudad en un caos ingobernable, pero un sobreviviente sigue vivo aislado. Esta es su historia.",
-  "tmdb": "614696"
+  "tmdb": "614696",
+  "votos": 2123,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "252178",
@@ -2219,7 +2221,9 @@
   "watch": "https://yetipelis.com/movie/2-corazones-2020",
   "duracion": "1h 41m",
   "sinopsis": "En historias de amor paralelas, las vidas del universitario Chris y el empresario adinerado Jorge se entrecruzan gracias a un giro del destino. Basada en una historia real.",
-  "tmdb": "710356"
+  "tmdb": "710356",
+  "votos": 655,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-2-graves-in-the-desert-2020",
@@ -5196,7 +5200,9 @@
   "watch": "https://yetipelis.com/movie/a-dios-pongo-por-testigo-2022",
   "duracion": "1h 19m",
   "sinopsis": "Isi es un “joven” gay de 50 años cansado de su perpetua adolescencia. Todo da un giro inesperado cuando su anciana madre cae enferma e Isi debe regresar a la casa familiar para cu",
-  "tmdb": "yp-a-dios-pongo-por-testigo-2022"
+  "tmdb": "yp-a-dios-pongo-por-testigo-2022",
+  "votos": 4,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-a-doggone-hollywood-2017",
@@ -5361,6 +5367,23 @@
   "duracion": "1h 31m",
   "sinopsis": "Una familia sube en su nuevo monovolumen por la mañana temprano para evitar los atascos de tráfico de la salida de las vacaciones de verano. Tom, el padre, ajusta el control elect",
   "tmdb": "yp-a-fondo-2016"
+ },
+ {
+  "id": "https://yetipelis.com/movie/a-ghost-at-gilmore-house-2026",
+  "tipo": "pelicula",
+  "titulo": "A Ghost at Gilmore House",
+  "anio": "2026",
+  "rating": "2.0",
+  "generos": [],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/23cddb6b693f8b8f-342.jpg",
+  "backdrop": "",
+  "url": "https://yetipelis.com/movie/a-ghost-at-gilmore-house-2026",
+  "watch": "https://yetipelis.com/movie/a-ghost-at-gilmore-house-2026",
+  "duracion": "1h 36m",
+  "sinopsis": "",
+  "tmdb": "",
+  "votos": 1,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "746051",
@@ -8656,7 +8679,9 @@
   "watch": "https://yetipelis.com/movie/abrazame-en-la-luz-2025",
   "duracion": "1h 44m",
   "sinopsis": "En una íntima y alegre historia de amor de cara a la pérdida, Andrea Gibson y Megan Falley, célebres poetas, hallan fortaleza, y risas inesperadas, en lo que podría ser su último ",
-  "tmdb": "yp-abrazame-en-la-luz-2025"
+  "tmdb": "yp-abrazame-en-la-luz-2025",
+  "votos": 42,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-abrazame-fuerte-2021",
@@ -10503,7 +10528,9 @@
   "watch": "https://yetipelis.com/movie/after-en-mil-pedazos-2020",
   "duracion": "1h 45m",
   "sinopsis": "Ha pasado el tiempo, y Hardin (Hero Finnes Tiffin) todavía no se sabe si es realmente el chico profundo y reflexivo del que Tessa (Josephine Langford) se enamoró, o ha sido un ext",
-  "tmdb": "613504"
+  "tmdb": "613504",
+  "votos": 5504,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "820525",
@@ -12076,7 +12103,9 @@
   "watch": "https://yetipelis.com/movie/al-borde-de-la-guerra-2026",
   "duracion": "1h 57m",
   "sinopsis": "Recrea la cumbre de 1986 entre los presidentes Ronald Reagan y Mijail Gorbachov en Islandia, durante la Guerra Fría. El presidente de Estados Unidos y el de la URSS se reunieron p",
-  "tmdb": "yp-al-borde-de-la-guerra-2026"
+  "tmdb": "yp-al-borde-de-la-guerra-2026",
+  "votos": 30,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-al-borde-del-abismo-2024",
@@ -12200,7 +12229,9 @@
   "watch": "https://yetipelis.com/movie/al-descubierto-la-pelea-entre-los-detroit-pistons-y-los-indiana-pacers-2021",
   "duracion": "1h 09m",
   "sinopsis": "Figuras clave de un vergonzoso incidente ocurrido entre fans y jugadores de un partido de la NBA en 2004 hablan del enfrentamiento, sus repercusiones y su eterno legado.",
-  "tmdb": "yp-al-descubierto-la-pelea-entre-los-detroit-pistons-y-los-indiana-pacers-2021"
+  "tmdb": "yp-al-descubierto-la-pelea-entre-los-detroit-pistons-y-los-indiana-pacers-2021",
+  "votos": 146,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-al-descubierto-la-regata-del-siglo-2022",
@@ -14216,7 +14247,9 @@
   "watch": "https://yetipelis.com/movie/alien-romulus-2024",
   "duracion": "1h 59m",
   "sinopsis": "Mientras exploran en las profundidades de una estación espacial abandonada, un grupo de jóvenes colonizadores del espacio se encuentran cara a cara con la forma de vida más aterra",
-  "tmdb": "945961"
+  "tmdb": "945961",
+  "votos": 4924,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "1330373",
@@ -18241,7 +18274,9 @@
   "watch": "https://yetipelis.com/movie/amor-en-las-alturas-2021",
   "duracion": "1h 24m",
   "sinopsis": "Una mujer encuentra el romance durante un festival de cometas.",
-  "tmdb": "yp-amor-en-las-alturas-2021"
+  "tmdb": "yp-amor-en-las-alturas-2021",
+  "votos": 23,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-amor-en-linea-2017",
@@ -23938,7 +23973,9 @@
   "watch": "https://yetipelis.com/movie/ascenso-2024",
   "duracion": "1h 44m",
   "sinopsis": "Ana, la aspirante a becaria de arte, es ascendida inesperadamente a primera clase cuando su jefa la manda a un viaje de trabajo de último momento a Londres. Mientras disfruta este",
-  "tmdb": "yp-ascenso-2024"
+  "tmdb": "yp-ascenso-2024",
+  "votos": 1058,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ascenso-al-limite-2022",
@@ -29989,7 +30026,9 @@
   "watch": "https://yetipelis.com/movie/bajo-el-muelle-2023",
   "duracion": "1h 27m",
   "sinopsis": "La comedia musical sigue a los cangrejos ermitaños que viven bajo el paseo marítimo de la costa de Jersey. Cuando Armen (un habitante de la ciudad cangrejo de tierra) se enamora d",
-  "tmdb": "yp-bajo-el-muelle-2023"
+  "tmdb": "yp-bajo-el-muelle-2023",
+  "votos": 135,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-bajo-el-planeta-de-los-simios-1970",
@@ -30982,7 +31021,9 @@
   "watch": "https://yetipelis.com/movie/bara-till-jul-2026",
   "duracion": "1h 43m",
   "sinopsis": "Dos hermanas que son como la noche y el día se ven obligadas a intercambiar sus vidas unas semanas antes de Navidad. En su nuevo entorno, ambas lidian con lo que han hecho hasta a",
-  "tmdb": "yp-bara-till-jul-2026"
+  "tmdb": "yp-bara-till-jul-2026",
+  "votos": 4,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-baraka-1992",
@@ -32105,7 +32146,9 @@
   "watch": "https://yetipelis.com/movie/barron-s-cove-2025",
   "duracion": "1h 56m",
   "sinopsis": "Un padre afligido y con historial violento secuestra al niño que asesinó a su hijo pequeño, iniciando con ello una frenética persecución impulsada por el padre del niño secuestrad",
-  "tmdb": "yp-barron-s-cove-2025"
+  "tmdb": "yp-barron-s-cove-2025",
+  "votos": 68,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-barry-2016",
@@ -33979,7 +34022,9 @@
   "watch": "https://yetipelis.com/movie/becoming-mi-historia-2020",
   "duracion": "1h 29m",
   "sinopsis": "Michelle Obama, la exprimera dama de Estados Unidos, habla sobre su vida, charla con sus lectores y sale de gira con su libro de memorias, \"Mi historia\".",
-  "tmdb": "yp-becoming-mi-historia-2020"
+  "tmdb": "yp-becoming-mi-historia-2020",
+  "votos": 174,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-bed-of-nails-2024",
@@ -36175,7 +36220,9 @@
   "watch": "https://yetipelis.com/movie/bibi-2023",
   "duracion": "1h 32m",
   "sinopsis": "",
-  "tmdb": "yp-bibi-2023"
+  "tmdb": "yp-bibi-2023",
+  "votos": 9,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "9487",
@@ -37003,7 +37050,9 @@
   "watch": "https://yetipelis.com/movie/bird-2024",
   "duracion": "1h 59m",
   "sinopsis": "Bailey, de 12 años, vive con su padre soltero Bug y su hermano Hunter en una casa ocupada en el norte de Kent. Bug no tiene mucho tiempo para sus hijos y Bailey, que se acerca a l",
-  "tmdb": "yp-bird-2024"
+  "tmdb": "yp-bird-2024",
+  "votos": 241,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-bird-box-barcelona-2023",
@@ -37453,7 +37502,9 @@
   "watch": "https://yetipelis.com/movie/black-adam-heroe-o-villano-2022",
   "duracion": "22m",
   "sinopsis": "Los protagonistas y el director de Black Adam intentan responder esta pregunta y dan sus opiniones sobre el antihéroe de DC mientras la película se encuentra disponible sólo en ci",
-  "tmdb": "yp-black-adam-heroe-o-villano-2022"
+  "tmdb": "yp-black-adam-heroe-o-villano-2022",
+  "votos": 458,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-black-balsam-2022",
@@ -37732,7 +37783,9 @@
   "watch": "https://yetipelis.com/movie/black-widow-2021",
   "duracion": "2h 14m",
   "sinopsis": "Natasha Romanoff, también conocida como Black Widow, se enfrenta a lo más oscuro de sus cuentas pendientes cuando surge una peligrosa conspiración que tiene lazos con su pasado. P",
-  "tmdb": "yp-black-widow-2021"
+  "tmdb": "yp-black-widow-2021",
+  "votos": 11652,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-blackberry-el-inicio-de-la-historia-2023",
@@ -37747,7 +37800,9 @@
   "watch": "https://yetipelis.com/movie/blackberry-el-inicio-de-la-historia-2023",
   "duracion": "2h 01m",
   "sinopsis": "Dos emprendedores, el innovador Mike Lazaridis y el despiadado empresario Jim Balsillie, unieron sus fuerzas en una empresa que se convertiría en un éxito mundial en poco más de u",
-  "tmdb": "yp-blackberry-el-inicio-de-la-historia-2023"
+  "tmdb": "yp-blackberry-el-inicio-de-la-historia-2023",
+  "votos": 993,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-blackbird-2022",
@@ -44497,7 +44552,9 @@
   "watch": "https://yetipelis.com/movie/caceria-humana-2024",
   "duracion": "1h 35m",
   "sinopsis": "Tras zozobrar su embarcación en el Mediterráneo, refugiados son rescatado por unos ricos europeos. El milagro se convierte en pesadilla cuando los salvadores se convierten en desp",
-  "tmdb": "yp-caceria-humana-2024"
+  "tmdb": "yp-caceria-humana-2024",
+  "votos": 110,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-caceria-jurasica-2021",
@@ -45801,7 +45858,9 @@
   "watch": "https://yetipelis.com/movie/caminos-cruzados-2024",
   "duracion": "1h 46m",
   "sinopsis": "Un improbable dúo viaja de Batumi (Georgia) a la urbana y laberíntica Estambul en busca de una joven trans llamada Tekla.",
-  "tmdb": "yp-caminos-cruzados-2024"
+  "tmdb": "yp-caminos-cruzados-2024",
+  "votos": 109,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-caminos-de-sangre-2024",
@@ -46036,7 +46095,9 @@
   "watch": "https://yetipelis.com/movie/campamento-extraordinario-2020",
   "duracion": "1h 47m",
   "sinopsis": "Un campamento de verano revolucionario incita a un grupo de adolescentes con discapacidades a crear un movimiento y sembrar un nuevo camino hacia la igualdad.",
-  "tmdb": "yp-campamento-extraordinario-2020"
+  "tmdb": "yp-campamento-extraordinario-2020",
+  "votos": 170,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-campamento-galactico-2022",
@@ -46845,7 +46906,9 @@
   "watch": "https://yetipelis.com/movie/capitan-diente-de-sable-y-el-diamante-magico-2020",
   "duracion": "1h 21m",
   "sinopsis": "Dos jóvenes piratas en busca de un hermano perdido, un vampiro con graves quemaduras solares, una reina cambiaformas y un ejército de monos rabiosos. Descubrimos que el capitán Sa",
-  "tmdb": "yp-capitan-diente-de-sable-y-el-diamante-magico-2020"
+  "tmdb": "yp-capitan-diente-de-sable-y-el-diamante-magico-2020",
+  "votos": 49,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-capitan-fantastico-2016",
@@ -48414,7 +48477,9 @@
   "watch": "https://yetipelis.com/movie/casi-muerta-2023",
   "duracion": "1h 36m",
   "sinopsis": "María y Javi son amigos de toda la vida. Sin embargo están distanciados hace más de un año. Cuando María sufre un accidente que la deja al borde de la muerte, los amigos se reencu",
-  "tmdb": "yp-casi-muerta-2023"
+  "tmdb": "yp-casi-muerta-2023",
+  "votos": 42,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-casi-separados-2021",
@@ -49275,7 +49340,9 @@
   "watch": "https://yetipelis.com/movie/cazadoras-de-millonarios-2024",
   "duracion": "1h 29m",
   "sinopsis": "Tres mujeres concluyen que el trabajo duro no les dará la vida de sus sueños y se inscriben en un curso que promete enseñarles el secreto para conquistar a hombres millonarios.",
-  "tmdb": "yp-cazadoras-de-millonarios-2024"
+  "tmdb": "yp-cazadoras-de-millonarios-2024",
+  "votos": 17,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-cazadoras-de-aliens-2022",
@@ -51706,7 +51773,9 @@
   "watch": "https://yetipelis.com/movie/chilangolandia-2021",
   "duracion": "1h 33m",
   "sinopsis": "Chilangolandia – o la amas o la odias... pero no le es indiferente a nadie. Es un lugar donde suceden muchas cosas y se cuentan muchas historias, como la de Ramiro, el taxista. Él",
-  "tmdb": "yp-chilangolandia-2021"
+  "tmdb": "yp-chilangolandia-2021",
+  "votos": 116,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-children-of-sin-2022",
@@ -52569,7 +52638,9 @@
   "watch": "https://yetipelis.com/movie/ciberinfierno-la-investigacion-que-destapo-el-horror-2022",
   "duracion": "1h 45m",
   "sinopsis": "Unos delincuentes campan a sus anchas en una red de salas de chat online cometiendo delitos sexuales. Para cazarlos, hizo falta una gran dosis de agallas y tenacidad.",
-  "tmdb": "yp-ciberinfierno-la-investigacion-que-destapo-el-horror-2022"
+  "tmdb": "yp-ciberinfierno-la-investigacion-que-destapo-el-horror-2022",
+  "votos": 108,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-cicatrices-2005",
@@ -52857,7 +52928,9 @@
   "watch": "https://yetipelis.com/movie/cinco-lobitos-2022",
   "duracion": "1h 44m",
   "sinopsis": "Amaia (Laia Costa) acaba de ser madre y se da cuenta de que no sabe muy bien cómo serlo. Al ausentarse su pareja por trabajo unas semanas, decide volver a casa de sus padres, en u",
-  "tmdb": "yp-cinco-lobitos-2022"
+  "tmdb": "yp-cinco-lobitos-2022",
+  "votos": 137,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "337167",
@@ -53710,7 +53783,9 @@
   "watch": "https://yetipelis.com/movie/clifford-el-gran-perro-rojo-2021",
   "duracion": "1h 37m",
   "sinopsis": "Cuando Emily Elizabeth conoce a un rescatador mágico de animales que le regala un pequeño cachorro rojo, nunca se hubiera imaginado que al despertarse se encontraría un sabueso gi",
-  "tmdb": "585245"
+  "tmdb": "585245",
+  "votos": 1856,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-clika-2026",
@@ -53784,7 +53859,9 @@
   "watch": "https://yetipelis.com/movie/clint-eastwood-la-derniere-legende-2022",
   "duracion": "1h 18m",
   "sinopsis": "\"Clint Eastwood: la última leyenda\" es un documental que nos sumerge en las seis décadas de carrera del último 'cowboy' de Hollywood. A través de emblemáticas películas como \"El b",
-  "tmdb": "yp-clint-eastwood-la-derniere-legende-2022"
+  "tmdb": "yp-clint-eastwood-la-derniere-legende-2022",
+  "votos": 24,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-clone-cops-2025",
@@ -58531,7 +58608,9 @@
   "watch": "https://yetipelis.com/movie/corazones-rotos-2024",
   "duracion": "2h 40m",
   "sinopsis": "Jackie y Clotaire crecen en el mismo pueblo, en el mismo instituto, cerca del mismo puerto. Ella, de una familia de clase media-alta, estudia, mientras que él, de origen modesto, ",
-  "tmdb": "yp-corazones-rotos-2024"
+  "tmdb": "yp-corazones-rotos-2024",
+  "votos": 1066,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-corazon-salvaje-1990",
@@ -58735,7 +58814,9 @@
   "watch": "https://yetipelis.com/movie/corazon-de-fuego-2022",
   "duracion": "1h 32m",
   "sinopsis": "Nueva York, 1920. Georgia Nolan sueña con ser la primera mujer bombero del mundo, pero todos quieren convencerla de que esa no es una profesión para chicas. Cuando, años más tarde",
-  "tmdb": "yp-corazon-de-fuego-2022"
+  "tmdb": "yp-corazon-de-fuego-2022",
+  "votos": 296,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-corazon-de-leon-2015",
@@ -58954,7 +59035,9 @@
   "watch": "https://yetipelis.com/movie/coro-de-mujeres-sunshine-2025",
   "duracion": "2h 15m",
   "sinopsis": "Decidida a dejarle un rayo de esperanza a su bebé antes de separarse de ella para siempre, una reclusa organiza un conmovedor coro junto a sus compañeras de prisión para brindarle",
-  "tmdb": "yp-coro-de-mujeres-sunshine-2025"
+  "tmdb": "yp-coro-de-mujeres-sunshine-2025",
+  "votos": 9,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-corona-navidena-2015",
@@ -59119,7 +59202,9 @@
   "watch": "https://yetipelis.com/movie/corre-2020",
   "duracion": "1h 30m",
   "sinopsis": "Para Chloe, el amor desaforado de su madre, Diane, no es un consuelo, sino más bien una amenaza. La relación entre las dos es particularmente extraña. Diane ha criado a su hija en",
-  "tmdb": "546121"
+  "tmdb": "546121",
+  "votos": 2991,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-correr-para-vivir-2024",
@@ -61756,7 +61841,9 @@
   "watch": "https://yetipelis.com/movie/cronicas-de-exorcismo-el-comienzo-2025",
   "duracion": "1h 25m",
   "sinopsis": "El padre Park es un médico convertido en sacerdote que fue excomulgado por realizar exorcismos para una iglesia que negaba la existencia de males sobrenaturales. Cuando su viejo a",
-  "tmdb": "yp-cronicas-de-exorcismo-el-comienzo-2025"
+  "tmdb": "yp-cronicas-de-exorcismo-el-comienzo-2025",
+  "votos": 39,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "464339",
@@ -61888,7 +61975,9 @@
   "watch": "https://yetipelis.com/movie/cuando-acecha-la-maldad-2023",
   "duracion": "1h 40m",
   "sinopsis": "Los vecinos de un pequeño pueblo rural descubren que un demonio está a punto de nacer entre ellos. Intentan desesperadamente escapar antes de que nazca el mal, pero puede que sea ",
-  "tmdb": "744857"
+  "tmdb": "744857",
+  "votos": 1568,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-cuando-cae-el-otono-2024",
@@ -64981,7 +65070,9 @@
   "watch": "https://yetipelis.com/movie/conclave-2024",
   "duracion": "2h 00m",
   "sinopsis": "Sigue la historia del cardenal Lawrence, un hombre que tiene la tarea de dirigir un proceso encubierto para la elección de un nuevo Papa.",
-  "tmdb": "974576"
+  "tmdb": "974576",
+  "votos": 3652,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-catun-2025",
@@ -66737,7 +66828,9 @@
   "watch": "https://yetipelis.com/movie/david-holmes-el-nino-que-vivio-2023",
   "duracion": "1h 29m",
   "sinopsis": "Como doble de Daniel Radcliffe en las películas de Harry Potter, el trabajo de David Holmes ha sido visto por millones de personas en todo el mundo. Trágicamente, un accidente en ",
-  "tmdb": "yp-david-holmes-el-nino-que-vivio-2023"
+  "tmdb": "yp-david-holmes-el-nino-que-vivio-2023",
+  "votos": 81,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-david-y-los-elfos-2021",
@@ -73077,6 +73170,23 @@
   "tmdb": "yp-devoradora-de-almas-2022"
  },
  {
+  "id": "https://yetipelis.com/movie/devour-2026",
+  "tipo": "pelicula",
+  "titulo": "Devour",
+  "anio": "2026",
+  "rating": "6.1",
+  "generos": [],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/ba947504bbb1dbe0-342.jpg",
+  "backdrop": "",
+  "url": "https://yetipelis.com/movie/devour-2026",
+  "watch": "https://yetipelis.com/movie/devour-2026",
+  "duracion": "1h 53m",
+  "sinopsis": "",
+  "tmdb": "",
+  "votos": 15,
+  "votos_updated": "2026-12-15"
+ },
+ {
   "id": "yp-dhoom-dhaam-2025",
   "tipo": "pelicula",
   "titulo": "Dhoom Dhaam",
@@ -74489,7 +74599,9 @@
   "watch": "https://yetipelis.com/movie/dino-dana-la-pelicula-2020",
   "duracion": "1h 25m",
   "sinopsis": "Encuentra a Dana, de 10 años, que ve dinosaurios en el mundo real, resolviendo el experimento de dinosaurios n. ° 901: ¿dónde están todos los niños dinosaurios? Pero mientras trab",
-  "tmdb": "yp-dino-dana-la-pelicula-2020"
+  "tmdb": "yp-dino-dana-la-pelicula-2020",
+  "votos": 34,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dino-king-viaje-a-la-montana-de-fuego-2019",
@@ -75590,7 +75702,9 @@
   "watch": "https://yetipelis.com/movie/divorcio-en-negro-de-tyler-perry-2024",
   "duracion": "2h 01m",
   "sinopsis": "Ava, una joven profesional bancaria, está devastada cuando su marido abandona su matrimonio. Está decidida a luchar hasta que el destino intervenga y revele las perversas hazañas ",
-  "tmdb": "yp-divorcio-en-negro-de-tyler-perry-2024"
+  "tmdb": "yp-divorcio-en-negro-de-tyler-perry-2024",
+  "votos": 86,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-diz-a-ela-que-me-viu-chorar-2019",
@@ -76031,7 +76145,9 @@
   "watch": "https://yetipelis.com/movie/dobles-de-accion-2023",
   "duracion": "2h 05m",
   "sinopsis": "Lao Luo está muy apegado a su amado caballo. Cuando parece que le pueden quitar el caballo, se embarca en un viaje por carretera con su hija Xiaobao y su novio para resolver la cr",
-  "tmdb": "yp-dobles-de-accion-2023"
+  "tmdb": "yp-dobles-de-accion-2023",
+  "votos": 428,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-docteur-2019",
@@ -76099,7 +76215,9 @@
   "watch": "https://yetipelis.com/movie/doctor-strange-en-el-multiverso-de-la-locura-2022",
   "duracion": "2h 06m",
   "sinopsis": "Doctor Strange, además de recibir ayuda de aliados místicos nuevos y otros ya conocidos, atraviesa las alucinantes y peligrosas realidades alternativas del Multiverso para enfrent",
-  "tmdb": "453395"
+  "tmdb": "453395",
+  "votos": 10902,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "284052",
@@ -77529,7 +77647,9 @@
   "watch": "https://yetipelis.com/movie/dos-mundos-un-deseo-2025",
   "duracion": "1h 58m",
   "sinopsis": "Veintiún años después de un encuentro mágico en un hospital infantil, Bilge y Can comienzan repentinamente a oír telepáticamente la voz del otro. Lo que parece un milagro pronto r",
-  "tmdb": "yp-dos-mundos-un-deseo-2025"
+  "tmdb": "yp-dos-mundos-un-deseo-2025",
+  "votos": 52,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dos-mas-dos-2022",
@@ -77923,7 +78043,9 @@
   "watch": "https://yetipelis.com/movie/downton-abbey-una-nueva-era-2022",
   "duracion": "2h 04m",
   "sinopsis": "Del galardonado creador Julian Fellowes llegan el evento cinematográfico Downton Abbey: Una Nueva Era. El tan esperado regreso cinematográfico del fenómeno mundial reúne al querid",
-  "tmdb": "yp-downton-abbey-una-nueva-era-2022"
+  "tmdb": "yp-downton-abbey-una-nueva-era-2022",
+  "votos": 638,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-downtown-owl-2023",
@@ -80502,7 +80624,9 @@
   "watch": "https://yetipelis.com/movie/didi-di-di-2024",
   "duracion": "1h 34m",
   "sinopsis": "Un niño taiwanés-estadounidense de 13 años descubre el patinaje, el flirteo y la verdadera esencia del amor maternal más allá de las enseñanzas de su familia.",
-  "tmdb": "yp-didi-di-di-2024"
+  "tmdb": "yp-didi-di-di-2024",
+  "votos": 242,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dia-de-ira-2019",
@@ -81821,7 +81945,9 @@
   "watch": "https://yetipelis.com/movie/eiga-daisuki-pompo-san-2021",
   "duracion": "1h 34m",
   "sinopsis": "Gene trabaja com asistente de Pompo, una directora de cine de bajo presupuesto, un día descubre un guion escrito por ella con el que queda cautivado y le pide convertirlo en una p",
-  "tmdb": "yp-eiga-daisuki-pompo-san-2021"
+  "tmdb": "yp-eiga-daisuki-pompo-san-2021",
+  "votos": 97,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-eiga-yurukyan-2022",
@@ -88884,7 +89010,9 @@
   "watch": "https://yetipelis.com/movie/el-maravilloso-mago-de-oz-parte-1-2025",
   "duracion": "1h 44m",
   "sinopsis": "Ellie vive en una ciudad lejana. Un día, la malvada bruja Gingema conjuró un huracán que llevó a Ellie y a su perro Totoshka al país de los Munchkins. Para regresar a casa, Ellie ",
-  "tmdb": "yp-el-maravilloso-mago-de-oz-parte-1-2025"
+  "tmdb": "yp-el-maravilloso-mago-de-oz-parte-1-2025",
+  "votos": 93,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-mariachi-1993",
@@ -93330,7 +93458,9 @@
   "watch": "https://yetipelis.com/movie/el-tiempo-que-tenemos-2024",
   "duracion": "1h 48m",
   "sinopsis": "Una historia de amor eterna protagonizada por los nominados al Premio de la Academia© Florence Pugh y Andrew Garfield.",
-  "tmdb": "1100099"
+  "tmdb": "1100099",
+  "votos": 1403,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "4108",
@@ -94122,7 +94252,9 @@
   "watch": "https://yetipelis.com/movie/el-acontecimiento-2021",
   "duracion": "1h 39m",
   "sinopsis": "Francia, 1963. Anne es una joven estudiante brillante con un futuro prometedor por delante. Pero cuando se queda embarazada, ve cómo desaparece la oportunidad de terminar sus estu",
-  "tmdb": "yp-el-acontecimiento-2021"
+  "tmdb": "yp-el-acontecimiento-2021",
+  "votos": 531,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-acusado-y-el-espia-2019",
@@ -94200,7 +94332,9 @@
   "watch": "https://yetipelis.com/movie/el-agente-secreto-2025",
   "duracion": "2h 38m",
   "sinopsis": "En 1977, durante la dictadura militar brasileña, Marcelo, un profesor que huye de un pasado turbulento, regresa huyendo a la ciudad de Recife, donde espera construir una nueva vid",
-  "tmdb": "1220564"
+  "tmdb": "1220564",
+  "votos": 885,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-agua-2022",
@@ -94695,7 +94829,9 @@
   "watch": "https://yetipelis.com/movie/el-aprendiz-del-tigre-2024",
   "duracion": "1h 24m",
   "sinopsis": "Tom Lee descubre que es parte de un linaje de protectores mágicos llamados los Guardianes. Con la guía de un mítico tigre de nombre Hu y otros guerreros animales del zodíaco, Tom ",
-  "tmdb": "yp-el-aprendiz-del-tigre-2024"
+  "tmdb": "yp-el-aprendiz-del-tigre-2024",
+  "votos": 150,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "476678",
@@ -96233,7 +96369,9 @@
   "watch": "https://yetipelis.com/movie/el-caftan-azul-2023",
   "duracion": "1h 58m",
   "sinopsis": "Halim lleva mucho tiempo casado con Mina, con quien tiene una tienda tradicional de caftanes en la medina de Salé, en Marruecos. La pareja vive desde siempre con el secreto de Hal",
-  "tmdb": "yp-el-caftan-azul-2023"
+  "tmdb": "yp-el-caftan-azul-2023",
+  "votos": 194,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-calendario-de-navidad-2018",
@@ -98379,7 +98517,9 @@
   "watch": "https://yetipelis.com/movie/el-cuchillo-2025",
   "duracion": "1h 22m",
   "sinopsis": "La historia de un suceso que trastoca la dinámica de una familia y empieza a desmantelar las ilusiones de sus vidas.",
-  "tmdb": "yp-el-cuchillo-2025"
+  "tmdb": "yp-el-cuchillo-2025",
+  "votos": 8,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-cuco-2023",
@@ -99334,7 +99474,9 @@
   "watch": "https://yetipelis.com/movie/el-diablo-a-todas-horas-2020",
   "duracion": "2h 18m",
   "sinopsis": "En esta historia gótica plagada de personajes siniestros, un joven se desvive por proteger a su familia en un pueblo envuelto en corrupción y depravación.",
-  "tmdb": "499932"
+  "tmdb": "499932",
+  "votos": 3788,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-diablo-blanco-2019",
@@ -102503,7 +102645,9 @@
   "watch": "https://yetipelis.com/movie/el-grillo-y-la-hormiga-2023",
   "duracion": "1h 25m",
   "sinopsis": "Ket, un grillo que toca la guitarra, dirige una banda para entretener a los despreocupados bichos. Cerca vive Antoinette, heredera del hormiguero donde la música está prohibida y ",
-  "tmdb": "yp-el-grillo-y-la-hormiga-2023"
+  "tmdb": "yp-el-grillo-y-la-hormiga-2023",
+  "votos": 19,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-grupo-2022",
@@ -105736,7 +105880,9 @@
   "watch": "https://yetipelis.com/movie/el-maestro-del-yin-yang-el-sueno-de-la-eternidad-2020",
   "duracion": "2h 12m",
   "sinopsis": "Una serpiente demoníaca resucita, y los maestros del yin yang deben resolver un misterioso asesinato y proteger a sus reinos del complot que se fragua en la corte real.",
-  "tmdb": "yp-el-maestro-del-yin-yang-el-sueno-de-la-eternidad-2020"
+  "tmdb": "yp-el-maestro-del-yin-yang-el-sueno-de-la-eternidad-2020",
+  "votos": 220,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-maestro-jardinero-2023",
@@ -106316,7 +106462,9 @@
   "watch": "https://yetipelis.com/movie/el-menu-2022",
   "duracion": "1h 47m",
   "sinopsis": "Una joven pareja viaja a uno de los destinos más exclusivos del mundo para cenar en un restaurante que ofrece una experiencia culinaria única. Sin embargo, el chef (Fiennes) ha pr",
-  "tmdb": "593643"
+  "tmdb": "593643",
+  "votos": 6695,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-mercader-de-venecia-2004",
@@ -106903,6 +107051,21 @@
   "tmdb": "yp-el-mundo-es-vuestro-2022"
  },
  {
+  "id": "https://yetipelis.com/movie/el-mundo-esta-loco-loco-loco-loco-1963",
+  "tipo": "pelicula",
+  "titulo": "El mundo está loco, loco, loco, loco",
+  "anio": "1963",
+  "rating": "7.0",
+  "generos": [],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/692da25d17765861-342.jpg",
+  "backdrop": "",
+  "url": "https://yetipelis.com/movie/el-mundo-esta-loco-loco-loco-loco-1963",
+  "watch": "https://yetipelis.com/movie/el-mundo-esta-loco-loco-loco-loco-1963",
+  "duracion": "3h 12m",
+  "sinopsis": "Varios automovilistas conducen por un agreste paisaje del sur de California. De pronto, un coche les adelanta a gran velocidad y, al tomar una curva, se precipita por un barranco.",
+  "tmdb": ""
+ },
+ {
   "id": "yp-el-mundo-magico-de-magorium-2007",
   "tipo": "pelicula",
   "titulo": "El mundo mágico de Magorium",
@@ -106993,7 +107156,9 @@
   "watch": "https://yetipelis.com/movie/el-muneco-de-arcilla-2025",
   "duracion": "1h 51m",
   "sinopsis": "Mientras diseña un videojuego de terror, Hsu-Chuan se lleva por error a casa un muñeco de arcilla de la empresa, sin sospechar que alberga un espíritu vengativo que ansía liberars",
-  "tmdb": "1526650"
+  "tmdb": "1526650",
+  "votos": 61,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "533642",
@@ -109354,7 +109519,9 @@
   "watch": "https://yetipelis.com/movie/el-puno-del-condor-2023",
   "duracion": "1h 25m",
   "sinopsis": "Un grupo de artistas marciales de todo el mundo busca un libro que contenga los antiguos secretos de cómo superar los límites del cuerpo humano.",
-  "tmdb": "yp-el-puno-del-condor-2023"
+  "tmdb": "yp-el-puno-del-condor-2023",
+  "votos": 81,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-padel-es-nuestro-2025",
@@ -111896,7 +112063,9 @@
   "watch": "https://yetipelis.com/movie/el-susurro-2026",
   "duracion": "1h 41m",
   "sinopsis": "Lucía y Adrián huyen de su padre violento a una mansión. Descubren una red de snuff y una maldición familiar.",
-  "tmdb": "yp-el-susurro-2026"
+  "tmdb": "yp-el-susurro-2026",
+  "votos": 42,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-susurro-de-la-bruja-2024",
@@ -112116,7 +112285,9 @@
   "watch": "https://yetipelis.com/movie/el-testamento-de-la-abuela-2020",
   "duracion": "1h 37m",
   "sinopsis": "Cuando la abuela decide que es el momento de poner en orden los asuntos familiares, comienzan las peleas por heredar la casa. (Secuela de «La boda de la abuela»).",
-  "tmdb": "yp-el-testamento-de-la-abuela-2020"
+  "tmdb": "yp-el-testamento-de-la-abuela-2020",
+  "votos": 53,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-testimonio-de-anne-lee-2025",
@@ -112549,7 +112720,9 @@
   "watch": "https://yetipelis.com/movie/el-ultimo-paciente-2022",
   "duracion": "1h 35m",
   "sinopsis": "La reconocida psicóloga Susanne (Signe Egholm Olsen) se ve atrapada en una pesadilla viviente cuando su nuevo cliente (Anton Hjejle) resulta ser un asesino en serie buscado.",
-  "tmdb": "yp-el-ultimo-paciente-2022"
+  "tmdb": "yp-el-ultimo-paciente-2022",
+  "votos": 182,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-ultimo-refugio-2024",
@@ -112938,7 +113111,9 @@
   "watch": "https://yetipelis.com/movie/el-verano-que-vivimos-2020",
   "duracion": "2h 00m",
   "sinopsis": "Año 1998. Isabel, estudiante de periodismo, se ve obligada a realizar sus prácticas en el periódico de una pequeña localidad costera gallega para poder terminar la carrera. Cuando",
-  "tmdb": "yp-el-verano-que-vivimos-2020"
+  "tmdb": "yp-el-verano-que-vivimos-2020",
+  "votos": 88,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-verdugo-de-dragones-1981",
@@ -113027,7 +113202,9 @@
   "watch": "https://yetipelis.com/movie/el-viaje-2024",
   "duracion": "1h 55m",
   "sinopsis": "Una enfermedad terminal. Un futuro solitario. Una carrera en la cuerda floja. Tres amigos de la infancia se olvidan de sus problemas para hacer un viaje épico por Tasmania.",
-  "tmdb": "1260916"
+  "tmdb": "1260916",
+  "votos": 29,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "129",
@@ -113212,7 +113389,9 @@
   "watch": "https://yetipelis.com/movie/el-volcan-rescate-de-whakaari-2022",
   "duracion": "1h 37m",
   "sinopsis": "Relato de la erupción volcánica de Whakaari / White Island de 2019 en la que se perdieron 22 vidas, un día en el que se pidió a la gente común que hiciera cosas extraordinarias.",
-  "tmdb": "yp-el-volcan-rescate-de-whakaari-2022"
+  "tmdb": "yp-el-volcan-rescate-de-whakaari-2022",
+  "votos": 182,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-vuelo-de-los-dragones-1982",
@@ -114366,6 +114545,23 @@
   "tmdb": "yp-el-ultimo-mercenario-2021"
  },
  {
+  "id": "https://yetipelis.com/movie/el-ultimo-mono-2026",
+  "tipo": "pelicula",
+  "titulo": "El último mono",
+  "anio": "2026",
+  "rating": "7.0",
+  "generos": [],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/a7a31a4f4d144161-342.jpg",
+  "backdrop": "",
+  "url": "https://yetipelis.com/movie/el-ultimo-mono-2026",
+  "watch": "https://yetipelis.com/movie/el-ultimo-mono-2026",
+  "duracion": "1h 25m",
+  "sinopsis": "Alejandro, un gurú de la seducción que triunfa en Internet, asume el reto ante sus seguidores de conquistar en tres días a Mariela, comediante feminista y su máxima rival en las r",
+  "tmdb": "",
+  "votos": 2,
+  "votos_updated": "2026-12-15"
+ },
+ {
   "id": "yp-el-ultimo-padrino-2024",
   "tipo": "pelicula",
   "titulo": "El último padrino",
@@ -114399,7 +114595,9 @@
   "watch": "https://yetipelis.com/movie/el-ultimo-pub-2023",
   "duracion": "1h 53m",
   "sinopsis": "El futuro del último pub que queda, The Old Oak, en un pueblo del noreste de Inglaterra, donde la gente está abandonando la tierra a medida que se cierran las minas. Las casas son",
-  "tmdb": "yp-el-ultimo-pub-2023"
+  "tmdb": "yp-el-ultimo-pub-2023",
+  "votos": 443,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-ultimo-rescate-2020",
@@ -114731,7 +114929,9 @@
   "watch": "https://yetipelis.com/movie/el-ultimo-vikingo-2025",
   "duracion": "1h 56m",
   "sinopsis": "Anker sale de prisión tras cumplir una condena de quince años por robo. El dinero del atraco fue enterrado por su hermano Manfred. Solo él sabe dónde está. Por desgracia, desde en",
-  "tmdb": "yp-el-ultimo-vikingo-2025"
+  "tmdb": "yp-el-ultimo-vikingo-2025",
+  "votos": 246,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-ultimo-virgen-americano-1982",
@@ -115460,7 +115660,9 @@
   "watch": "https://yetipelis.com/movie/ella-dijo-2022",
   "duracion": "2h 09m",
   "sinopsis": "En 2017 dos reporteras del New York Times, Megan Twohey y Jodi Kantor, publicaron una investigación periodística sobre los abusos sexuales del famoso productor Harvey Weinstein qu",
-  "tmdb": "yp-ella-dijo-2022"
+  "tmdb": "yp-ella-dijo-2022",
+  "votos": 755,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ella-es-asi-1999",
@@ -117910,7 +118112,9 @@
   "watch": "https://yetipelis.com/movie/en-la-mente-de-un-gato-2022",
   "duracion": "1h 08m",
   "sinopsis": "Expertos en gatos analizan la mente felina para revelar sus verdaderas capacidades en este cautivador y tierno documental.",
-  "tmdb": "yp-en-la-mente-de-un-gato-2022"
+  "tmdb": "yp-en-la-mente-de-un-gato-2022",
+  "votos": 285,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-en-la-mente-del-asesino-2015",
@@ -118326,7 +118530,7 @@
   "votos_updated": "2026-12-11"
  },
  {
-  "id": "https://yetipelis.com/movie/en-nombre-de-otro-2026",
+  "id": "yp-en-nombre-de-otro-2026",
   "tipo": "pelicula",
   "titulo": "En nombre de otro",
   "anio": "2026",
@@ -118338,7 +118542,7 @@
   "watch": "https://yetipelis.com/movie/en-nombre-de-otro-2026",
   "duracion": "2h 06m",
   "sinopsis": "En la mañana de Nochebuena, un hombre entra en una comisaría y confiesa haber matado a dos personas... o tres. Pero detrás de su confesión se esconde una pregunta más difícil de c",
-  "tmdb": "",
+  "tmdb": "yp-en-nombre-de-otro-2026",
   "votos": 7,
   "votos_updated": "2026-12-13"
  },
@@ -118540,7 +118744,9 @@
   "watch": "https://yetipelis.com/movie/en-un-sueno-ruyanda-gorursun-2023",
   "duracion": "1h 30m",
   "sinopsis": "El enamoramiento de dos personas que huyeron del matrimonio y los interesantes acontecimientos que siguieron. Estambul, renovación urbana, amor y sueños se unen en esta película.",
-  "tmdb": "yp-en-un-sueno-ruyanda-gorursun-2023"
+  "tmdb": "yp-en-un-sueno-ruyanda-gorursun-2023",
+  "votos": 103,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-en-un-abrir-y-cerrar-de-ojos-2026",
@@ -119220,7 +119426,9 @@
   "watch": "https://yetipelis.com/movie/enferma-de-mi-2022",
   "duracion": "1h 37m",
   "sinopsis": "Signe y Thomas mantienen una relación de pareja malsana y competitiva, que toma un giro pernicioso cuando Thomas obtiene cierta notoriedad como artista contemporáneo. La reacción ",
-  "tmdb": "yp-enferma-de-mi-2022"
+  "tmdb": "yp-enferma-de-mi-2022",
+  "votos": 446,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-enfermo-amor-2022",
@@ -119457,7 +119665,9 @@
   "watch": "https://yetipelis.com/movie/enola-holmes-2020",
   "duracion": "2h 04m",
   "sinopsis": "Cuando su madre desaparece, la joven Enola descubre que sus hermanos, Sherlock y Mycroft, no son de gran ayuda. Pero ella es una auténtica Holmes y resolverá el caso.",
-  "tmdb": "497582"
+  "tmdb": "497582",
+  "votos": 6850,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-enola-holmes-2-2022",
@@ -119901,7 +120111,9 @@
   "watch": "https://yetipelis.com/movie/entre-plumas-y-picos-2021",
   "duracion": "1h 34m",
   "sinopsis": "Un joven águila criado por gallinas abandona el hogar para descubrir su verdadera identidad. Al encontrar su familia de águilas y propósito con la Fuerza Emplumada, ignora una sin",
-  "tmdb": "yp-entre-plumas-y-picos-2021"
+  "tmdb": "yp-entre-plumas-y-picos-2021",
+  "votos": 28,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-entre-sombras-2015",
@@ -121530,7 +121742,7 @@
   "tmdb": "yp-escolta-2019"
  },
  {
-  "id": "https://yetipelis.com/movie/escondida-en-mi-cabeza-2026",
+  "id": "yp-escondida-en-mi-cabeza-2026",
   "tipo": "pelicula",
   "titulo": "Escondida en mi cabeza",
   "anio": "2026",
@@ -121542,7 +121754,7 @@
   "watch": "https://yetipelis.com/movie/escondida-en-mi-cabeza-2026",
   "duracion": "1h 39m",
   "sinopsis": "Erni pierde el mismo día su trabajo en un parque de atracciones y el amor de Coni. Esa noche, en un bar, un desconocido excéntrico lo convence de invertir toda su indemnización en",
-  "tmdb": ""
+  "tmdb": "yp-escondida-en-mi-cabeza-2026"
  },
  {
   "id": "yp-escritores-de-libertad-2007",
@@ -122524,7 +122736,9 @@
   "watch": "https://yetipelis.com/movie/espiritu-de-lucha-2021",
   "duracion": "1h 58m",
   "sinopsis": "12 Mighty Orphans cuenta la historia real de los Mighty Mites, el equipo de fútbol de un orfanato de Fort Worth que, durante la Gran Depresión, pasó de jugar sin zapatos, o inclus",
-  "tmdb": "625169"
+  "tmdb": "625169",
+  "votos": 260,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-espiritu-del-mal-2017",
@@ -126331,7 +126545,9 @@
   "watch": "https://yetipelis.com/movie/fatal-memory-2022",
   "duracion": "1h 25m",
   "sinopsis": "Después de pasar un mes en coma, una mujer recupera la conciencia pero se encuentra en una situación desconcertante: ha perdido la memoria de los últimos cinco años de su vida. Es",
-  "tmdb": "yp-fatal-memory-2022"
+  "tmdb": "yp-fatal-memory-2022",
+  "votos": 22,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-fatale-juego-fatal-2020",
@@ -128691,7 +128907,9 @@
   "watch": "https://yetipelis.com/movie/fjord-2026",
   "duracion": "2h 26m",
   "sinopsis": "Los Gheorghiu, una pareja rumano-noruega muy religiosa, se instalan en un pueblo situado en un remoto fiordo, donde entablan una estrecha relación con sus vecinos, los Halberg. Su",
-  "tmdb": "yp-fjord-2026"
+  "tmdb": "yp-fjord-2026",
+  "votos": 82,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-flag-day-2021",
@@ -129593,7 +129811,9 @@
   "watch": "https://yetipelis.com/movie/for-the-love-of-lily-2024",
   "duracion": "1h 29m",
   "sinopsis": "",
-  "tmdb": "yp-for-the-love-of-lily-2024"
+  "tmdb": "yp-for-the-love-of-lily-2024",
+  "votos": 6,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-forbidden-fruits-2026",
@@ -131530,7 +131750,9 @@
   "watch": "https://yetipelis.com/movie/fue-solo-un-accidente-2025",
   "duracion": "1h 43m",
   "sinopsis": "Vahid, un modesto mecánico iraní, se ve repentinamente forzado a rememorar su tiempo entre rejas a raíz de un encuentro casual con Eghbal, quien le recuerda a su sádico carcelero.",
-  "tmdb": "yp-fue-solo-un-accidente-2025"
+  "tmdb": "yp-fue-solo-un-accidente-2025",
+  "votos": 694,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-fuego-cruzado-2023",
@@ -131833,7 +132055,9 @@
   "watch": "https://yetipelis.com/movie/fuerza-bruta-sin-salida-2023",
   "duracion": "1h 45m",
   "sinopsis": "Secuela de la taquilera película de acción coreana The Roundup. Siete años después de la redada en Vietnam, Ma Seok-do se une a un nuevo escuadrón para investigar un asesinato. No",
-  "tmdb": "955555"
+  "tmdb": "955555",
+  "votos": 575,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-fuerza-extrema-2023",
@@ -132058,7 +132282,9 @@
   "watch": "https://yetipelis.com/movie/fuga-de-pretoria-2020",
   "duracion": "1h 42m",
   "sinopsis": "Sudáfrica, 1978. Tim Jenkin y Stephen Lee, dos activistas políticos blancos, miembros del Congreso Nacional Africano, encarcelados por el régimen del apartheid, ponen en marcha un",
-  "tmdb": "yp-fuga-de-pretoria-2020"
+  "tmdb": "yp-fuga-de-pretoria-2020",
+  "votos": 1544,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-fuga-de-reinas-2023",
@@ -132919,7 +133145,9 @@
   "watch": "https://yetipelis.com/movie/fatima-la-pelicula-2020",
   "duracion": "1h 53m",
   "sinopsis": "Portugal, 1917. Tres niños afirman haber visto a la Virgen María en Fátima. Sus revelaciones enfurecen al Gobierno y a la Iglesia, que intentan obligarles a retractarse de su hist",
-  "tmdb": "yp-fatima-la-pelicula-2020"
+  "tmdb": "yp-fatima-la-pelicula-2020",
+  "votos": 201,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-faedre-modre-2022",
@@ -134281,7 +134509,9 @@
   "watch": "https://yetipelis.com/movie/gelbe-briefe-2026",
   "duracion": "2h 08m",
   "sinopsis": "",
-  "tmdb": "yp-gelbe-briefe-2026"
+  "tmdb": "yp-gelbe-briefe-2026",
+  "votos": 46,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-gemela-asesina-2020",
@@ -135108,7 +135338,9 @@
   "watch": "https://yetipelis.com/movie/ghostlight-2024",
   "duracion": "1h 55m",
   "sinopsis": "Cuando un obrero de la construcción se une inesperadamente a la producción de 'Romeo y Julieta' de un teatro local, el drama sobre el escenario empieza a reflejar su propia vida.",
-  "tmdb": "yp-ghostlight-2024"
+  "tmdb": "yp-ghostlight-2024",
+  "votos": 113,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ghosts-of-hiroshima-2022",
@@ -135200,7 +135432,9 @@
   "watch": "https://yetipelis.com/movie/giannis-the-marvelous-journey-2024",
   "duracion": "1h 49m",
   "sinopsis": "La historia de Giannis Antetokounmpo, superestrella mundial de la NBA, desde las calles de Atenas hasta convertirse en campeón de la NBA y dos veces MVP de la liga.",
-  "tmdb": "yp-giannis-the-marvelous-journey-2024"
+  "tmdb": "yp-giannis-the-marvelous-journey-2024",
+  "votos": 34,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-giant-little-ones-2019",
@@ -135544,7 +135778,9 @@
   "watch": "https://yetipelis.com/movie/girl-taken-2025",
   "duracion": "1h 27m",
   "sinopsis": "",
-  "tmdb": "yp-girl-taken-2025"
+  "tmdb": "yp-girl-taken-2025",
+  "votos": 10,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-girl-in-the-palms-2021",
@@ -142314,7 +142550,9 @@
   "watch": "https://yetipelis.com/movie/hasta-el-final-2026",
   "duracion": "1h 33m",
   "sinopsis": "Tras haberlo dado todo para ser madre, su hijo se enferma. Ahora, Jada hará hasta lo imposible para encontrar un donante y salvarlo, cueste lo que cueste",
-  "tmdb": "yp-hasta-el-final-2026"
+  "tmdb": "yp-hasta-el-final-2026",
+  "votos": 79,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-hasta-el-hueso-2017",
@@ -143343,7 +143581,9 @@
   "watch": "https://yetipelis.com/movie/heartstopper-forever-2026",
   "duracion": "1h 50m",
   "sinopsis": "El grupo de Truham y Higgs regresa a clases. La relación de Nick y Charlie se profundiza, pero sus pensamientos giran en torno a qué les depara el futuro al finalizar la escuela.",
-  "tmdb": "yp-heartstopper-forever-2026"
+  "tmdb": "yp-heartstopper-forever-2026",
+  "votos": 275,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-heavenly-sword-2014",
@@ -145467,7 +145707,9 @@
   "watch": "https://yetipelis.com/movie/hero-dog-the-journey-home-2021",
   "duracion": "1h 30m",
   "sinopsis": "Chinook, el Alaskan Malamute, debe guiar a un ciego náufrago fuera del desierto, mientras los hijos del hombre lanzan una misión de rescate propia.",
-  "tmdb": "yp-hero-dog-the-journey-home-2021"
+  "tmdb": "yp-hero-dog-the-journey-home-2021",
+  "votos": 62,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-heroico-2023",
@@ -145482,7 +145724,9 @@
   "watch": "https://yetipelis.com/movie/heroico-2023",
   "duracion": "1h 28m",
   "sinopsis": "Luis, adolescente de origen nativo americano, se inscribe en un colegio militar en busca de un futuro mejor. Sus nuevos compañeros y él se ven sometidos a un sistema jerárquico br",
-  "tmdb": "yp-heroico-2023"
+  "tmdb": "yp-heroico-2023",
+  "votos": 212,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-herself-2020",
@@ -146200,7 +146444,9 @@
   "watch": "https://yetipelis.com/movie/hijos-de-perra-2023",
   "duracion": "1h 33m",
   "sinopsis": "Dicen que el perro es el mejor amigo del hombre, pero ¿qué pasa si el hombre es un completo idiota? En ese caso, quizá sea momento para una dulce revancha al estilo de perruno.",
-  "tmdb": "yp-hijos-de-perra-2023"
+  "tmdb": "yp-hijos-de-perra-2023",
+  "votos": 1050,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-hijos-del-odio-2021",
@@ -159263,6 +159509,23 @@
   "duracion": "1h 19m",
   "sinopsis": "Una amable huérfano británico escapa de sus crueles tías para navegar por el mar en un durazno gigante con seis bichos amigables.",
   "tmdb": "yp-jim-y-el-durazno-gigante-1996"
+ },
+ {
+  "id": "1241478",
+  "tipo": "pelicula",
+  "titulo": "Jimmy",
+  "anio": "2026",
+  "rating": "8.9",
+  "generos": [],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/237aa5770fbff5f7-342.jpg",
+  "backdrop": "https://image.tmdb.org/t/p/w780/2q3oieEIadF90wOtm9WGX5vrqUR.jpg",
+  "url": "https://yetipelis.com/movie/jimmy-2026",
+  "watch": "https://yetipelis.com/movie/jimmy-2026",
+  "duracion": "2h 00m",
+  "sinopsis": "Un recorrido por la vida del actor estadounidense James Stewart, cuya inspiradora historia de valentía, propósito y fe cautivará a todos.",
+  "tmdb": "1241478",
+  "votos": 6,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-jimmy-carr-lo-mejor-de-los-mejores-exitos-de-oro-definitivos-2019",
@@ -325597,7 +325860,9 @@
   "watch": "https://yetipelis.com/movie/tren-fantasma-2025",
   "duracion": "1h 35m",
   "sinopsis": "Da Kyung, un YouTuber con el menor número de visitas, se reúne con el jefe de una misteriosa estación de metro para encontrar el origen de una verdadera historia de terror y se en",
-  "tmdb": "yp-tren-fantasma-2025"
+  "tmdb": "yp-tren-fantasma-2025",
+  "votos": 152,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-tren-a-mi-destino-2020",
@@ -327387,7 +327652,9 @@
   "watch": "https://yetipelis.com/movie/tu-yo-la-toscana-2026",
   "duracion": "1h 45m",
   "sinopsis": "Anna, una joven que ha dejado atrás su sueño de ser chef, viaja impulsivamente a la Toscana tras conocer a Matteo, dueño de una villa vacía. Cuando la madre de él aparece inespera",
-  "tmdb": "yp-tu-yo-la-toscana-2026"
+  "tmdb": "yp-tu-yo-la-toscana-2026",
+  "votos": 112,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-tuesday-abrazando-la-vida-2024",
@@ -328190,7 +328457,9 @@
   "watch": "https://yetipelis.com/movie/tio-frank-2020",
   "duracion": "1h 35m",
   "sinopsis": "En 1973, cuando Frank Bledsoe y su sobrina de 18 años Beth inician un viaje por Carretera de Manhattan a Creekville, Carolina del Sur, para asistir al funeral del patriarca de la ",
-  "tmdb": "yp-tio-frank-2020"
+  "tmdb": "yp-tio-frank-2020",
+  "votos": 464,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-tokunbo-2024",
@@ -328317,7 +328586,9 @@
   "watch": "https://yetipelis.com/movie/tu-eres-mi-problema-2021",
   "duracion": "1h 51m",
   "sinopsis": "Sebastián, un impulsivo adolescente, es expulsado una vez más de la escuela justo cuando su madre, Luisa, está a punto de dar un gran paso en su carrera. Sebastián se escapa de ca",
-  "tmdb": "yp-tu-eres-mi-problema-2021"
+  "tmdb": "yp-tu-eres-mi-problema-2021",
+  "votos": 69,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-tu-eres-todo-lo-que-quiero-para-navidad-de-mariah-carey-2017",
@@ -328768,7 +329039,9 @@
   "watch": "https://yetipelis.com/movie/um-hero-2021",
   "duracion": "2h 20m",
   "sinopsis": "Al encontrar mucho dinero, Rahim tiene la oportunidad de pagar la deuda que lo llevó a la cárcel.",
-  "tmdb": "yp-um-hero-2021"
+  "tmdb": "yp-um-hero-2021",
+  "votos": 404,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-uma-advogada-brilhante-2025",
@@ -329574,7 +329847,9 @@
   "watch": "https://yetipelis.com/movie/un-jefe-en-panales-2-negocios-de-familia-2021",
   "duracion": "1h 47m",
   "sinopsis": "Los hermanos Templeton se han convertido en adultos y se han alejado el uno del otro, pero un nuevo jefe bebé con un enfoque de vanguardia está a punto de unirlos nuevamente e ins",
-  "tmdb": "459151"
+  "tmdb": "459151",
+  "votos": 2729,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-un-juego-entre-amigos-2022",
@@ -332154,7 +332429,9 @@
   "watch": "https://yetipelis.com/movie/un-fin-de-semana-en-gaza-2022",
   "duracion": "1h 30m",
   "sinopsis": "En esta comedia negra, una epidemia letal se desata en Israel, y Gaza se convierte en el lugar más seguro de Oriente Próximo. Una técnica de laboratorio árabe es acusada de espion",
-  "tmdb": "yp-un-fin-de-semana-en-gaza-2022"
+  "tmdb": "yp-un-fin-de-semana-en-gaza-2022",
+  "votos": 6,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-un-fin-de-semana-estupendo-2023",
@@ -333125,7 +333402,7 @@
   "tmdb": "yp-un-lugar-seguro-2022"
  },
  {
-  "id": "https://yetipelis.com/movie/un-mal-dia-2026",
+  "id": "yp-un-mal-dia-2026",
   "tipo": "pelicula",
   "titulo": "Un mal día",
   "anio": "2026",
@@ -333137,7 +333414,7 @@
   "watch": "https://yetipelis.com/movie/un-mal-dia-2026",
   "duracion": "1h 43m",
   "sinopsis": "En el día más caótico de su vida, la madre soltera Joy intenta hasta lo imposible para cumplir la promesa que le hizo a su hija. Una comedia con Cameron Diaz.",
-  "tmdb": "",
+  "tmdb": "yp-un-mal-dia-2026",
   "votos": 24,
   "votos_updated": "2026-12-13"
  },
@@ -333811,7 +334088,9 @@
   "watch": "https://yetipelis.com/movie/un-parcero-en-nueva-york-2022",
   "duracion": "1h 35m",
   "sinopsis": "Armando Pulido Rico es un parcero, obrero honesto. Cansado de la difícil situación, decide irse a NY para conseguir un trabajo y una vida mejor. Cuando llega comienza una aventura",
-  "tmdb": "yp-un-parcero-en-nueva-york-2022"
+  "tmdb": "yp-un-parcero-en-nueva-york-2022",
+  "votos": 11,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-un-partido-decisivo-2020",
@@ -333935,7 +334214,9 @@
   "watch": "https://yetipelis.com/movie/un-pastel-para-dos-2024",
   "duracion": "1h 37m",
   "sinopsis": "Mahin, de 70 años, vive sola en Teherán desde que murió su marido y su hija se mudó a Europa. Desde su independencia, Mahin desafía las expectativas de su entorno conservador. Más",
-  "tmdb": "yp-un-pastel-para-dos-2024"
+  "tmdb": "yp-un-pastel-para-dos-2024",
+  "votos": 187,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-un-pedazo-de-mi-corazon-2019",
@@ -336623,7 +336904,9 @@
   "watch": "https://yetipelis.com/movie/una-batalla-tras-otra-2025",
   "duracion": "2h 50m",
   "sinopsis": "Cuando su malvado némesis resurge después de 16 años, una banda de ex revolucionarios se reúne para rescatar a la hija de uno de los suyos.",
-  "tmdb": "1054867"
+  "tmdb": "1054867",
+  "votos": 4350,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-una-boda-con-swing-2020",
@@ -338981,7 +339264,9 @@
   "watch": "https://yetipelis.com/movie/una-ultima-aventura-detras-de-camaras-de-stranger-things-5-2026",
   "duracion": "2h 03m",
   "sinopsis": "Una mirada exclusiva a los años de esfuerzo y trabajo detrás de la entrega final de la serie de los hermanos Duffer que marcó a una generación.",
-  "tmdb": "yp-una-ultima-aventura-detras-de-camaras-de-stranger-things-5-2026"
+  "tmdb": "yp-una-ultima-aventura-detras-de-camaras-de-stranger-things-5-2026",
+  "votos": 96,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-unbearable-christmas-2026",
@@ -339349,7 +339634,9 @@
   "watch": "https://yetipelis.com/movie/une-femme-respectable-2023",
   "duracion": "1h 43m",
   "sinopsis": "",
-  "tmdb": "yp-une-femme-respectable-2023"
+  "tmdb": "yp-une-femme-respectable-2023",
+  "votos": 3,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-une-histoire-d-amour-et-de-desir-2021",
@@ -339589,7 +339876,9 @@
   "watch": "https://yetipelis.com/movie/unidos-por-la-musica-2024",
   "duracion": "1h 42m",
   "sinopsis": "Thibaut es un director de orquesta de renombre internacional que viaja por el mundo. Cuando se entera de que es adoptado, descubre la existencia de un hermano, Jimmy, un empleado ",
-  "tmdb": "yp-unidos-por-la-musica-2024"
+  "tmdb": "yp-unidos-por-la-musica-2024",
+  "votos": 523,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-unit-262-2023",
@@ -340951,7 +341240,9 @@
   "watch": "https://yetipelis.com/movie/valentino-puedes-ser-tu-propio-heroe-o-villano-2022",
   "duracion": "1h 33m",
   "sinopsis": "La vida de Gonzalo, ex estrella de telenovelas, se complica cuando sus demonios convertidos en un alter ego llamado Valentino, aparecen. Gonzalo debe conseguir el papel de su carr",
-  "tmdb": "yp-valentino-puedes-ser-tu-propio-heroe-o-villano-2022"
+  "tmdb": "yp-valentino-puedes-ser-tu-propio-heroe-o-villano-2022",
+  "votos": 3,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "339964",
@@ -342306,7 +342597,9 @@
   "watch": "https://yetipelis.com/movie/venganza-diagnosticada-2021",
   "duracion": "1h 27m",
   "sinopsis": "Una oscura verdad sale a la luz cuando un reconocido obstetra sospecha que uno de los residentes es la hija vengativa de alguien de su pasado.",
-  "tmdb": "yp-venganza-diagnosticada-2021"
+  "tmdb": "yp-venganza-diagnosticada-2021",
+  "votos": 23,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-venganza-fatal-2014",
@@ -344308,7 +344601,7 @@
   "tmdb": "418078"
  },
  {
-  "id": "https://yetipelis.com/movie/viene-y-va-2026",
+  "id": "yp-viene-y-va-2026",
   "tipo": "pelicula",
   "titulo": "Viene y va",
   "anio": "2026",
@@ -344320,7 +344613,7 @@
   "watch": "https://yetipelis.com/movie/viene-y-va-2026",
   "duracion": "1h 31m",
   "sinopsis": "Una historia real ambientada en la cultura del surf empapada por el sol del sur de California que explora encontrar a tu alma gemela, vivir la vida al máximo y el poder perdurable",
-  "tmdb": "",
+  "tmdb": "yp-viene-y-va-2026",
   "votos": 41,
   "votos_updated": "2026-12-13"
  },
@@ -344755,7 +345048,9 @@
   "watch": "https://yetipelis.com/movie/vilas-seras-lo-que-debas-ser-o-no-seras-nada-2020",
   "duracion": "1h 34m",
   "sinopsis": "Durante más de cuarenta años, el deportista argentino Guillermo Vilas, una leyenda del tenis, ha exigido sin cesar que se revisen los rankings oficiales (1973-78) con el propósito",
-  "tmdb": "yp-vilas-seras-lo-que-debas-ser-o-no-seras-nada-2020"
+  "tmdb": "yp-vilas-seras-lo-que-debas-ser-o-no-seras-nada-2020",
+  "votos": 13,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-villa-amore-2025",
@@ -345231,7 +345526,7 @@
   "tmdb": "yp-virtual-revolution-2016"
  },
  {
-  "id": "https://yetipelis.com/movie/virtuosas-2026",
+  "id": "yp-virtuosas-2026",
   "tipo": "pelicula",
   "titulo": "Virtuosas",
   "anio": "2026",
@@ -345243,7 +345538,7 @@
   "watch": "https://yetipelis.com/movie/virtuosas-2026",
   "duracion": "1h 26m",
   "sinopsis": "Lo que comienza como un retiro VIP para que las mujeres alcancen la mejor versión de sí mismas, pronto se transforma en un viaje absurdo y peligroso.",
-  "tmdb": "",
+  "tmdb": "yp-virtuosas-2026",
   "votos": 1,
   "votos_updated": "2026-12-13"
  },
@@ -346330,7 +346625,9 @@
   "watch": "https://yetipelis.com/movie/voor-de-meisjes-2025",
   "duracion": "1h 43m",
   "sinopsis": "Durante unas vacaciones en los Alpes austriacos, las frustraciones latentes en la antigua amistad de dos parejas de padres afloran cuando sus hijas adolescentes sufren un accident",
-  "tmdb": "yp-voor-de-meisjes-2025"
+  "tmdb": "yp-voor-de-meisjes-2025",
+  "votos": 40,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "393519",
@@ -346598,7 +346895,9 @@
   "watch": "https://yetipelis.com/movie/varldens-vackraste-pojke-2021",
   "duracion": "1h 33m",
   "sinopsis": "En 1970, el cineasta Luchino Visconti viajó por toda Europa en busca del chico perfecto para personificar la belleza absoluta en su adaptación de \"Muerte en Venecia\" de Thomas Man",
-  "tmdb": "yp-varldens-vackraste-pojke-2021"
+  "tmdb": "yp-varldens-vackraste-pojke-2021",
+  "votos": 61,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-vertigo-2009",
@@ -346785,7 +347084,9 @@
   "watch": "https://yetipelis.com/movie/wham-2023",
   "duracion": "1h 32m",
   "sinopsis": "Con imágenes de archivo y entrevistas exclusivas, George Michael y Andrew Ridgeley repasan la trayectoria de Wham!, desde su amistad en los 70 hasta su éxito como íconos de los 80.",
-  "tmdb": "yp-wham-2023"
+  "tmdb": "yp-wham-2023",
+  "votos": 108,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-wwe-backlash-2024-2024",
@@ -346924,7 +347225,9 @@
   "watch": "https://yetipelis.com/movie/wwe-clash-in-paris-2025-2025",
   "duracion": "3h 35m",
   "sinopsis": "Este domingo 31 de agosto, WWE llevará a cabo Clash in Paris desde el Paris La Défense Arena de París, Francia. En este evento, Seth Rollins defenderá el Campeonato Mundial Peso P",
-  "tmdb": "yp-wwe-clash-in-paris-2025-2025"
+  "tmdb": "yp-wwe-clash-in-paris-2025-2025",
+  "votos": 19,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-wwe-day-1-2022-2022",
@@ -347344,7 +347647,9 @@
   "watch": "https://yetipelis.com/movie/wwe-wrestlemania-38-domingo-2022",
   "duracion": "3h 49m",
   "sinopsis": "Las dos noches de WrestleMania más estupendas de la historia concluyen con el mayor combate de WrestleMania de todos los tiempos, en el que Brock Lesnar se enfrenta a Roman Reigns",
-  "tmdb": "yp-wwe-wrestlemania-38-domingo-2022"
+  "tmdb": "yp-wwe-wrestlemania-38-domingo-2022",
+  "votos": 30,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-wwe-wrestlemania-38-sabado-2022",
@@ -348031,7 +348336,9 @@
   "watch": "https://yetipelis.com/movie/watchmen-capitulo-2-2024",
   "duracion": "1h 26m",
   "sinopsis": "Sospechosos de los acontecimientos que envuelven a sus antiguos compañeros, Nite Owl y Silk Spectre se ven obligados a salir de su retiro para investigar. Mientras lidian con la é",
-  "tmdb": "yp-watchmen-capitulo-2-2024"
+  "tmdb": "yp-watchmen-capitulo-2-2024",
+  "votos": 186,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-we-can-t-leave-2025",
@@ -348133,7 +348440,9 @@
   "watch": "https://yetipelis.com/movie/we-too-together-2021",
   "duracion": "1h 33m",
   "sinopsis": "Un niño autista y su padre, que regresa de la guerra con trastorno de estrés postraumático, se ayudan mutuamente a encontrar la paz con la ayuda de las artes marciales y la música",
-  "tmdb": "yp-we-too-together-2021"
+  "tmdb": "yp-we-too-together-2021",
+  "votos": 10,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-we-wish-you-a-married-christmas-2022",
@@ -349700,7 +350009,9 @@
   "watch": "https://yetipelis.com/movie/will-y-harper-2024",
   "duracion": "1h 54m",
   "sinopsis": "Cuando Will Ferrell se entera de que su gran amigo Harper se identifica como mujer trans, ambos emprenden un viaje para reencontrarse y presentarle al mundo a la verdadera Harper.",
-  "tmdb": "yp-will-y-harper-2024"
+  "tmdb": "yp-will-y-harper-2024",
+  "votos": 130,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-william-tell-2025",
@@ -352984,7 +353295,9 @@
   "watch": "https://yetipelis.com/movie/z-o-m-b-i-e-s-3-2022",
   "duracion": "1h 28m",
   "sinopsis": "Es el último año de Zed y Addison en Seabrook, una ciudad que se ha convertido en un refugio para monstruos y humanos. Zed intenta obtener una beca de fútbol americano para ser el",
-  "tmdb": "yp-z-o-m-b-i-e-s-3-2022"
+  "tmdb": "yp-z-o-m-b-i-e-s-3-2022",
+  "votos": 450,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-z-o-m-b-i-e-s-4-el-origen-de-los-vampiros-2025",
@@ -354526,6 +354839,25 @@
   "tmdb": "1033462"
  },
  {
+  "id": "https://yetipelis.com/movie/the-eternal-sunshine-tour-2026",
+  "tipo": "pelicula",
+  "titulo": "the eternal sunshine tour",
+  "anio": "2026",
+  "rating": "9.4",
+  "generos": [
+   "Música"
+  ],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/e6bb7d43e2aa102e-342.jpg",
+  "backdrop": "",
+  "url": "https://yetipelis.com/movie/the-eternal-sunshine-tour-2026",
+  "watch": "https://yetipelis.com/movie/the-eternal-sunshine-tour-2026",
+  "duracion": "1h 42m",
+  "sinopsis": "La gira Eternal Sunshine (2026) sigue una narrativa de cinco actos centrada en Peaches—el personaje que Ariana Grande interpreta en su era visual Brighter Days Ahead—quien intenta",
+  "tmdb": "",
+  "votos": 9,
+  "votos_updated": "2026-12-15"
+ },
+ {
   "id": "yp-tick-tick-boom-2021",
   "tipo": "pelicula",
   "titulo": "tick, tick... BOOM!",
@@ -354949,7 +355281,9 @@
   "watch": "https://yetipelis.com/movie/bienvenida-violeta-2023",
   "duracion": "1h 00m",
   "sinopsis": "Un autor adopta la personalidad de un personaje de ficción.",
-  "tmdb": "yp-bienvenida-violeta-2023"
+  "tmdb": "yp-bienvenida-violeta-2023",
+  "votos": 6,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-buena-suerte-charlie-es-navidad-2011",
@@ -355168,7 +355502,9 @@
   "watch": "https://yetipelis.com/movie/hasta-la-madre-de-la-navidad-2024",
   "duracion": "1h 18m",
   "sinopsis": "Hemos visto a esta familia crecer y aprender en cada festividad, pero ahora viene su reto más grande, la bendita Navidad.",
-  "tmdb": "yp-hasta-la-madre-de-la-navidad-2024"
+  "tmdb": "yp-hasta-la-madre-de-la-navidad-2024",
+  "votos": 26,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-hasta-la-madre-del-dia-de-las-madres-2023",
@@ -355185,7 +355521,9 @@
   "watch": "https://yetipelis.com/movie/hasta-la-madre-del-dia-de-las-madres-2023",
   "duracion": "1h 30m",
   "sinopsis": "Lidia y Manuel son una pareja de recién casados cuyas familias solo se han visto una vez. Ahora se reúnen para celebrar el día de las madres. Pero, hay un secreto familiar que cua",
-  "tmdb": "yp-hasta-la-madre-del-dia-de-las-madres-2023"
+  "tmdb": "yp-hasta-la-madre-del-dia-de-las-madres-2023",
+  "votos": 34,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-hasta-la-madre-del-dia-de-los-muertos-2023",
@@ -355202,7 +355540,9 @@
   "watch": "https://yetipelis.com/movie/hasta-la-madre-del-dia-de-los-muertos-2023",
   "duracion": "1h 28m",
   "sinopsis": "Una muerte inesperada reúne a los García y San Román. Lidia y Manuel tratan de mantener el romance, pero Francisco vive con ellos; a Lidia le ofrecen un ascenso que implica mudars",
-  "tmdb": "yp-hasta-la-madre-del-dia-de-los-muertos-2023"
+  "tmdb": "yp-hasta-la-madre-del-dia-de-los-muertos-2023",
+  "votos": 7,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-hombre-al-agua-2018",
@@ -355640,7 +355980,9 @@
   "watch": "https://yetipelis.com/movie/que-viva-mexico-2023",
   "duracion": "3h 11m",
   "sinopsis": "Veinte años atrás, Pancho Reyes, un próspero y “aspiracionista” clasemediero, abandonó su pueblo y se olvidó por completo de su numerosa y empobrecida familia. De manera inesperad",
-  "tmdb": "yp-que-viva-mexico-2023"
+  "tmdb": "yp-que-viva-mexico-2023",
+  "votos": 205,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-que-se-besen-2023",
@@ -355774,7 +356116,9 @@
   "watch": "https://yetipelis.com/movie/ready-jet-go-campamento-espacial-la-pelicula-2023",
   "duracion": "1h 25m",
   "sinopsis": "Jet y sus amigos Sean, Sydney y Mindy asisten a un campamento espacial donde ponen a prueba sus habilidades.  En el camino, Sunspot desarrolla una reacción alérgica que hace que s",
-  "tmdb": "yp-ready-jet-go-campamento-espacial-la-pelicula-2023"
+  "tmdb": "yp-ready-jet-go-campamento-espacial-la-pelicula-2023",
+  "votos": 7,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-salve-cesar-2016",
@@ -355812,7 +356156,9 @@
   "watch": "https://yetipelis.com/movie/scooby-doo-y-krypto-al-rescate-2023",
   "duracion": "1h 19m",
   "sinopsis": "Película de animación protagonizada por Scooby-Doo y Krypto, el perro superhéroe de DC Comics. El film nunca llegó a estrenarse ni anunciarse oficialmente, pero en marzo de 2023 s",
-  "tmdb": "yp-scooby-doo-y-krypto-al-rescate-2023"
+  "tmdb": "yp-scooby-doo-y-krypto-al-rescate-2023",
+  "votos": 102,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-scooby-2020",
@@ -361473,7 +361819,9 @@
   "watch": "https://yetipelis.com/movie/leakah-chapter-1-candra-2025",
   "duracion": "2h 31m",
   "sinopsis": "",
-  "tmdb": "yp-leakah-chapter-1-candra-2025"
+  "tmdb": "yp-leakah-chapter-1-candra-2025",
+  "votos": 71,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "https://yetipelis.com/movie/lali-2025",
@@ -366349,7 +366697,9 @@
   "watch": "https://yetipelis.com/series/30-monedas",
   "duracion": "2 temporadas",
   "sinopsis": "El padre Vergara huye de su pasado y se refugia en el diablo, quien le pide que recupere una de las 30 monedas por las que Judas traicionó a Jesucristo. Ha llegado la hora de enfr",
-  "tmdb": "yp-30-monedas"
+  "tmdb": "yp-30-monedas",
+  "votos": 666,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-30suino-bao-jian-ti-yu",
@@ -366494,7 +366844,9 @@
   "watch": "https://yetipelis.com/series/50-m",
   "duracion": "1 temporada",
   "sinopsis": "En busca de la verdad sobre su pasado, un guardaespaldas traiciona a alguien cercano a él y adopta una nueva identidad en un pequeño vecindario de Estambul.",
-  "tmdb": "yp-50-m"
+  "tmdb": "yp-50-m",
+  "votos": 130,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-50-segundos-el-caso-fernando-baez-sosa",
@@ -366838,7 +367190,9 @@
   "watch": "https://yetipelis.com/series/a-condition-called-love",
   "duracion": "1 temporada",
   "sinopsis": "Hotaru Hinase es un estudiante de primer año de secundaria que tiene una gran familia y amigos maravillosos, pero no tiene mucha suerte en lo que respecta al romance.  Un día, ve ",
-  "tmdb": "yp-a-condition-called-love"
+  "tmdb": "yp-a-condition-called-love",
+  "votos": 78,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-a-day-before-us",
@@ -367106,7 +367460,9 @@
   "watch": "https://yetipelis.com/series/a-year-on-planet-earth",
   "duracion": "1 temporada",
   "sinopsis": "",
-  "tmdb": "yp-a-year-on-planet-earth"
+  "tmdb": "yp-a-year-on-planet-earth",
+  "votos": 6,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-a-la-caza-de-veerappan",
@@ -367168,7 +367524,7 @@
   "tmdb": "yp-a-muerte"
  },
  {
-  "id": "https://yetipelis.com/series/a-paso-lento-e-intenso",
+  "id": "yp-a-paso-lento-e-intenso",
   "tipo": "serie",
   "titulo": "A paso lento e intenso",
   "anio": "2026",
@@ -367180,7 +367536,7 @@
   "watch": "https://yetipelis.com/series/a-paso-lento-e-intenso",
   "duracion": "1 temporada",
   "sinopsis": "Pese a los años de represión y miedo, el mundo del espectáculo en Corea nunca apagó sus luces y mantuvo vivo el sueño de alcanzar la gloria en el escenario.",
-  "tmdb": "",
+  "tmdb": "yp-a-paso-lento-e-intenso",
   "votos": 5,
   "votos_updated": "2026-12-13"
  },
@@ -367677,7 +368033,9 @@
   "watch": "https://yetipelis.com/series/acapulco",
   "duracion": "4 temporadas",
   "sinopsis": "En 1984, Máximo Gallardo cumple su gran sueño cuando empieza a trabajar en Las Colinas, el mejor resort de Acapulco, pero pronto descubre que su anhelado trabajo será mucho más di",
-  "tmdb": "yp-acapulco"
+  "tmdb": "yp-acapulco",
+  "votos": 379,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-acapulco-shore",
@@ -367750,7 +368108,9 @@
   "watch": "https://yetipelis.com/series/accidente",
   "duracion": "2 temporadas",
   "sinopsis": "Las consecuencias de una fiesta de cumpleaños que acaba en tragedia crean profundas grietas en una unida comunidad, y destrozan familias, amistades y corazones.",
-  "tmdb": "yp-accidente"
+  "tmdb": "yp-accidente",
+  "votos": 156,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-accidente-nuclear",
@@ -368356,7 +368716,9 @@
   "watch": "https://yetipelis.com/series/aguas-prohibidas",
   "duracion": "1 temporada",
   "sinopsis": "Sigue a diversos personajes, incluyendo a un oficial del orden, un doctor y personas atrapadas en las islas, mientras intentan lidiar con el brote y las cuarentenas en las paradis",
-  "tmdb": "yp-aguas-prohibidas"
+  "tmdb": "yp-aguas-prohibidas",
+  "votos": 49,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-aharen-is-indecipherable",
@@ -369124,7 +369486,9 @@
   "watch": "https://yetipelis.com/series/alien-earth",
   "duracion": "1 temporada",
   "sinopsis": "Cuando una misteriosa nave espacial se estrella en la Tierra, una joven y un grupo heterogéneo de soldados tácticos hacen un descubrimiento fatídico que los pone cara a cara con l",
-  "tmdb": "yp-alien-earth"
+  "tmdb": "yp-alien-earth",
+  "votos": 1165,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-all-creatures-great-small",
@@ -370956,7 +371320,9 @@
   "watch": "https://yetipelis.com/series/anna",
   "duracion": "1 temporada",
   "sinopsis": "Yoo Mi es la mujer que dice una pequeña mentira y termina viviendo la vida de otra persona. Hyun Joo es una mujer que vive su vida manteniéndose por encima de todos, tratándolos s",
-  "tmdb": "yp-anna"
+  "tmdb": "yp-anna",
+  "votos": 65,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-anne-with-an-e",
@@ -373009,7 +373375,9 @@
   "watch": "https://yetipelis.com/series/b-o",
   "duracion": "1 temporada",
   "sinopsis": "Suzano nació y se crio en Campo Manso, una ciudad ficticia de la zona rural del estado de Río de Janeiro. Después de arrestar por casualidad a un criminal fugitivo relacionado con",
-  "tmdb": "yp-b-o"
+  "tmdb": "yp-b-o",
+  "votos": 8,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-b-the-beginning",
@@ -373803,7 +374171,9 @@
   "watch": "https://yetipelis.com/series/bandidos",
   "duracion": "2 temporadas",
   "sinopsis": "Una banda de astutos estafadores se aventura a encontrar un tesoro Maya nunca antes visto. ¿Su estrategia? Inexistente. ¿Su dinámica? Cuestionable. Por suerte, son muy ingeniosos.",
-  "tmdb": "yp-bandidos"
+  "tmdb": "yp-bandidos",
+  "votos": 153,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-bandidos-de-hoy",
@@ -374325,7 +374695,9 @@
   "watch": "https://yetipelis.com/series/batman-el-enmascarado",
   "duracion": "2 temporadas",
   "sinopsis": "Bienvenidos a Ciudad Gótica, donde los delincuentes se mueven a sus anchas y los ciudadanos decentes viven con temor. Forjado en el fuego de la tragedia, el sofisticado multimillo",
-  "tmdb": "yp-batman-el-enmascarado"
+  "tmdb": "yp-batman-el-enmascarado",
+  "votos": 289,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-batman-la-serie-animada",
@@ -374850,7 +375222,9 @@
   "watch": "https://yetipelis.com/series/belleza-plastica",
   "duracion": "1 temporada",
   "sinopsis": "Una talentosa cirujana de emergencia que termina practicando cirugía plástica choca con una doctora de celebridades y expone la avaricia y anhelos detrás del glamur.",
-  "tmdb": "yp-belleza-plastica"
+  "tmdb": "yp-belleza-plastica",
+  "votos": 6,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-belleza-verdadera",
@@ -377036,7 +377410,9 @@
   "watch": "https://yetipelis.com/series/boo-bitch",
   "duracion": "1 temporada",
   "sinopsis": "Dos mejores amigas se esfuerzan por ser reconocidas en la escuela. Pero una se convierte en fantasma y tendrá que vivir la mejor versión de la vida... mientras pueda.",
-  "tmdb": "yp-boo-bitch"
+  "tmdb": "yp-boo-bitch",
+  "votos": 160,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-boogiepop-phantom",
@@ -377365,7 +377741,9 @@
   "watch": "https://yetipelis.com/series/break-point",
   "duracion": "2 temporadas",
   "sinopsis": "Viaja con algunos de los mejores tenistas del mundo mientras compiten en diferentes Grand Slam de camino a la gloria en una temporada repleta de acción.",
-  "tmdb": "yp-break-point"
+  "tmdb": "yp-break-point",
+  "votos": 45,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "1396",
@@ -377663,7 +378041,9 @@
   "watch": "https://yetipelis.com/series/buenos-dias-veronica",
   "duracion": "3 temporadas",
   "sinopsis": "Tras presenciar un impactante suicidio, Verônica Torres, una discreta secretaria policial que trabaja en una comisaría de São Paulo, decide investigar por su cuenta dos casos dado",
-  "tmdb": "yp-buenos-dias-veronica"
+  "tmdb": "yp-buenos-dias-veronica",
+  "votos": 123,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-buenos-rivales",
@@ -378052,7 +378432,9 @@
   "watch": "https://yetipelis.com/series/barbaros",
   "duracion": "2 temporadas",
   "sinopsis": "Narra la histórica Batalla del Bosque de Teutoburgo (9 d.C.) desde la perspectiva de las tribus germánicas, centrándose en la lucha contra la expansión del Imperio Romano, personi",
-  "tmdb": "yp-barbaros"
+  "tmdb": "yp-barbaros",
+  "votos": 682,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-backstrom",
@@ -378088,7 +378470,9 @@
   "watch": "https://yetipelis.com/series/bunker",
   "duracion": "1 temporada",
   "sinopsis": "Vladimiro es un hombre que está atravesando un duro momento en su vida: ha perdido el respeto de su esposa e hijo. Sin embargo, este singular personaje encuentra paz siempre que e",
-  "tmdb": "yp-bunker"
+  "tmdb": "yp-bunker",
+  "votos": 15,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-c-h-u-e-c-o",
@@ -378646,7 +379030,9 @@
   "watch": "https://yetipelis.com/series/camaleon-el-pasado-no-cambia",
   "duracion": "1 temporada",
   "sinopsis": "Sabrina, una periodista de investigación, lleva una vida estable junto a su hija y su marido. Sin embargo, su mundo colapsa con la reaparición de Salvador Carvallo, un famoso arti",
-  "tmdb": "yp-camaleon-el-pasado-no-cambia"
+  "tmdb": "yp-camaleon-el-pasado-no-cambia",
+  "votos": 3,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-caminantes",
@@ -379184,7 +379570,9 @@
   "watch": "https://yetipelis.com/series/carol-y-el-fin-del-mundo",
   "duracion": "1 temporada",
   "sinopsis": "Ante un inminente apocalipsis planetario, una mujer desconcertada por el caos colectivo intenta darle sentido al tiempo que le queda en la Tierra.",
-  "tmdb": "yp-carol-y-el-fin-del-mundo"
+  "tmdb": "yp-carol-y-el-fin-del-mundo",
+  "votos": 107,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-caronte",
@@ -379426,7 +379814,9 @@
   "watch": "https://yetipelis.com/series/cashman",
   "duracion": "1 temporada",
   "sinopsis": "Un hombre común hereda una fuerza increíble y descubre que entes malignos pretenden arrebatársela. Para colmo, cada vez que usa su superpoder, queda menos dinero en su billetera.",
-  "tmdb": "yp-cashman"
+  "tmdb": "yp-cashman",
+  "votos": 90,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-casi-hermanos",
@@ -380048,7 +380438,9 @@
   "watch": "https://yetipelis.com/series/chapelwaite",
   "duracion": "1 temporada",
   "sinopsis": "En la década de 1850, el capitán Charles Boone traslada a su familia de tres hijos a su hogar ancestral en la pequeña y aparentemente tranquila ciudad de Preacher's Corners, Maine",
-  "tmdb": "yp-chapelwaite"
+  "tmdb": "yp-chapelwaite",
+  "votos": 275,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-charlotte",
@@ -380714,7 +381106,9 @@
   "watch": "https://yetipelis.com/series/cisne-rojo",
   "duracion": "1 temporada",
   "sinopsis": "Oh Wan-soo, casada con el heredero del poderoso Grupo Hwain, se enfrenta a amenazas de muerte. Su camino se cruza con Seo Do-yoon, un guardaespaldas que investiga la muerte de un ",
-  "tmdb": "yp-cisne-rojo"
+  "tmdb": "yp-cisne-rojo",
+  "votos": 40,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-citadel",
@@ -383189,7 +383583,9 @@
   "watch": "https://yetipelis.com/series/cuenta-regresiva",
   "duracion": "1 temporada",
   "sinopsis": "Tras el homicidio de un oficial de Seguridad Nacional a plena luz del día, reclutan a Mark Meachum, un detective de Los Ángeles, para investigar en una fuerza especial con agentes",
-  "tmdb": "yp-cuenta-regresiva"
+  "tmdb": "yp-cuenta-regresiva",
+  "votos": 152,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-cuentos-lugubres-del-reino-de-grimm",
@@ -383657,7 +384053,9 @@
   "watch": "https://yetipelis.com/series/como-se-convirtieron-en-tiranos",
   "duracion": "1 temporada",
   "sinopsis": "Gobernar con mano de hierro requiere conocer muy bien el juego del poder absoluto, como lo demuestran los dictadores de la historia en esta sarcástica serie documental.",
-  "tmdb": "yp-como-se-convirtieron-en-tiranos"
+  "tmdb": "yp-como-se-convirtieron-en-tiranos",
+  "votos": 254,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-como-sobrevivimos-a-la-caida-de-los-black-hawk",
@@ -383748,7 +384146,9 @@
   "watch": "https://yetipelis.com/series/complices",
   "duracion": "1 temporada",
   "sinopsis": "María José, Paula, Roberta y Stacy, conductoras de un talk show, quedan impactadas por la muerte del hombre que las atormentó. Acusadas de un asesinato que niegan, se unen y abraz",
-  "tmdb": "yp-complices"
+  "tmdb": "yp-complices",
+  "votos": 7,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-condor",
@@ -383914,7 +384314,9 @@
   "watch": "https://yetipelis.com/series/dave",
   "duracion": "3 temporadas",
   "sinopsis": "Dave es un hombre neurótico de veintitantos años que se ha convencido a sí mismo de que está destinado a ser uno de los mejores raperos de todos los tiempos, pero ahora debe conve",
-  "tmdb": "yp-dave"
+  "tmdb": "yp-dave",
+  "votos": 194,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dc-s-stargirl",
@@ -384199,7 +384601,9 @@
   "watch": "https://yetipelis.com/series/dali-y-el-principe-arrogante",
   "duracion": "1 temporada",
   "sinopsis": "Jin Moo-Hak es el segundo hijo de una familia que dirige una empresa de franquicias de restaurantes Dondon F&B. Jin carece de educación, pero tiene una excelente capacidad para ga",
-  "tmdb": "yp-dali-y-el-principe-arrogante"
+  "tmdb": "yp-dali-y-el-principe-arrogante",
+  "votos": 130,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dalliance",
@@ -384340,7 +384744,9 @@
   "watch": "https://yetipelis.com/series/dance-dance-danseur",
   "duracion": "1 temporada",
   "sinopsis": "Junpei es un joven que siempre quiso practicar ballet, pero la vida (y el hecho de ser un chico) se lo impide. Hasta que conoce a Miyako y cambia todo.",
-  "tmdb": "yp-dance-dance-danseur"
+  "tmdb": "yp-dance-dance-danseur",
+  "votos": 24,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dance-in-the-vampire-bund",
@@ -385579,7 +385985,9 @@
   "watch": "https://yetipelis.com/series/delicadas-y-crueles",
   "duracion": "1 temporada",
   "sinopsis": "Cuando un ataque derriba a la estudiante estrella de una escuela de ballet de élite, su sustituto entra en un mundo de mentiras, traición... y competencia despiadada.",
-  "tmdb": "yp-delicadas-y-crueles"
+  "tmdb": "yp-delicadas-y-crueles",
+  "votos": 258,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-delirio-mortal",
@@ -385840,7 +386248,9 @@
   "watch": "https://yetipelis.com/series/desafio-americano-nuevos-comienzos",
   "duracion": "3 temporadas",
   "sinopsis": "Una promesa del tenis de Beverly Hills y un gran jugador de béisbol de Chicago entran en el mundo del deporte universitario y lidian con lo bueno, lo malo y lo sexy de ser un jove",
-  "tmdb": "yp-desafio-americano-nuevos-comienzos"
+  "tmdb": "yp-desafio-americano-nuevos-comienzos",
+  "votos": 68,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-desafio-americano",
@@ -386054,7 +386464,9 @@
   "watch": "https://yetipelis.com/series/deseos-vip",
   "duracion": "1 temporada",
   "sinopsis": "Una divorciada planea su venganza contra la maquiavélica amante de su exmarido a través de una exclusiva agencia matrimonial al servicio de los más ricos.",
-  "tmdb": "yp-deseos-vip"
+  "tmdb": "yp-deseos-vip",
+  "votos": 62,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-desorden-publico",
@@ -386405,7 +386817,9 @@
   "watch": "https://yetipelis.com/series/detras-de-las-atracciones",
   "duracion": "3 temporadas",
   "sinopsis": "Cómo se crea una atracción es una serie documental que explora la sorprendente y rica historia de los parques de atracciones de Disney mediante imágenes y fotografías de archivo n",
-  "tmdb": "yp-detras-de-las-atracciones"
+  "tmdb": "yp-detras-de-las-atracciones",
+  "votos": 26,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-detras-de-sus-ojos",
@@ -386498,7 +386912,9 @@
   "watch": "https://yetipelis.com/series/devils",
   "duracion": "2 temporadas",
   "sinopsis": "Ambientada en Londres durante la crisis europea, Devils contará cómo el director general de un gran banco estadounidense (Patrick Dempsey), da la bienvenida a un despiadado comerc",
-  "tmdb": "yp-devils"
+  "tmdb": "yp-devils",
+  "votos": 185,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-devs",
@@ -386517,7 +386933,9 @@
   "watch": "https://yetipelis.com/series/devs",
   "duracion": "1 temporada",
   "sinopsis": "Lily Chan, una joven ingeniera de software que, tras el aparente suicido de su novio, comienza a investigar al CEO de la empresa para la que trabaja, Forest. En su búsqueda, descu",
-  "tmdb": "yp-devs"
+  "tmdb": "yp-devs",
+  "votos": 876,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dexter",
@@ -388125,7 +388543,9 @@
   "watch": "https://yetipelis.com/series/dr-abogado",
   "duracion": "1 temporada",
   "sinopsis": "La conmovedora historia de un genio cirujano que se convierte en abogado especializado en delitos médicos después de perder a un paciente por una negligencia quirúrgica. Catártico",
-  "tmdb": "yp-dr-abogado"
+  "tmdb": "yp-dr-abogado",
+  "votos": 56,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dr-brain",
@@ -388161,7 +388581,9 @@
   "watch": "https://yetipelis.com/series/dr-death",
   "duracion": "2 temporadas",
   "sinopsis": "La aterradora historia real del Dr. Christopher Duntsch, un neurocirujano floreciente de Dallas cuyos pacientes de repente comienzan a quedar permanentemente mutilados o muertos. ",
-  "tmdb": "yp-dr-death"
+  "tmdb": "yp-dr-death",
+  "votos": 229,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-dr-death-the-undoctored-story",
@@ -390934,7 +391356,9 @@
   "watch": "https://yetipelis.com/series/el-refugio",
   "duracion": "1 temporada",
   "sinopsis": "Una familia experimenta extrañas circunstancias al enfrentarse a una invasión alienígena. Con sus pantallas como única fuente de información, los excónyuges deben proteger a sus h",
-  "tmdb": "yp-el-refugio"
+  "tmdb": "yp-el-refugio",
+  "votos": 47,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-reino",
@@ -390952,7 +391376,9 @@
   "watch": "https://yetipelis.com/series/el-reino",
   "duracion": "2 temporadas",
   "sinopsis": "Un líder religioso asume la candidatura presidencial de Argentina tras un asesinato, mientras la fiscalía busca desenmarañar la verdad.",
-  "tmdb": "yp-el-reino"
+  "tmdb": "yp-el-reino",
+  "votos": 57,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-resort",
@@ -391533,6 +391959,23 @@
   "duracion": "5 temporadas",
   "sinopsis": "Un apasionado de los videojuegos viaja mágicamente a un universo paralelo en el que lo eligen para ser uno de los cuatro héroes destinados a salvar al mundo de la destrucción.",
   "tmdb": "yp-el-ascenso-del-heroe-del-escudo"
+ },
+ {
+  "id": "https://yetipelis.com/series/el-asesinato-de-jonbenet-ramsey",
+  "tipo": "serie",
+  "titulo": "El asesinato de JonBenét Ramsey",
+  "anio": "2026",
+  "rating": "7.4",
+  "generos": [],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/d94dcb3f753de5d3-342.jpg",
+  "backdrop": "",
+  "url": "https://yetipelis.com/series/el-asesinato-de-jonbenet-ramsey",
+  "watch": "https://yetipelis.com/series/el-asesinato-de-jonbenet-ramsey",
+  "duracion": "1 temporada",
+  "sinopsis": "Mientras Patsy y John Ramsey transitan el duelo de su hija, la deficiente investigación se desmorona en medio de los conflictos y el caos mediático.",
+  "tmdb": "",
+  "votos": 16,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-asesino-de-tiktok",
@@ -392220,7 +392663,9 @@
   "watch": "https://yetipelis.com/series/el-depredador-de-sevilla",
   "duracion": "1 temporada",
   "sinopsis": "En este documental, la denuncia de una mujer contra un guía turístico en España desencadena una serie de acusaciones similares por parte de numerosas estudiantes estadounidenses.",
-  "tmdb": "yp-el-depredador-de-sevilla"
+  "tmdb": "yp-el-depredador-de-sevilla",
+  "votos": 13,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-descubrimiento-de-las-brujas",
@@ -392330,7 +392775,9 @@
   "watch": "https://yetipelis.com/series/el-diario-de-alaska",
   "duracion": "1 temporada",
   "sinopsis": "Eileen Fitzgerald, periodista galardonada, deja Nueva York para trabajar en Anchorage.",
-  "tmdb": "yp-el-diario-de-alaska"
+  "tmdb": "yp-el-diario-de-alaska",
+  "votos": 89,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-dilema-de-lincoln",
@@ -392827,7 +393274,9 @@
   "watch": "https://yetipelis.com/series/el-gran-guerrero",
   "duracion": "1 temporada",
   "sinopsis": "Con los cuatro reinos de Hawaiʻi divididos por la guerra, el guerrero feroz Kaʻiana emprende una misión para unir a su gente ya que una amenaza se acerca a sus costas.",
-  "tmdb": "yp-el-gran-guerrero"
+  "tmdb": "yp-el-gran-guerrero",
+  "votos": 269,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-gran-salto",
@@ -392899,7 +393348,9 @@
   "watch": "https://yetipelis.com/series/el-hijo-bastardo-y-el-mismisimo-diablo",
   "duracion": "1 temporada",
   "sinopsis": "Nathan Byrn, un joven de 16 años que descubre que es el hijo ilegítimo del brujo más peligroso del mundo, Marcus Edge, y queda atrapado en la guerra entre dos clanes de brujas (la",
-  "tmdb": "yp-el-hijo-bastardo-y-el-mismisimo-diablo"
+  "tmdb": "yp-el-hijo-bastardo-y-el-mismisimo-diablo",
+  "votos": 181,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-hijo-zurdo",
@@ -394683,7 +395134,9 @@
   "watch": "https://yetipelis.com/series/el-robo-del-siglo",
   "duracion": "1 temporada",
   "sinopsis": "Colombia, 1994. Una banda de ladrones planea el mayor robo del país: un golpe al Banco de la República de Valledupar. Inspirada en hechos reales.",
-  "tmdb": "yp-el-robo-del-siglo"
+  "tmdb": "yp-el-robo-del-siglo",
+  "votos": 617,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-rostro-de-la-venganza",
@@ -394738,7 +395191,9 @@
   "watch": "https://yetipelis.com/series/el-sabor-del-destino",
   "duracion": "1 temporada",
   "sinopsis": "Una talentosa y amable cocinera, Ling Xiaoxiao, es aceptada en el delicado papel de chef en un palacio imperial gracias al apetito apreciativo del príncipe heredero, Zhu Shoukui. ",
-  "tmdb": "yp-el-sabor-del-destino"
+  "tmdb": "yp-el-sabor-del-destino",
+  "votos": 31,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-sanador",
@@ -395320,7 +395775,9 @@
   "watch": "https://yetipelis.com/series/el-ultimo-rey-el-hijo-del-pueblo",
   "duracion": "2 temporadas",
   "sinopsis": "La vida de Vicente Fernández, quien antes de llegar a cantar en el Estadio Azteca pintaba casas, tenía un matrimonio estable y luego intentó enmendar su ausencia como padre cuando",
-  "tmdb": "yp-el-ultimo-rey-el-hijo-del-pueblo"
+  "tmdb": "yp-el-ultimo-rey-el-hijo-del-pueblo",
+  "votos": 44,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-el-idolo",
@@ -395578,7 +396035,9 @@
   "watch": "https://yetipelis.com/series/elite-historias-breves-omar-ander-alexis",
   "duracion": "1 temporada",
   "sinopsis": "Ander, ahora en remisión, se propone pasar el verano ayudando a Alexis, su compañero de quimioterapia, con el tratamiento.",
-  "tmdb": "yp-elite-historias-breves-omar-ander-alexis"
+  "tmdb": "yp-elite-historias-breves-omar-ander-alexis",
+  "votos": 196,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ella-era-bonita",
@@ -396618,7 +397077,9 @@
   "watch": "https://yetipelis.com/series/escandalositos",
   "duracion": "2 temporadas",
   "sinopsis": "Sigue a los hermanos bebés osos Pardo, Panda y Polar mientras viajan en una caja mágica a fantásticos mundos diferentes en busca de su hogar perfecto.",
-  "tmdb": "yp-escandalositos"
+  "tmdb": "yp-escandalositos",
+  "votos": 280,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-escandalosos",
@@ -398577,7 +399038,9 @@
   "watch": "https://yetipelis.com/series/fiasco-total-woodstock-99",
   "duracion": "1 temporada",
   "sinopsis": "En el festival de Woodstock del 69 todo fue paz y música, pero, en la edición de 1999, prevalecieron la rabia, los disturbios y los daños. ¿Por qué todo salió tan mal?",
-  "tmdb": "yp-fiasco-total-woodstock-99"
+  "tmdb": "yp-fiasco-total-woodstock-99",
+  "votos": 196,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-fidelidad",
@@ -400007,7 +400470,9 @@
   "watch": "https://yetipelis.com/series/fuuto-pi",
   "duracion": "1 temporada",
   "sinopsis": "En la ciudad de Fuuto, los delincuentes utilizan unos dispositivos USB llamados \"Memorias de Gaia\" para convertirse en monstruos con superpoderes, que causan estragos en una ciuda",
-  "tmdb": "yp-fuuto-pi"
+  "tmdb": "yp-fuuto-pi",
+  "votos": 47,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-gamera-renacimiento",
@@ -400133,7 +400598,9 @@
   "watch": "https://yetipelis.com/series/godzilla-punto-singular",
   "duracion": "1 temporada",
   "sinopsis": "Unidos por una misteriosa melodía, una estudiante de posgrado y un ingeniero lideran la lucha contra una fuerza inimaginable que podría arrastrar al mundo a la perdición.",
-  "tmdb": "yp-godzilla-punto-singular"
+  "tmdb": "yp-godzilla-punto-singular",
+  "votos": 168,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-gabby-duran-ninera-de-aliens",
@@ -400425,7 +400892,7 @@
   "tmdb": "yp-garavito-la-bestia-serial"
  },
  {
-  "id": "https://yetipelis.com/series/garfield",
+  "id": "yp-garfield",
   "tipo": "serie",
   "titulo": "Garfield",
   "anio": "2026",
@@ -400437,7 +400904,7 @@
   "watch": "https://yetipelis.com/series/garfield",
   "duracion": "1 temporada",
   "sinopsis": "",
-  "tmdb": "",
+  "tmdb": "yp-garfield",
   "votos": 1,
   "votos_updated": "2026-12-13"
  },
@@ -401239,7 +401706,9 @@
   "watch": "https://yetipelis.com/series/girlfriend-girlfriend",
   "duracion": "2 temporadas",
   "sinopsis": "Naoya por fin ha conseguido que su novia de la infancia le dé el visto bueno a su amor y salen juntos, pero cuando aparece una preciosa desconocida que le declara su amor, él solo",
-  "tmdb": "yp-girlfriend-girlfriend"
+  "tmdb": "yp-girlfriend-girlfriend",
+  "votos": 84,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-girls-dorm",
@@ -401593,7 +402062,9 @@
   "watch": "https://yetipelis.com/series/gods-games-we-play",
   "duracion": "1 temporada",
   "sinopsis": "En un mundo de dioses sin nada que hacer, los humanos se ven forzados a aceptar los retos que estos les proponen. Tras tres derrotas, los dioses pierden su derecho a seguir retánd",
-  "tmdb": "yp-gods-games-we-play"
+  "tmdb": "yp-gods-games-we-play",
+  "votos": 40,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-going-fur-gold",
@@ -401795,7 +402266,9 @@
   "watch": "https://yetipelis.com/series/good-sam",
   "duracion": "1 temporada",
   "sinopsis": "Una cirujana cardíaca talentosa sobresale en su nuevo papel de liderazgo como Jefa de Cirugía después de que su renombrado jefe cae en coma. Cuando su antiguo jefe se despierta me",
-  "tmdb": "yp-good-sam"
+  "tmdb": "yp-good-sam",
+  "votos": 50,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-good-times",
@@ -401923,7 +402396,9 @@
   "watch": "https://yetipelis.com/series/gossip-girl-2",
   "duracion": "2 temporadas",
   "sinopsis": "Ocho años después de que se cerrara la web original, una nueva generación de adolescentes provenientes de escuelas privadas en Nueva York se presenta para la vigilancia social de ",
-  "tmdb": "yp-gossip-girl-2"
+  "tmdb": "yp-gossip-girl-2",
+  "votos": 321,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-gossip-girl",
@@ -402328,7 +402803,9 @@
   "watch": "https://yetipelis.com/series/grotesquerie",
   "duracion": "1 temporada",
   "sinopsis": "Una serie de crímenes atroces desestabilizan una pequeña comunidad, y la detective Lois Tryon siente que son inquietantemente personales, como si alguien (o algo) se burlara de el",
-  "tmdb": "yp-grotesquerie"
+  "tmdb": "yp-grotesquerie",
+  "votos": 284,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ground-control-to-psychoelectric-girl",
@@ -402851,7 +403328,9 @@
   "watch": "https://yetipelis.com/series/habeas-corpus",
   "duracion": "1 temporada",
   "sinopsis": "Inez, una profesora de Derecho, cree que puede ayudar a un hombre condenado injustamente, pero su pasado y una estudiante con intenciones ocultas ponen en riesgo sus esperanzas.",
-  "tmdb": "yp-habeas-corpus"
+  "tmdb": "yp-habeas-corpus",
+  "votos": 16,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-habilidad-fisica-100",
@@ -403526,7 +404005,9 @@
   "watch": "https://yetipelis.com/series/harry-potter-torneo-de-las-casas-de-hogwarts",
   "duracion": "1 temporada",
   "sinopsis": "Este evento especial de cuatro partes reunirá a entusiastas del mundo mágico que desean poner a prueba sus conocimientos sobre Harry Potter mientras compiten por conseguir el prem",
-  "tmdb": "yp-harry-potter-torneo-de-las-casas-de-hogwarts"
+  "tmdb": "yp-harry-potter-torneo-de-las-casas-de-hogwarts",
+  "votos": 301,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-harvey-birdman-abogado",
@@ -403685,7 +404166,9 @@
   "watch": "https://yetipelis.com/series/haunted-latinoamerica",
   "duracion": "1 temporada",
   "sinopsis": "Personas reales cuentan sus propias historias de fantasmas en esta serie de terror; sus encuentros con lo sobrenatural y lo paranormal se recrean vívidamente.",
-  "tmdb": "yp-haunted-latinoamerica"
+  "tmdb": "yp-haunted-latinoamerica",
+  "votos": 287,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-haven",
@@ -404323,7 +404806,9 @@
   "watch": "https://yetipelis.com/series/heweliusz",
   "duracion": "1 temporada",
   "sinopsis": "Tras una catastrófica tragedia en un ferri, el capitán que no estaba de turno busca respuestas y justicia para quienes perdieron su vida... y para quienes quedaron atrás.",
-  "tmdb": "yp-heweliusz"
+  "tmdb": "yp-heweliusz",
+  "votos": 75,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-hey-beautiful-anatomy-of-a-romance-scam",
@@ -407248,7 +407733,9 @@
   "watch": "https://yetipelis.com/series/inspectora-koo",
   "duracion": "1 temporada",
   "sinopsis": "Una solitaria expolicía investiga fraudes a seguros y busca pistas en las escenas del crimen montadas por un asesino en serie que tiene más cerca de lo que cree.",
-  "tmdb": "yp-inspectora-koo"
+  "tmdb": "yp-inspectora-koo",
+  "votos": 162,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-intelligence",
@@ -408791,7 +409278,9 @@
   "watch": "https://yetipelis.com/series/julia",
   "duracion": "2 temporadas",
   "sinopsis": "En 1962, Julia Child, una intrépida chef y autora de un libro de cocina, presenta al público estadounidense su desenfadada forma de cocinar con The French Chef, su innovador progr",
-  "tmdb": "yp-julia"
+  "tmdb": "yp-julia",
+  "votos": 61,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-julie-and-the-phantoms",
@@ -409630,7 +410119,9 @@
   "watch": "https://yetipelis.com/series/kaos",
   "duracion": "1 temporada",
   "sinopsis": "Mientras la discordia reina en el monte Olimpo y Zeus se vuelve cada vez más paranoico, tres mortales están destinados a replantear el futuro de la humanidad.",
-  "tmdb": "yp-kaos"
+  "tmdb": "yp-kaos",
+  "votos": 405,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-karakai-jozu-no-takagi-san",
@@ -410163,7 +410654,7 @@
   "votos_updated": "2026-12-09"
  },
  {
-  "id": "https://yetipelis.com/series/kill-jackie",
+  "id": "yp-kill-jackie",
   "tipo": "serie",
   "titulo": "Kill Jackie",
   "anio": "2026",
@@ -410175,7 +410666,7 @@
   "watch": "https://yetipelis.com/series/kill-jackie",
   "duracion": "1 temporada",
   "sinopsis": "Jackie Price ha vivido una vida de lujos y riqueza durante los últimos 20 años tras escapar de un peligroso pasado como traficante internacional de cocaína. Pero justo cuando la v",
-  "tmdb": "",
+  "tmdb": "yp-kill-jackie",
   "votos": 42,
   "votos_updated": "2026-12-13"
  },
@@ -410758,7 +411249,9 @@
   "watch": "https://yetipelis.com/series/knuckles",
   "duracion": "1 temporada",
   "sinopsis": "Knuckles se embarca en un viaje de autodescubrimiento hilarante y lleno de acción cuando acepta entrenar a Wade como su protegido y enseñarle los caminos del guerrero Equidna.",
-  "tmdb": "yp-knuckles"
+  "tmdb": "yp-knuckles",
+  "votos": 472,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-knutby",
@@ -412333,7 +412826,9 @@
   "watch": "https://yetipelis.com/series/la-hora-del-diablo",
   "duracion": "2 temporadas",
   "sinopsis": "Lucy se despierta todas las noches con visiones aterradoras exactamente a las 3:33 am: la hora del diablo. Cuando el nombre de Lucy se relaciona inexplicablemente con una serie de",
-  "tmdb": "yp-la-hora-del-diablo"
+  "tmdb": "yp-la-hora-del-diablo",
+  "votos": 330,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-ii-guerra-mundial-desde-el-frente",
@@ -412371,7 +412866,9 @@
   "watch": "https://yetipelis.com/series/la-inglesa",
   "duracion": "1 temporada",
   "sinopsis": "Una aristocrática, Lady Cornelia Locke, llega al nuevo y salvaje paisaje del Oeste para vengarse del hombre al que considera responsable de la muerte de su hijo.",
-  "tmdb": "yp-la-inglesa"
+  "tmdb": "yp-la-inglesa",
+  "votos": 249,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-isla",
@@ -413294,7 +413791,9 @@
   "watch": "https://yetipelis.com/series/la-vuelta-al-mundo-en-80-dias",
   "duracion": "1 temporada",
   "sinopsis": "La vuelta al mundo en 80 días es una serie de televisión de aventuras dramáticas de época basada en la novela homónima de Julio Verne de 1873. Está producido por la European Allia",
-  "tmdb": "yp-la-vuelta-al-mundo-en-80-dias"
+  "tmdb": "yp-la-vuelta-al-mundo-en-80-dias",
+  "votos": 184,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-agente-encubierta",
@@ -414409,7 +414908,9 @@
   "watch": "https://yetipelis.com/series/la-era-de-hielo-las-aventuras-de-scrat",
   "duracion": "1 temporada",
   "sinopsis": "Seis nuevas aventuras animadas de La era del hielo protagonizadas por Scrat, la desventurada ardilla dientes de sable, que vive los altibajos de la paternidad, a medida que él y s",
-  "tmdb": "yp-la-era-de-hielo-las-aventuras-de-scrat"
+  "tmdb": "yp-la-era-de-hielo-las-aventuras-de-scrat",
+  "votos": 191,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-era-samurai-la-batalla-por-japon",
@@ -414889,7 +415390,9 @@
   "watch": "https://yetipelis.com/series/la-hora-marcada",
   "duracion": "1 temporada",
   "sinopsis": "La Hora Marcada es una serie de antología de horror, suspenso y misterio. Cada episodio narra una historia donde lo macabro, lo incierto y lo terrible invaden la vida de diversos ",
-  "tmdb": "yp-la-hora-marcada"
+  "tmdb": "yp-la-hora-marcada",
+  "votos": 21,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-huesped",
@@ -415076,7 +415579,9 @@
   "watch": "https://yetipelis.com/series/la-jauria",
   "duracion": "2 temporadas",
   "sinopsis": "Blanca, alumna líder del movimiento feminista en un colegio en toma, desaparece: horas después se viraliza la violación grupal de la joven. Un escuadrón policial de tres mujeres s",
-  "tmdb": "yp-la-jauria"
+  "tmdb": "yp-la-jauria",
+  "votos": 606,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-jugada-ganadora",
@@ -416108,7 +416613,9 @@
   "watch": "https://yetipelis.com/series/la-paz-de-marsella",
   "duracion": "3 temporadas",
   "sinopsis": "Mientras un narcotraficante intenta apoderarse de Marsella, un capitán de policía y su temerario equipo le dan la bienvenida a una nueva recluta... que trae sus propios objetivos.",
-  "tmdb": "yp-la-paz-de-marsella"
+  "tmdb": "yp-la-paz-de-marsella",
+  "votos": 97,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-peor-bruja",
@@ -416607,7 +417114,9 @@
   "watch": "https://yetipelis.com/series/la-tierra-permanece",
   "duracion": "1 temporada",
   "sinopsis": "Cuando una plaga de una virulencia sin precedentes arrasa el planeta, la raza humana queda prácticamente aniquilada. Después, a medida que la gran maquinaria de la civilización se",
-  "tmdb": "yp-la-tierra-permanece"
+  "tmdb": "yp-la-tierra-permanece",
+  "votos": 177,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-tragica-historia-de-dolores-roach",
@@ -416645,7 +417154,9 @@
   "watch": "https://yetipelis.com/series/la-venganza-de-las-juanas",
   "duracion": "1 temporada",
   "sinopsis": "Cinco mujeres con la misma marca de nacimiento se proponen desentrañar la verdad sobre su pasado y descubren una trágica red de mentiras hilada por un poderoso personaje.",
-  "tmdb": "yp-la-venganza-de-las-juanas"
+  "tmdb": "yp-la-venganza-de-las-juanas",
+  "votos": 276,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-vida-a-color-con-david-attenborough",
@@ -416759,7 +417270,9 @@
   "watch": "https://yetipelis.com/series/la-vida-mentirosa-de-los-adultos",
   "duracion": "1 temporada",
   "sinopsis": "La joven Giovanna pasa de la infancia a la adolescencia mientras experimenta los distintos ángulos de Nápoles durante los años noventa.",
-  "tmdb": "yp-la-vida-mentirosa-de-los-adultos"
+  "tmdb": "yp-la-vida-mentirosa-de-los-adultos",
+  "votos": 88,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-la-vida-moderna-de-rocko",
@@ -417032,7 +417545,9 @@
   "watch": "https://yetipelis.com/series/lalola",
   "duracion": "2 temporadas",
   "sinopsis": "La vida de Lalo cambia tras romper el corazón de Romina y despertar convertido en Lola. Debe aprender a ser mujer con todas sus desventajas en un mundo machista mientras busca rev",
-  "tmdb": "yp-lalola"
+  "tmdb": "yp-lalola",
+  "votos": 183,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ladies-first-a-story-of-women-in-hip-hop",
@@ -417805,7 +418320,9 @@
   "watch": "https://yetipelis.com/series/las-brujas-de-mayfair",
   "duracion": "3 temporadas",
   "sinopsis": "Basada en la trilogía superventas de Anne Rice, se centra en Rowan Mayfair, una joven e intuitiva neurocirujana que descubre que es la heredera de una familia de brujas. Mientras ",
-  "tmdb": "yp-las-brujas-de-mayfair"
+  "tmdb": "yp-las-brujas-de-mayfair",
+  "votos": 367,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-las-bucaneras",
@@ -418264,7 +418781,9 @@
   "watch": "https://yetipelis.com/series/las-hijas-de-la-criada",
   "duracion": "1 temporada",
   "sinopsis": "Galicia, 1900. En el pazo de Espíritu Santo llegan al mundo dos niñas, Clara y Catalina. La primera pertenece a la criada, Renata, mientras que la segunda es hija de los Valdés, d",
-  "tmdb": "yp-las-hijas-de-la-criada"
+  "tmdb": "yp-las-hijas-de-la-criada",
+  "votos": 11,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-las-inclemencias-del-amor",
@@ -418392,7 +418911,9 @@
   "watch": "https://yetipelis.com/series/las-mascotas-maravilla-en-la-ciudad",
   "duracion": "2 temporadas",
   "sinopsis": "Únete a las heroicas aventuras con Izzy la cobaya, Zury la conejita y Tate la serpiente; son las tres mascotas de un salón de clases en Nueva York, que cantan ópera mientras respo",
-  "tmdb": "yp-las-mascotas-maravilla-en-la-ciudad"
+  "tmdb": "yp-las-mascotas-maravilla-en-la-ciudad",
+  "votos": 9,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-las-mil-muertes-de-nora-dalmasso",
@@ -418872,7 +419393,9 @@
   "watch": "https://yetipelis.com/series/leonardo",
   "duracion": "1 temporada",
   "sinopsis": "Serie basada en la vida del polímata florentino Leonardo da Vinci, que buscará profundizar en el pasado de uno de los personajes más importantes del Renacimiento Italiano, periodo",
-  "tmdb": "yp-leonardo"
+  "tmdb": "yp-leonardo",
+  "votos": 175,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-leopard-skin",
@@ -418928,7 +419451,9 @@
   "watch": "https://yetipelis.com/series/les-habla-el-zodiaco",
   "duracion": "1 temporada",
   "sinopsis": "En esta serie documental sobre crímenes reales, una familia busca respuestas y revela pistas y testimonios increíbles sobre el principal sospechoso de los asesinatos del Zodíaco.",
-  "tmdb": "yp-les-habla-el-zodiaco"
+  "tmdb": "yp-les-habla-el-zodiaco",
+  "votos": 80,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-let-this-grieving-soul-retire",
@@ -420108,7 +420633,9 @@
   "watch": "https://yetipelis.com/series/los-archivos-de-la-enfermera-escolar",
   "duracion": "1 temporada",
   "sinopsis": "Ahn Eun Young es una profesora de enfermería y una exorcista. Ella tiene una habilidad especial que le permite ver fantasmas y también puede erradicarlos. Ella usa un cuchillo de ",
-  "tmdb": "yp-los-archivos-de-la-enfermera-escolar"
+  "tmdb": "yp-los-archivos-de-la-enfermera-escolar",
+  "votos": 126,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-los-astronautas",
@@ -422766,7 +423293,9 @@
   "watch": "https://yetipelis.com/series/love-of-kill",
   "duracion": "1 temporada",
   "sinopsis": "Un día determinado, Chateau, una cazarrecompensas perteneciente a una organización de asesinos, se encuentra con el misterioso cazarrecompensas Ryang-ha. Después de demostrar la a",
-  "tmdb": "yp-love-of-kill"
+  "tmdb": "yp-love-of-kill",
+  "votos": 73,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-love-death-robots",
@@ -422897,7 +423426,9 @@
   "watch": "https://yetipelis.com/series/lucky",
   "duracion": "1 temporada",
   "sinopsis": "Cuando un robo multimillonario sale mal, la estafadora Lucky se ve obligada a escapar. Perseguida por el FBI y un despiadado jefe militar, Lucky debe pelear por su vida y por una ",
-  "tmdb": "yp-lucky"
+  "tmdb": "yp-lucky",
+  "votos": 286,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-lucky-hank",
@@ -423004,7 +423535,9 @@
   "watch": "https://yetipelis.com/series/ludik",
   "duracion": "1 temporada",
   "sinopsis": "Para salvar a un familiar secuestrado, un magnate debe usar su operación de contrabando de diamantes para transportar armas por la frontera.",
-  "tmdb": "yp-ludik"
+  "tmdb": "yp-ludik",
+  "votos": 29,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ludwig",
@@ -423044,7 +423577,9 @@
   "watch": "https://yetipelis.com/series/lugares-muertos",
   "duracion": "1 temporada",
   "sinopsis": "Un escritor atormentado desde niño por la muerte de su hermana vuelve a Sudáfrica a investigar una serie de acontecimientos paranormales para su nuevo libro.",
-  "tmdb": "yp-lugares-muertos"
+  "tmdb": "yp-lugares-muertos",
+  "votos": 99,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-luis-miguel-la-serie",
@@ -423194,7 +423729,9 @@
   "watch": "https://yetipelis.com/series/lv2-kara-cheat-datta-motoyuusha-kouho-no-mattari-isekai-life",
   "duracion": "2 temporadas",
   "sinopsis": "El Reino Mágico de Klyrode convoca cada año a cientos de héroes de otros mundos para luchar en su guerra contra el Oscuro y su ejército de poderosos demonios. Banaza es uno de eso",
-  "tmdb": "yp-lv2-kara-cheat-datta-motoyuusha-kouho-no-mattari-isekai-life"
+  "tmdb": "yp-lv2-kara-cheat-datta-motoyuusha-kouho-no-mattari-isekai-life",
+  "votos": 107,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-lycoris-recoil",
@@ -424600,7 +425137,9 @@
   "watch": "https://yetipelis.com/series/manual-para-senoritas",
   "duracion": "1 temporada",
   "sinopsis": "Contratada para encontrarles marido a tres hermanas ricas, la chaperona Elena Bianda se ve envuelta en el mundo de amores, escándalos y divertidas intrigas de fines del siglo XIX.",
-  "tmdb": "yp-manual-para-senoritas"
+  "tmdb": "yp-manual-para-senoritas",
+  "votos": 55,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-manyu-scroll",
@@ -425210,7 +425749,9 @@
   "watch": "https://yetipelis.com/series/marvel-zombies",
   "duracion": "1 temporada",
   "sinopsis": "Después de que los Vengadores fueron vencidos por una plaga de zombis, un desesperado grupo de sobrevivientes descubre la clave para llevar a su fin a los súper poderosos no muert",
-  "tmdb": "yp-marvel-zombies"
+  "tmdb": "yp-marvel-zombies",
+  "votos": 420,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-marvel-s-hit-monkey",
@@ -425437,7 +425978,9 @@
   "watch": "https://yetipelis.com/series/matabot",
   "duracion": "1 temporada",
   "sinopsis": "En un futuro altamente tecnológico, un robot rebelde de seguridad obtiene libre albedrío en secreto. Para que nadie se entere, se une sin muchas ganas a una nueva misión para prot",
-  "tmdb": "yp-matabot"
+  "tmdb": "yp-matabot",
+  "votos": 541,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-materia-oscura",
@@ -425971,7 +426514,9 @@
   "watch": "https://yetipelis.com/series/medusa",
   "duracion": "2 temporadas",
   "sinopsis": "Alguien quiere deshacerse de Bárbara Hidalgo, CEO de Medusa. ¿Podrá hallar al culpable en medio de una despiadada lucha familiar por la sucesión de su imperio empresarial?",
-  "tmdb": "yp-medusa"
+  "tmdb": "yp-medusa",
+  "votos": 92,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-megalo-box",
@@ -426008,7 +426553,9 @@
   "watch": "https://yetipelis.com/series/megami-no-cafe-terrace",
   "duracion": "2 temporadas",
   "sinopsis": "Cuando la abuela de Hayato falleció, él planeó vender su cafetería en ruinas de la costa, sin darse cuenta de que también era el hogar de cinco jóvenes que se autodenominan su fam",
-  "tmdb": "yp-megami-no-cafe-terrace"
+  "tmdb": "yp-megami-no-cafe-terrace",
+  "votos": 57,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-megami-ryou-no-ryoubo-kun",
@@ -426322,7 +426869,9 @@
   "watch": "https://yetipelis.com/series/mentes-extraordinarias",
   "duracion": "2 temporadas",
   "sinopsis": "Drama médico que sigue al revolucionario neurólogo Oliver Wolf (Zachary Quinto) y su equipo de pasantes mientras exploran la mente humana.",
-  "tmdb": "yp-mentes-extraordinarias"
+  "tmdb": "yp-mentes-extraordinarias",
+  "votos": 76,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-mentiras-verdaderas",
@@ -426614,7 +427163,9 @@
   "watch": "https://yetipelis.com/series/mi-querida-nina",
   "duracion": "1 temporada",
   "sinopsis": "La fuga de una misteriosa mujer de su angustioso cautiverio lleva a los investigadores a la oscura verdad detrás de una desaparición sin resolver ocurrida 13 años antes.",
-  "tmdb": "yp-mi-querida-nina"
+  "tmdb": "yp-mi-querida-nina",
+  "votos": 410,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-mi-tio",
@@ -427641,7 +428192,9 @@
   "watch": "https://yetipelis.com/series/misterio-en-la-torre-del-horizonte",
   "duracion": "1 temporada",
   "sinopsis": "Cuenta la historia de dos policías que trabajan juntos para resolver un caso complicado que rodea el asesinato de una hermosa mujer.\n\nZhong Mei Bao es una hermosa dueña de una caf",
-  "tmdb": "yp-misterio-en-la-torre-del-horizonte"
+  "tmdb": "yp-misterio-en-la-torre-del-horizonte",
+  "votos": 26,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-misterios-de-la-fe",
@@ -428039,7 +428592,9 @@
   "watch": "https://yetipelis.com/series/monique-olivier-accessory-to-evil",
   "duracion": "1 temporada",
   "sinopsis": "De 1987 a 2003, Michel Fourniret forjó su legado como el asesino más infame de Francia. Pero su esposa fue siempre un enigma: ¿instrumento o cómplice?",
-  "tmdb": "yp-monique-olivier-accessory-to-evil"
+  "tmdb": "yp-monique-olivier-accessory-to-evil",
+  "votos": 30,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-monk",
@@ -428246,7 +428801,9 @@
   "watch": "https://yetipelis.com/series/monstruo-la-historia-de-ed-gein",
   "duracion": "1 temporada",
   "sinopsis": "La impactante historia real de Ed Gein, el infame asesino y profanador de tumbas que sirvió como inspiración para muchos de los villanos más macabros y emblemáticos de Hollywood.",
-  "tmdb": "yp-monstruo-la-historia-de-ed-gein"
+  "tmdb": "yp-monstruo-la-historia-de-ed-gein",
+  "votos": 587,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "299939",
@@ -428334,7 +428891,9 @@
   "watch": "https://yetipelis.com/series/montecristo",
   "duracion": "1 temporada",
   "sinopsis": "¿Quién es Alejandro Montecristo? Desde su reciente llegada, esa es la pregunta que las personas más selectas de la capital española se hacen. Nadie sospecha que el éxito y el dine",
-  "tmdb": "yp-montecristo"
+  "tmdb": "yp-montecristo",
+  "votos": 47,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-monthly-girls-nozaki-kun",
@@ -428890,7 +429449,9 @@
   "watch": "https://yetipelis.com/series/mrs-america",
   "duracion": "1 temporada",
   "sinopsis": "Explora el movimiento para ratificar la Enmienda de Igualdad de Derechos y la inesperada reacción que cambió para siempre el panorama político.",
-  "tmdb": "yp-mrs-america"
+  "tmdb": "yp-mrs-america",
+  "votos": 141,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-mrs-davis",
@@ -428984,7 +429545,9 @@
   "watch": "https://yetipelis.com/series/muerte-por-un-rayo",
   "duracion": "1 temporada",
   "sinopsis": "Esta es la historia de James Garfield, quien, tras una infancia muy dura, llegó a convertirse en el vigésimo presidente de EE. UU., y de Charles Guiteau, el hombre que lo asesinó.",
-  "tmdb": "yp-muerte-por-un-rayo"
+  "tmdb": "yp-muerte-por-un-rayo",
+  "votos": 104,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-muertos-s-l",
@@ -429001,7 +429564,9 @@
   "watch": "https://yetipelis.com/series/muertos-s-l",
   "duracion": "4 temporadas",
   "sinopsis": "Cuando muere el fundador de la Funeraria Torregrosa, el ambicioso Dámaso ―su mano derecha― está listo para hacerse cargo del negocio. Pero la viuda del dueño tiene otro planes.",
-  "tmdb": "yp-muertos-s-l"
+  "tmdb": "yp-muertos-s-l",
+  "votos": 51,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-muertos-de-amor",
@@ -429093,7 +429658,9 @@
   "watch": "https://yetipelis.com/series/mujer-magnifica",
   "duracion": "1 temporada",
   "sinopsis": "Jo Yeon Joo es una fiscal corrupta. Debido a un caso, pierde la memoria. Ella comienza a vivir como la nuera Kang Mi Na de una familia chaebol, que se parece a Jo Yeon Joo.\n\nMient",
-  "tmdb": "yp-mujer-magnifica"
+  "tmdb": "yp-mujer-magnifica",
+  "votos": 38,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-mujer-todo-por-mis-hijos",
@@ -429129,7 +429696,9 @@
   "watch": "https://yetipelis.com/series/mujeres-asesinas",
   "duracion": "3 temporadas",
   "sinopsis": "Cada episodio presenta una historia independiente en la que las mujeres enfrentan una vida difícil debido a parejas violentas, padres manipuladores o situaciones humillantes, y re",
-  "tmdb": "yp-mujeres-asesinas"
+  "tmdb": "yp-mujeres-asesinas",
+  "votos": 93,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-mujeres-de-negro",
@@ -429349,7 +429918,9 @@
   "watch": "https://yetipelis.com/series/murder-most-puzzling",
   "duracion": "1 temporada",
   "sinopsis": "",
-  "tmdb": "yp-murder-most-puzzling"
+  "tmdb": "yp-murder-most-puzzling",
+  "votos": 16,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-murder-in-glitterball-city",
@@ -429750,7 +430321,9 @@
   "watch": "https://yetipelis.com/series/my-unique-skill-makes-me-op-even-at-level-1",
   "duracion": "1 temporada",
   "sinopsis": "Ryota Sato se lleva la sorpresa de su vida cuando, de repente, es transportado a otro mundo y casi acaba en la paliza a manos de la joven y guapa aventurera Emily Brown. Este nuev",
-  "tmdb": "yp-my-unique-skill-makes-me-op-even-at-level-1"
+  "tmdb": "yp-my-unique-skill-makes-me-op-even-at-level-1",
+  "votos": 69,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-my-wife-has-no-emotion",
@@ -430305,7 +430878,9 @@
   "watch": "https://yetipelis.com/series/nadie-en-el-bosque",
   "duracion": "1 temporada",
   "sinopsis": "Un tranquilo día de verano, una mujer misteriosa llega a la casa que alquiló para vacacionar... y desata una serie de eventos que alteran la vida del propietario y quienes lo rode",
-  "tmdb": "yp-nadie-en-el-bosque"
+  "tmdb": "yp-nadie-en-el-bosque",
+  "votos": 142,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "259666",
@@ -430883,7 +431458,9 @@
   "watch": "https://yetipelis.com/series/nell-la-renegada",
   "duracion": "1 temporada",
   "sinopsis": "Inglaterra, 1705: Acusada de asesinato y prófuga con sus hermanas, Nell Jackson se dedica a asaltar las rutas para sobrevivir. Ayudada por su compañero superpoderoso, un valiente ",
-  "tmdb": "yp-nell-la-renegada"
+  "tmdb": "yp-nell-la-renegada",
+  "votos": 111,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-nemesis-2",
@@ -432164,7 +432741,9 @@
   "watch": "https://yetipelis.com/series/nueva-vida-en-ransom-canyon",
   "duracion": "2 temporadas",
   "sinopsis": "Tres dinastías ganaderas luchan con pasión por su tierra, su legado y sus seres queridos en un pequeño pueblo de Texas.",
-  "tmdb": "yp-nueva-vida-en-ransom-canyon"
+  "tmdb": "yp-nueva-vida-en-ransom-canyon",
+  "votos": 131,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-nuevas-alturas",
@@ -432200,6 +432779,25 @@
   "duracion": "2 temporadas",
   "sinopsis": "\"Nine Strangers\" presenta a nueve personas muy diferentes que llegan a Tranquillum House, un retiro de bienestar que promete una \"transformación total\". Allí, los invitados caen b",
   "tmdb": "yp-nueve-perfectos-desconocidos"
+ },
+ {
+  "id": "https://yetipelis.com/series/nuevo-amores-de-mercado",
+  "tipo": "serie",
+  "titulo": "Nuevo Amores de Mercado",
+  "anio": "2024",
+  "rating": "10.0",
+  "generos": [
+   "Telenovela"
+  ],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/658ea3f5ddfe89da-342.jpg",
+  "backdrop": "",
+  "url": "https://yetipelis.com/series/nuevo-amores-de-mercado",
+  "watch": "https://yetipelis.com/series/nuevo-amores-de-mercado",
+  "duracion": "1 temporada",
+  "sinopsis": "El Nuevo Amores de Mercado relata el encuentro de dos hombres desconocidos, con vidas diametralmente opuestas, pero que físicamente son idénticos. Ambos intercambiarán roles en un",
+  "tmdb": "",
+  "votos": 1,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-nuevo-rico-nuevo-pobre",
@@ -432326,7 +432924,9 @@
   "watch": "https://yetipelis.com/series/nurses",
   "duracion": "2 temporadas",
   "sinopsis": "Sigue a cinco jóvenes enfermeras que trabajan en la primera línea de un ajetreado hospital en el centro de Toronto, dedicando sus vidas a ayudar a los demás, mientras luchan por a",
-  "tmdb": "yp-nurses"
+  "tmdb": "yp-nurses",
+  "votos": 108,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-nyanbo",
@@ -432586,7 +433186,9 @@
   "watch": "https://yetipelis.com/series/obituary",
   "duracion": "2 temporadas",
   "sinopsis": "Elvira Clancy, una joven de 24 años apasionada por su trabajo escribiendo esquelas en un periódico local, enfrenta un giro inesperado en su vida cuando, debido a dificultades econ",
-  "tmdb": "yp-obituary"
+  "tmdb": "yp-obituary",
+  "votos": 36,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-obreros-milagrosos",
@@ -433485,7 +434087,9 @@
   "watch": "https://yetipelis.com/series/oscuro-deseo",
   "duracion": "2 temporadas",
   "sinopsis": "Alma, una mujer casada, vive una escapada de fin de semana que enciende una pasión, desencadena una desgracia y la hace dudar de su círculo más íntimo.",
-  "tmdb": "yp-oscuro-deseo"
+  "tmdb": "yp-oscuro-deseo",
+  "votos": 4281,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-oshi-no-ko",
@@ -433595,7 +434199,9 @@
   "watch": "https://yetipelis.com/series/otra-dimension",
   "duracion": "1 temporada",
   "sinopsis": "Una serie que explora lo sobrenatural y cuenta historias sorprendentes y provocadoras de una realidad más allá de la que conocemos. Cada episodio trae al espectador nuevos persona",
-  "tmdb": "yp-otra-dimension"
+  "tmdb": "yp-otra-dimension",
+  "votos": 248,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-otra-semana-en-cartoon",
@@ -433834,7 +434440,9 @@
   "watch": "https://yetipelis.com/series/ovnis-proyectos-de-alto-secreto-desclasificados",
   "duracion": "1 temporada",
   "sinopsis": "Aunque desde hace años se desestiman las afirmaciones de encuentros con extraterrestres, muchos consideran la existencia de ovnis no solo probable, sino innegable.",
-  "tmdb": "yp-ovnis-proyectos-de-alto-secreto-desclasificados"
+  "tmdb": "yp-ovnis-proyectos-de-alto-secreto-desclasificados",
+  "votos": 249,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "69740",
@@ -434236,7 +434844,9 @@
   "watch": "https://yetipelis.com/series/paper-girls",
   "duracion": "1 temporada",
   "sinopsis": "Cuatro chicas jóvenes que, mientras repartían periódicos la mañana después de Halloween en 1988, se ven atrapadas involuntariamente en un conflicto entre dos bandos en guerra de v",
-  "tmdb": "yp-paper-girls"
+  "tmdb": "yp-paper-girls",
+  "votos": 164,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-papas-por-encargo",
@@ -435137,7 +435747,9 @@
   "watch": "https://yetipelis.com/series/percy-jackson-y-los-dioses-del-olimpo",
   "duracion": "3 temporadas",
   "sinopsis": "Percy Jackson está en una peligrosa misión. Evadiendo monstruos y superando dioses, debe cruzar el país para devolver el rayo maestro de Zeus y evitar una guerra. Con la ayuda de ",
-  "tmdb": "103540"
+  "tmdb": "103540",
+  "votos": 844,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-perdidos-en-el-espacio",
@@ -435455,7 +436067,9 @@
   "watch": "https://yetipelis.com/series/phony-la-otra-madre",
   "duracion": "1 temporada",
   "sinopsis": "Tras despertarse de un extraño accidente automovilístico, Sonny descubre que su madre ha sido sustituida por un impostor.",
-  "tmdb": "yp-phony-la-otra-madre"
+  "tmdb": "yp-phony-la-otra-madre",
+  "votos": 10,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-physical",
@@ -435503,7 +436117,9 @@
   "watch": "https://yetipelis.com/series/pieklo-kobiet",
   "duracion": "1 temporada",
   "sinopsis": "Varsovia. Años 30. La editora de una revista matrimonial descubre que el periódico de su marido podría estar relacionado con la misteriosa muerte de una joven bailarina. Mientras ",
-  "tmdb": "yp-pieklo-kobiet"
+  "tmdb": "yp-pieklo-kobiet",
+  "votos": 9,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-pilotos-de-dragon-hisone-to-masotan",
@@ -435713,7 +436329,7 @@
   "tmdb": "yp-pitch-perfect-bumper-in-berlin"
  },
  {
-  "id": "https://yetipelis.com/series/pituca-sin-lucas",
+  "id": "yp-pituca-sin-lucas",
   "tipo": "serie",
   "titulo": "Pituca Sin Lucas",
   "anio": "2024",
@@ -435725,7 +436341,7 @@
   "watch": "https://yetipelis.com/series/pituca-sin-lucas",
   "duracion": "1 temporada",
   "sinopsis": "Techi (Emilia Drago) es una mujer adinerada, casada y con tres hijas. El gran dilema de su vida comenzará cuando su esposo sufra problemas económicos y se fugue del país, dejándol",
-  "tmdb": "",
+  "tmdb": "yp-pituca-sin-lucas",
   "votos": 8,
   "votos_updated": "2026-12-13"
  },
@@ -436057,7 +436673,9 @@
   "watch": "https://yetipelis.com/series/plaza-sesamo-meka-builders",
   "duracion": "1 temporada",
   "sinopsis": "Los robots héroes en entrenamiento Elmo, el Monstruo de las Galletas y Abby Cadabby usan sus superpoderes de ciencia, tecnología, ingeniería y matemáticas para resolver problemas ",
-  "tmdb": "yp-plaza-sesamo-meka-builders"
+  "tmdb": "yp-plaza-sesamo-meka-builders",
+  "votos": 3,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-plunderer",
@@ -436539,7 +437157,9 @@
   "watch": "https://yetipelis.com/series/porno-y-helado",
   "duracion": "2 temporadas",
   "sinopsis": "Pablo es un hombre inmaduro de 30 años que junto a su mejor amigo Ramón, a quién no le va muy bien en la vida deciden formar una banda de rock falsa junto a Cecilia, una joven est",
-  "tmdb": "yp-porno-y-helado"
+  "tmdb": "yp-porno-y-helado",
+  "votos": 47,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-poromafia",
@@ -436561,6 +437181,21 @@
   "tmdb": "yp-poromafia",
   "votos": 11,
   "votos_updated": "2026-12-11"
+ },
+ {
+  "id": "https://yetipelis.com/series/porque-esta-es-mi-primera-vida",
+  "tipo": "serie",
+  "titulo": "Porque esta es mi primera vida",
+  "anio": "2017",
+  "rating": "8.2",
+  "generos": [],
+  "poster": "https://yetipelis.com/content/uploads/2026/12/88cdf05074d529b4-342.jpg",
+  "backdrop": "",
+  "url": "https://yetipelis.com/series/porque-esta-es-mi-primera-vida",
+  "watch": "https://yetipelis.com/series/porque-esta-es-mi-primera-vida",
+  "duracion": "1 temporada",
+  "sinopsis": "¿Qué pueden hacer un hombre pobre con casa y una mujer con dificultades financieras? Nam Sae Hee es un hombre soltero de unos 30 años que ha logrado comprar su propia casa. Pero s",
+  "tmdb": ""
  },
  {
   "id": "yp-portobello",
@@ -437250,7 +437885,9 @@
   "watch": "https://yetipelis.com/series/profesor-t",
   "duracion": "5 temporadas",
   "sinopsis": "El profesor de criminología Jasper Tempest utiliza su mente brillante para ayudar a la policía a resolver casos complejos. Sin embargo, su obsesión por el orden y la limpieza y su",
-  "tmdb": "yp-profesor-t"
+  "tmdb": "yp-profesor-t",
+  "votos": 63,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-prohibido-enamorarse",
@@ -437566,7 +438203,9 @@
   "watch": "https://yetipelis.com/series/punto-de-inflexion-el-11s-y-la-guerra-contra-el-terrorismo",
   "duracion": "1 temporada",
   "sinopsis": "Esta intrépida serie documenta los ataques terroristas del 11 de septiembre, desde el origen de Al Qaeda en los 80 hasta la respuesta nacional y global de Estados Unidos.",
-  "tmdb": "yp-punto-de-inflexion-el-11s-y-la-guerra-contra-el-terrorismo"
+  "tmdb": "yp-punto-de-inflexion-el-11s-y-la-guerra-contra-el-terrorismo",
+  "votos": 147,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-pupa",
@@ -437622,7 +438261,9 @@
   "watch": "https://yetipelis.com/series/panico",
   "duracion": "1 temporada",
   "sinopsis": "En un pueblo perdido como Carp, Texas, Pánico es la única salida. Cada verano los graduados se juegan la vida en una serie de retos donde afrontan sus mayores temores para poder g",
-  "tmdb": "yp-panico"
+  "tmdb": "yp-panico",
+  "votos": 307,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-q-force",
@@ -437727,7 +438368,9 @@
   "watch": "https://yetipelis.com/series/queenmaker",
   "duracion": "1 temporada",
   "sinopsis": "Tras un trágico accidente, una asesora de imagen usa su talento para transformar a una abogada en la futura alcaldesa de la ciudad... y acabar con sus antiguos jefes.",
-  "tmdb": "yp-queenmaker"
+  "tmdb": "yp-queenmaker",
+  "votos": 50,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-queens",
@@ -437835,7 +438478,9 @@
   "watch": "https://yetipelis.com/series/querido-hongrang",
   "duracion": "1 temporada",
   "sinopsis": "Cuando un heredero desaparecido regresa sin recuerdos, el amor y las sospechas se entrelazan. ¿Es el verdadero Hongrang o un extraño que busca romper corazones y lazos familiares?",
-  "tmdb": "yp-querido-hongrang"
+  "tmdb": "yp-querido-hongrang",
+  "votos": 65,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-quien-maneja-los-hilos-tras-la-pista-de-los-mayores-impostores",
@@ -438241,7 +438886,9 @@
   "watch": "https://yetipelis.com/series/ragna-crimson",
   "duracion": "1 temporada",
   "sinopsis": "En un mundo donde los dragones gobiernan el cielo, el mar y la tierra, aquellos que quieran luchar contra ellos y ganar deben superar los límites de la fuerza humana normal. Decid",
-  "tmdb": "yp-ragna-crimson"
+  "tmdb": "yp-ragna-crimson",
+  "votos": 70,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ragnarok",
@@ -440611,7 +441258,9 @@
   "watch": "https://yetipelis.com/series/rumbo-al-infierno",
   "duracion": "2 temporadas",
   "sinopsis": "Seres sobrenaturales entregan condenas sangrientas, enviando a los individuos al infierno y dando lugar a un grupo religioso fundado en la idea de la justicia divina.",
-  "tmdb": "yp-rumbo-al-infierno"
+  "tmdb": "yp-rumbo-al-infierno",
+  "votos": 1030,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-run-coyote-run",
@@ -441368,7 +442017,9 @@
   "watch": "https://yetipelis.com/series/sagrada-familia",
   "duracion": "2 temporadas",
   "sinopsis": "Una familia con un atroz secreto comienza una nueva vida en Madrid, pero las nuevas relaciones complican sus planes, y el pasado no los deja en paz.",
-  "tmdb": "yp-sagrada-familia"
+  "tmdb": "yp-sagrada-familia",
+  "votos": 74,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-sahmaran",
@@ -444753,7 +445404,9 @@
   "watch": "https://yetipelis.com/series/simplemente-alicia",
   "duracion": "1 temporada",
   "sinopsis": "Dividida entre dos amores, Alicia se casa en secreto con un escritor famoso y con un exsacerdote. ¿Cuánto tiempo podrá compaginar el amor, las mentiras y su doble vida?",
-  "tmdb": "yp-simplemente-alicia"
+  "tmdb": "yp-simplemente-alicia",
+  "votos": 32,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-sin-tetas-no-hay-paraiso",
@@ -444844,7 +445497,9 @@
   "watch": "https://yetipelis.com/series/sin-limites",
   "duracion": "1 temporada",
   "sinopsis": "Sin Limites es la entrega de aventuras que narra el histórico viaje de Juan Sebastián Elcano y Fernando de Magallanes alrededor del mundo. Este viaje se llevo a cabo en el siglo X",
-  "tmdb": "yp-sin-limites"
+  "tmdb": "yp-sin-limites",
+  "votos": 128,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-sin-limites-con-chris-hemsworth",
@@ -445527,7 +446182,9 @@
   "watch": "https://yetipelis.com/series/snowpiercer",
   "duracion": "4 temporadas",
   "sinopsis": "Adaptación de la película de Bong Joon-ho. En un futuro en el que la Tierra ha quedado cubierta por hielos perpetuos, los pocos supervivientes humanos se han refugiado en un tren ",
-  "tmdb": "yp-snowpiercer"
+  "tmdb": "yp-snowpiercer",
+  "votos": 1493,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-snoanglar",
@@ -445565,7 +446222,9 @@
   "watch": "https://yetipelis.com/series/so-help-me-todd",
   "duracion": "2 temporadas",
   "sinopsis": "",
-  "tmdb": "yp-so-help-me-todd"
+  "tmdb": "yp-so-help-me-todd",
+  "votos": 64,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-so-i-m-a-spider-so-what",
@@ -445606,7 +446265,9 @@
   "watch": "https://yetipelis.com/series/sobre-hielo",
   "duracion": "1 temporada",
   "sinopsis": "Una adolescente con un don para el patinaje artístico se ve obligada a dejar todo de lado cuando su hermano consigue un lugar en una prestigiosa academia de hockey.",
-  "tmdb": "yp-sobre-hielo"
+  "tmdb": "yp-sobre-hielo",
+  "votos": 101,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-sobreviviendo-a-escobar-alias-jj",
@@ -445732,7 +446393,9 @@
   "watch": "https://yetipelis.com/series/socios-y-sabuesos",
   "duracion": "1 temporada",
   "sinopsis": "Un detective resuelve crímenes con la ayuda de un perro de gran tamaño. Adaptación televisiva de la película de 1989 'Turner and Hooch",
-  "tmdb": "yp-socios-y-sabuesos"
+  "tmdb": "yp-socios-y-sabuesos",
+  "votos": 255,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-socorro-2026",
@@ -446451,7 +447114,9 @@
   "watch": "https://yetipelis.com/series/soy-tu-fan-la-fiesta-continua",
   "duracion": "1 temporada",
   "sinopsis": "Esta nueva aventura encuentra a Charly y Nicolás en la búsqueda de un hijo. Por su parte, Fernanda e Iñaki se enfrentan a situaciones que les obliga a cuestionar su vínculo; Diego",
-  "tmdb": "yp-soy-tu-fan-la-fiesta-continua"
+  "tmdb": "yp-soy-tu-fan-la-fiesta-continua",
+  "votos": 9,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-soy-un-asesino",
@@ -446538,7 +447203,9 @@
   "watch": "https://yetipelis.com/series/spartacus-house-of-ashur",
   "duracion": "1 temporada",
   "sinopsis": "La historia se basa en la suposición de que Ashur no murió en el Vesubio, en el desenlace de la segunda temporada de la ficción original.",
-  "tmdb": "yp-spartacus-house-of-ashur"
+  "tmdb": "yp-spartacus-house-of-ashur",
+  "votos": 338,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-special",
@@ -447535,7 +448202,9 @@
   "watch": "https://yetipelis.com/series/stick-el-swing-perfecto",
   "duracion": "2 temporadas",
   "sinopsis": "Pryce Cahill estaba destinado al éxito cuando un colapso desvió su carrera. Ahora esforzándose por sobrevivir, apuesta todo para entrenar a Santi, un joven talentoso con un inmens",
-  "tmdb": "yp-stick-el-swing-perfecto"
+  "tmdb": "yp-stick-el-swing-perfecto",
+  "votos": 137,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-stonehouse",
@@ -448110,7 +448779,9 @@
   "watch": "https://yetipelis.com/series/super-cub",
   "duracion": "1 temporada",
   "sinopsis": "Sin amigos ni padres, Koguma encuentra consuelo en una motoneta. Pero después de hacerse amiga de una compañera motociclista, comienza a descubrir mucho más.",
-  "tmdb": "yp-super-cub"
+  "tmdb": "yp-super-cub",
+  "votos": 38,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-super-pumped-la-batalla-por-uber",
@@ -448165,7 +448836,9 @@
   "watch": "https://yetipelis.com/series/super-natural",
   "duracion": "1 temporada",
   "sinopsis": "Utilizando las últimas innovaciones científicas y tecnología, se revelarán los poderes y supersentidos de los animales del mundo, invitando a los espectadores a experimentar el mu",
-  "tmdb": "yp-super-natural"
+  "tmdb": "yp-super-natural",
+  "votos": 19,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-supergirl",
@@ -448425,7 +449098,9 @@
   "watch": "https://yetipelis.com/series/supreme-ntm",
   "duracion": "1 temporada",
   "sinopsis": "Una serie llena de música sobre la famosa banda francesa de rap NTM, y sobre la llegada del hip hop a Francia. Una época de cambios, un retrato de Francia en los años 80.",
-  "tmdb": "yp-supreme-ntm"
+  "tmdb": "yp-supreme-ntm",
+  "votos": 25,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-surrealestate",
@@ -449095,7 +449770,9 @@
   "watch": "https://yetipelis.com/series/tales-of-wedding-rings",
   "duracion": "1 temporada",
   "sinopsis": "Sato es un chico de secundaria enamorado de su mejor amiga, Hime, una chica preciosa que procede de otro mundo. Cuando ella regresa a su mundo natal para casarse, no se lo piensa ",
-  "tmdb": "yp-tales-of-wedding-rings"
+  "tmdb": "yp-tales-of-wedding-rings",
+  "votos": 66,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-tales-of-zestiria-the-x",
@@ -449391,7 +450068,9 @@
   "watch": "https://yetipelis.com/series/te-quiero-yo-tu-no-a-mi",
   "duracion": "1 temporada",
   "sinopsis": "Todos aman a Barney, ¿verdad? Aparentemente no. Este documental explora el odio desmedido que el dinosaurio violeta despertó en parte de la sociedad.",
-  "tmdb": "yp-te-quiero-yo-tu-no-a-mi"
+  "tmdb": "yp-te-quiero-yo-tu-no-a-mi",
+  "votos": 16,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-te-conozco",
@@ -450082,7 +450761,9 @@
   "watch": "https://yetipelis.com/series/testamento-la-historia-de-moises",
   "duracion": "1 temporada",
   "sinopsis": "Con la participación de teólogos e historiadores, este revelador drama documental muestra la magnífica vida de Moisés como príncipe, profeta y mucho más.",
-  "tmdb": "yp-testamento-la-historia-de-moises"
+  "tmdb": "yp-testamento-la-historia-de-moises",
+  "votos": 67,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-thalia-s-mixtape-el-soundtrack-de-mi-vida",
@@ -450214,7 +450895,9 @@
   "watch": "https://yetipelis.com/series/the-8-show",
   "duracion": "1 temporada",
   "sinopsis": "Ocho personas atrapadas en un misterioso edificio de ocho pisos participan en un juego tentador pero peligroso en el que ganan dinero conforme pasa el tiempo.",
-  "tmdb": "yp-the-8-show"
+  "tmdb": "yp-the-8-show",
+  "votos": 347,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-the-a-list",
@@ -450328,7 +451011,9 @@
   "watch": "https://yetipelis.com/series/the-architect",
   "duracion": "1 temporada",
   "sinopsis": "En un futuro no muy lejano en el centro de Oslo, el precio de la vivienda se ha disparado a sumas grotescas, pero el colapso que todos esperan no acaba de llegar. El motivo: los p",
-  "tmdb": "yp-the-architect"
+  "tmdb": "yp-the-architect",
+  "votos": 29,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-the-aristocrat-s-otherworldly-adventure-serving-gods-who-go-too-far",
@@ -451814,7 +452499,9 @@
   "watch": "https://yetipelis.com/series/the-gold",
   "duracion": "2 temporadas",
   "sinopsis": "El 26 de noviembre de 1983, seis hombres armados roban oro por valor de 26 millones de libras del depósito de seguridad de Brink's-Mat y tratan de deshacerse de los lingotes.",
-  "tmdb": "yp-the-gold"
+  "tmdb": "yp-the-gold",
+  "votos": 84,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-the-good-cop",
@@ -454386,7 +455073,9 @@
   "watch": "https://yetipelis.com/series/the-walking-dead-world-beyond",
   "duracion": "2 temporadas",
   "sinopsis": "La serie, ambientada en Nebraska diez años después del inicio del apocalipsis zombi, presenta a dos jóvenes protagonistas femeninas y se centra en \"la primera generación de jóvene",
-  "tmdb": "yp-the-walking-dead-world-beyond"
+  "tmdb": "yp-the-walking-dead-world-beyond",
+  "votos": 1226,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-the-warehouse-phase",
@@ -454539,7 +455228,9 @@
   "watch": "https://yetipelis.com/series/the-world-ends-with-you-the-animation",
   "duracion": "1 temporada",
   "sinopsis": "Neku, un adolescente con un don para el grafiti, recibe un aterrador mensaje en su teléfono: si no logra completar una serie de retorcidas misiones en los próximos siete días, dej",
-  "tmdb": "yp-the-world-ends-with-you-the-animation"
+  "tmdb": "yp-the-world-ends-with-you-the-animation",
+  "votos": 47,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-the-world-s-finest-assassin-gets-reincarnated-in-another-world-as-an-aristocrat",
@@ -455216,7 +455907,9 @@
   "watch": "https://yetipelis.com/series/toda-la-verdad-de-mis-mentiras",
   "duracion": "1 temporada",
   "sinopsis": "Narra la historia de Coco y Marín, dos íntimos amigos y compañeros de piso que están a punto de embarcarse en un divertido y surrealista viaje en caravana junto a su grupo de amig",
-  "tmdb": "yp-toda-la-verdad-de-mis-mentiras"
+  "tmdb": "yp-toda-la-verdad-de-mis-mentiras",
+  "votos": 9,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-todas-las-veces-que-nos-enamoramos",
@@ -456549,7 +457242,9 @@
   "watch": "https://yetipelis.com/series/trese",
   "duracion": "1 temporada",
   "sinopsis": "En una ciudad donde los aswang controlan todo lo que es ilegal y donde los dioses antiguos buscan controlar lo demás, hacer cumplir la ley puede ser una tarea muy difícil. Cuando ",
-  "tmdb": "yp-trese"
+  "tmdb": "yp-trese",
+  "votos": 199,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-triage-x",
@@ -457386,7 +458081,9 @@
   "watch": "https://yetipelis.com/series/t-p-bon",
   "duracion": "2 temporadas",
   "sinopsis": "Tras interferir por accidente en un caso de la Patrulla del Tiempo, Bon debe trabajar con la agente Ream para salvar vidas inocentes del pasado... siendo testigo de la historia.",
-  "tmdb": "yp-t-p-bon"
+  "tmdb": "yp-t-p-bon",
+  "votos": 25,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-ufo-hunters",
@@ -458682,7 +459379,9 @@
   "watch": "https://yetipelis.com/series/una-nueva-jugada",
   "duracion": "2 temporadas",
   "sinopsis": "Una exfiestera debe demostrar su valía como empresaria cuando la ponen a cargo del equipo profesional de baloncesto de su familia.",
-  "tmdb": "yp-una-nueva-jugada"
+  "tmdb": "yp-una-nueva-jugada",
+  "votos": 167,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-una-pareja-de-cucos",
@@ -458875,7 +459574,9 @@
   "watch": "https://yetipelis.com/series/unicornio-los-guerreros-eternos",
   "duracion": "1 temporada",
   "sinopsis": "Un equipo de héroes antiguos protege al mundo de un mal supremo. A lo largo de la historia de la humanidad, cada vez que aparece el mal, los héroes vuelven a despertar para hacer ",
-  "tmdb": "yp-unicornio-los-guerreros-eternos"
+  "tmdb": "yp-unicornio-los-guerreros-eternos",
+  "votos": 54,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-unsolved",
@@ -459265,7 +459966,9 @@
   "watch": "https://yetipelis.com/series/valeria",
   "duracion": "4 temporadas",
   "sinopsis": "Una escritora, sumida en un bloqueo creativo y una crisis de pareja, encuentra refugio y apoyo en sus tres mejores amigas. Basada en las novelas de Elísabet Benavent.",
-  "tmdb": "yp-valeria"
+  "tmdb": "yp-valeria",
+  "votos": 255,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-valiendo-madres",
@@ -461242,7 +461945,7 @@
   "tmdb": "yp-who-killed-robert-wone"
  },
  {
-  "id": "https://yetipelis.com/series/who-the-hell-is-hamish",
+  "id": "yp-who-the-hell-is-hamish",
   "tipo": "serie",
   "titulo": "Who the Hell Is Hamish?",
   "anio": "2026",
@@ -461254,7 +461957,7 @@
   "watch": "https://yetipelis.com/series/who-the-hell-is-hamish",
   "duracion": "1 temporada",
   "sinopsis": "",
-  "tmdb": "",
+  "tmdb": "yp-who-the-hell-is-hamish",
   "votos": 5,
   "votos_updated": "2026-12-13"
  },
@@ -461401,7 +462104,9 @@
   "watch": "https://yetipelis.com/series/will-trent-agente-especial",
   "duracion": "4 temporadas",
   "sinopsis": "El agente especial Will Trent de la Oficina de Investigación de Georgia (GBI) fue abandonado al nacer y soportó una dura madurez en el abrumado sistema de crianza temporal de Atla",
-  "tmdb": "yp-will-trent-agente-especial"
+  "tmdb": "yp-will-trent-agente-especial",
+  "votos": 212,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-willow",
@@ -462320,7 +463025,9 @@
   "watch": "https://yetipelis.com/series/yasuke",
   "duracion": "1 temporada",
   "sinopsis": "En otro tiempo conocido como el Samurái Negro, un pacífico barquero se ve arrastrado de nuevo al conflicto cuando decide amparar a una niña de poderes misteriosos.",
-  "tmdb": "yp-yasuke"
+  "tmdb": "yp-yasuke",
+  "votos": 267,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-yatogame-chan-kansatsu-nikki",
@@ -463448,7 +464155,9 @@
   "watch": "https://yetipelis.com/series/zorro",
   "duracion": "1 temporada",
   "sinopsis": "Además de su sentido de la justicia, Diego de la Vega tiene su batalla personal para convertirse en Zorro: descubrir al asesino de su padre. Un propósito vital que no le hará dete",
-  "tmdb": "yp-zorro-2"
+  "tmdb": "yp-zorro-2",
+  "votos": 146,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-icarly-2",
@@ -464412,7 +465121,9 @@
   "watch": "https://yetipelis.com/series/el-y-ella",
   "duracion": "1 temporada",
   "sinopsis": "Un detective y una periodista que están casados ―pero distanciados― compiten para resolver un caso de homicidio en el cual cada uno cree que el otro es el principal sospechoso.",
-  "tmdb": "yp-el-y-ella"
+  "tmdb": "yp-el-y-ella",
+  "votos": 544,
+  "votos_updated": "2026-12-15"
  },
  {
   "id": "yp-elite",
