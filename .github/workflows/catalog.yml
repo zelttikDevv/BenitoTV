@@ -816,3 +816,47 @@ jobs:
             git commit -m "Actualizar catálogo $(date -u +%Y-%m-%d)"
             git push
           fi
+  home:
+    runs-on: ubuntu-latest
+    needs: [publish]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Traer el commit de publish
+        run: git pull --ff-only origin "${{ github.ref_name }}"
+
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generar home.json
+        run: |
+          python3 scripts/build_home.py catalogo.json home.json
+          python3 -c "import json; d = json.load(open('home.json', encoding='utf-8')); assert isinstance(d, dict) and d.get('version') == 1 and d.get('catalog_count', 0) > 0 and isinstance(d.get('hero'), list) and isinstance(d.get('rows'), list) and len(d['rows']) > 0 and all(isinstance(r.get('items'), list) for r in d['rows']); print(f\"home.json válido: {d['catalog_count']} títulos, {len(d['rows'])} filas\")"
+
+      - name: Publicar home.json (solo si cambió el contenido)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          changed=$(python3 - <<'EOF'
+          import json, subprocess, sys
+          new = json.load(open("home.json", encoding="utf-8"))
+          try:
+              old = json.loads(subprocess.check_output(
+                  ["git", "show", "HEAD:home.json"]))
+          except Exception:
+              print("yes"); sys.exit(0)
+          new.pop("generated_at", None); old.pop("generated_at", None)
+          print("no" if new == old else "yes")
+          EOF
+          )
+          if [ "$changed" = "no" ]; then
+            echo "home.json sin cambios de contenido: nada que publicar."
+            exit 0
+          fi
+          git add home.json
+          git commit -m "Actualizar home.json $(date -u +%Y-%m-%d)"
+          git push
+          
